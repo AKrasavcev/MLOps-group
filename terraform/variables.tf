@@ -21,3 +21,9 @@ variable "port_mappings" {
     grafana = { node_port = 30300, host_port = 3000 }
   }
 }
+
+variable "mlflow_extra_allowed_hosts" {
+  description = "Extra Host headers MLflow accepts, e.g. the prod tailnet name for `tailscale serve`."
+  type        = list(string)
+  default     = []
+}

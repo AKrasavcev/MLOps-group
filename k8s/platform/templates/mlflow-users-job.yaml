@@ -1,0 +1,54 @@
+# Creates (or resets the password of) the machine user after every install/upgrade.
+# Same logic as mlops-lab scripts/cluster-up.sh step 6, as a Helm hook instead of kubectl exec.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: mlflow-users
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: OnFailure
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: users
+          image: {{ .Values.mlflow.image }}
+          imagePullPolicy: IfNotPresent
+          env:
+            - {name: ADMIN_USER, valueFrom: {secretKeyRef: {name: mlflow-auth, key: admin_username}}}
+            - {name: ADMIN_PASSWORD, valueFrom: {secretKeyRef: {name: mlflow-auth, key: admin_password}}}
+            - {name: NEW_USER, valueFrom: {secretKeyRef: {name: mlflow-client, key: MLFLOW_TRACKING_USERNAME}}}
+            - {name: NEW_PASSWORD, valueFrom: {secretKeyRef: {name: mlflow-client, key: MLFLOW_TRACKING_PASSWORD}}}
+          command: ["python", "-c"]
+          args:
+            - |
+              import base64, json, os, time, urllib.error, urllib.request
+              base = "http://mlflow:5000"
+              for _ in range(60):
+                  try:
+                      urllib.request.urlopen(base + "/health", timeout=5); break
+                  except Exception:
+                      time.sleep(5)
+              token = base64.b64encode(f"{os.environ['ADMIN_USER']}:{os.environ['ADMIN_PASSWORD']}".encode()).decode()
+              body = json.dumps({"username": os.environ["NEW_USER"], "password": os.environ["NEW_PASSWORD"]}).encode()
+              def call(method, path):
+                  req = urllib.request.Request(f"{base}/api/2.0/mlflow/users/{path}", method=method, data=body,
+                                               headers={"Authorization": "Basic " + token, "Content-Type": "application/json"})
+                  urllib.request.urlopen(req, timeout=10)
+              try:
+                  call("POST", "create"); print("created MLflow user", os.environ["NEW_USER"])
+              except urllib.error.HTTPError as e:
+                  if e.code != 400: raise
+                  call("PATCH", "update-password"); print("updated password of MLflow user", os.environ["NEW_USER"])
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 256Mi}
