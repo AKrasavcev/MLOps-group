@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets (AGENTS.md §15)
+.env
+*.env
+kubeconfig*
+
+# Terraform: state holds generated passwords, never commit it
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfvars
+terraform/*.tfplan
+terraform/.terraform.tfstate.lock.info
+terraform/*-config

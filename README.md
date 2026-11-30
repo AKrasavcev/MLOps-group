@@ -1,5 +1,30 @@
 # CaptionGuard (MLOps group project)
 
+## Local cluster (kind)
+
+The cluster is defined in Terraform ([terraform/](terraform/)). Every machine (prod and dev)
+creates it the same way.
+
+Prerequisites: Docker, [kind](https://kind.sigs.k8s.io/), kubectl, Terraform ≥ 1.6.
+
+```bash
+make up      # create the kind cluster "captionguard" (idempotent, safe to re-run)
+make down    # delete the cluster and everything in it
+```
+
+`make up` switches kubectl to the context `kind-captionguard`.
+
+Host ports (bound to `127.0.0.1` only):
+
+| Service | URL | NodePort |
+|---|---|---|
+| CaptionGuard API | http://localhost:8000 | 30800 |
+| MLflow | http://localhost:5000 | 30500 |
+| Grafana | http://localhost:3000 | 30300 |
+
+Terraform state (`terraform/terraform.tfstate`) and the generated kubeconfig
+(`terraform/captionguard-config`) stay on your machine and are git-ignored.
+
 ## Connecting to the DVC remote
 
 Data and model artifacts are tracked with DVC. The DVC remote is an SSH server

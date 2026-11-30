@@ -1,0 +1,23 @@
+variable "cluster_name" {
+  type    = string
+  default = "captionguard"
+}
+
+variable "node_image" {
+  description = "Pinned kind node image (Kubernetes v1.37.0)."
+  type        = string
+  default     = "kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5"
+}
+
+# Service NodePort -> host port (127.0.0.1). Names/ports follow docs/contracts (PLAN.md §3.1).
+variable "port_mappings" {
+  type = map(object({
+    node_port = number
+    host_port = number
+  }))
+  default = {
+    api     = { node_port = 30800, host_port = 8000 }
+    mlflow  = { node_port = 30500, host_port = 5000 }
+    grafana = { node_port = 30300, host_port = 3000 }
+  }
+}
