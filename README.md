@@ -8,7 +8,7 @@ creates it the same way.
 Prerequisites: Docker, [kind](https://kind.sigs.k8s.io/), kubectl, Terraform ≥ 1.6.
 
 ```bash
-make up      # create the kind cluster "captionguard" (idempotent, safe to re-run)
+make up      # cluster + platform + monitoring from zero (idempotent, safe to re-run; ~3 min)
 make down    # delete the cluster and everything in it
 ```
 
@@ -62,6 +62,40 @@ Notes:
   delete `terraform/.terraform.tfstate.lock.info`, then `make down && make up`.
 - To reach MLflow through `tailscale serve` on prod, add the tailnet hostname:
   `terraform -chdir=terraform apply -var 'mlflow_extra_allowed_hosts=["<host>.<tailnet>.ts.net"]'`.
+
+### Monitoring (namespace `monitoring`)
+
+`make up` also installs two pinned Helm charts ([terraform/monitoring.tf](terraform/monitoring.tf),
+values in [k8s/monitoring/](k8s/monitoring/)):
+
+| Chart | Version | What for |
+|---|---|---|
+| `metrics-server` (kube-system) | 3.14.0 | `kubectl top`, HPA |
+| `kube-prometheus-stack` | 94.2.2 | Prometheus, Alertmanager, Grafana, node-exporter, kube-state-metrics |
+
+Grafana: http://localhost:3000, user `admin`, password:
+
+```bash
+kubectl -n monitoring get secret kube-prometheus-stack-grafana -o jsonpath='{.data.admin-password}' | base64 -d; echo
+```
+
+Prometheus and Alertmanager are not exposed on the host. Open them with a port-forward:
+
+```bash
+kubectl -n monitoring port-forward svc/kube-prometheus-stack-prometheus 9090
+kubectl -n monitoring port-forward svc/kube-prometheus-stack-alertmanager 9093
+```
+
+How to plug our own monitoring in (no change to the stack needed):
+- **ServiceMonitor / PodMonitor / PrometheusRule** in any namespace (e.g. `captionguard`)
+  is picked up automatically, with no release label needed.
+- **Grafana dashboards**: a ConfigMap in any namespace with label `grafana_dashboard: "1"`
+  holding the dashboard JSON.
+
+The scrape jobs for kube-controller-manager, kube-scheduler, etcd and kube-proxy are disabled.
+kind binds those components to `127.0.0.1`, so Prometheus can't reach them, and their
+"target down" alerts would fire forever. The `Watchdog` alert always fires on purpose:
+it shows that the alert pipeline works.
 
 ## Connecting to the DVC remote
 
