@@ -1,0 +1,38 @@
+name: Runner check
+
+# Manual health check of the self-hosted prod runner: cluster, MLflow, DVC remote.
+# Self-hosted jobs never run on pull_request (PLAN §2.9).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: [self-hosted, prod]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/runner-env
+
+      - name: Runs as non-admin user
+        run: |
+          id
+          if id -nG | grep -qw sudo; then echo "::error::runner user is in the sudo group"; exit 1; fi
+
+      - name: Cluster pods
+        run: kubectl get pods -A
+
+      - name: MLflow login (mlops-ci, from the cluster Secret)
+        run: |
+          get() { kubectl -n captionguard get secret mlflow-client -o jsonpath="{.data.$1}" | base64 -d; }
+          code=$(curl -s -o /dev/null -w '%{http_code}' -u "$(get MLFLOW_TRACKING_USERNAME):$(get MLFLOW_TRACKING_PASSWORD)" \
+            "http://localhost:5000/api/2.0/mlflow/experiments/search?max_results=1")
+          echo "MLflow: $code"; test "$code" = 200
+
+      - name: DVC remote
+        run: |
+          venv="$HOME/.cache/captionguard/venv-dvc"
+          [ -x "$venv/bin/dvc" ] || { python3 -m venv "$venv" && "$venv/bin/pip" install -q "dvc[ssh]"; }
+          "$venv/bin/dvc" status -c

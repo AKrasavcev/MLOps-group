@@ -95,6 +95,34 @@ MLFLOW_HOST_URI=https://aigm-a.tail0d18c6.ts.net bash scripts/mlflow-env.sh --us
 The teammate puts those three `export` lines in their shell (not in the repo). Removing a
 name from `mlflow_users` does not delete the login. Delete it as admin in the MLflow UI.
 
+### Self-hosted runner (prod only)
+
+Only prod runs a self-hosted GitHub Actions runner, with label `prod`. It is the only runner
+that can reach the kind cluster, prod MLflow and the DVC remote.
+
+- It runs as the user `ghrunner`, which has no sudo. That user is in the `docker` group,
+  because jobs build images and run `kind load`. The `docker` group is root-equivalent,
+  but the runner still has no access to your home directory or keys.
+- It uses its own SSH key for `pain-dvc` (`~ghrunner/.ssh/pain_dvc`). Its `~/.ssh/config`
+  sets the user and key, so `dvc pull/push` works in a fresh checkout.
+- Jobs get a fresh kubeconfig from `kind get kubeconfig` in
+  [.github/actions/runner-env](.github/actions/runner-env/action.yml). It keeps working
+  after `make down && make up`.
+- Self-hosted jobs run only on `push` to the default branch and `workflow_dispatch`, never on
+  `pull_request`. Runs from outside contributors need approval.
+
+Setup (once, as your own user; needs `gh` logged in as a repo admin, and sudo):
+
+```bash
+bash scripts/setup_runner.sh
+```
+
+The script prints the runner's public key. Add it to `dvc@pain-dvc:~/.ssh/authorized_keys`.
+Then run the **Runner check** workflow (Actions tab, or `gh workflow run runner-check.yml`).
+It checks the cluster, the MLflow login and `dvc status -c`, and fails if the runner user can sudo.
+
+Service: `sudo systemctl status 'actions.runner.AKrasavcev-MLOps-group.*'`.
+
 ### Monitoring (namespace `monitoring`)
 
 `make up` also installs two pinned Helm charts ([terraform/monitoring.tf](terraform/monitoring.tf),
