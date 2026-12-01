@@ -1,7 +1,7 @@
 # Single entry point for common commands (AGENTS.md §6).
 TF := terraform -chdir=terraform
 
-.PHONY: up down purge tailnet
+.PHONY: up down destroy tailnet
 
 ## up: create the local kind cluster from zero (idempotent, safe to re-run)
 up:

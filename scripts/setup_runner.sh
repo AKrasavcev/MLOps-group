@@ -15,6 +15,7 @@ RUNNER_USER=ghrunner
 HOME_DIR="/home/$RUNNER_USER"
 DIR="$HOME_DIR/actions-runner"
 DVC_HOST=pain-dvc
+RUNNER_KIND_LABEL=prod
 as_runner() { sudo -u "$RUNNER_USER" -H "$@"; }
 
 # Registration token (valid 1 h), fetched with your gh login.
@@ -48,7 +49,7 @@ if ! sudo test -x "$DIR/config.sh"; then
 fi
 sudo -u "$RUNNER_USER" -H bash -c "cd '$DIR' && ./config.sh --unattended --replace \
     --url 'https://github.com/$REPO' --token '$TOKEN' \
-    --name '$(hostname)-prod' --labels prod --work _work"
+    --name '$(hostname)-$RUNNER_KIND_LABEL' --labels $RUNNER_KIND_LABEL --work _work"
 # Unlike minikube, kind needs no WSL_DISTRO_NAME workaround.
 
 # 4. systemd service running as ghrunner.
