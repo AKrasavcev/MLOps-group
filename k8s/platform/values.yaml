@@ -20,6 +20,7 @@ mlflow:
   adminPassword: ""       # set by Terraform
   ciUser: mlops-ci        # machine user for training Jobs, API, CI
   ciPassword: ""          # set by Terraform
+  users: {}               # extra logins (dev machines), name -> password, set by Terraform
 
 # From MLOps-BERT_Tiny k8s/resourcequota.yaml. Every pod in the namespace
 # must declare requests/limits, otherwise it is rejected.

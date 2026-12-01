@@ -27,6 +27,12 @@ resource "random_password" "mlflow_ci" {
   special = false
 }
 
+resource "random_password" "mlflow_user" {
+  for_each = toset(var.mlflow_users)
+  length   = 32
+  special  = false
+}
+
 resource "random_password" "flask_secret" {
   length  = 64
   special = false
@@ -63,13 +69,15 @@ resource "helm_release" "platform" {
     { name = "mlflow.extraAllowedHosts", value = var.mlflow_extra_allowed_hosts },
   ]
 
-  set_sensitive = [
+  set_sensitive = concat([
     { name = "postgres.password", value = random_password.postgres.result },
     { name = "postgres.appPassword", value = random_password.app_db.result },
     { name = "mlflow.adminPassword", value = random_password.mlflow_admin.result },
     { name = "mlflow.ciPassword", value = random_password.mlflow_ci.result },
     { name = "mlflow.flaskSecretKey", value = random_password.flask_secret.result },
-  ]
+    ], [
+    for u, p in random_password.mlflow_user : { name = "mlflow.users.${u}", value = p.result }
+  ])
 
   depends_on = [terraform_data.mlflow_image]
 }

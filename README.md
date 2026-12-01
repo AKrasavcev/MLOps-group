@@ -60,8 +60,35 @@ Notes:
 - Do not interrupt `make up`. A killed apply can leave an empty `terraform.tfstate`.
   To recover: `cp terraform/terraform.tfstate.backup terraform/terraform.tfstate`,
   delete `terraform/.terraform.tfstate.lock.info`, then `make down && make up`.
-- To reach MLflow through `tailscale serve` on prod, add the tailnet hostname:
-  `terraform -chdir=terraform apply -var 'mlflow_extra_allowed_hosts=["<host>.<tailnet>.ts.net"]'`.
+
+### Prod on the tailnet
+
+Prod (`aigm-a`) publishes MLflow and Grafana to the tailnet only, over HTTPS, with
+`tailscale serve`. The kind ports stay on `127.0.0.1`.
+
+| Service | Tailnet URL |
+|---|---|
+| MLflow | https://aigm-a.tail0d18c6.ts.net |
+| Grafana | https://aigm-a.tail0d18c6.ts.net:8443 |
+
+Setup on prod. This is done once; the serve config survives reboots.
+
+1. Run `sudo tailscale set --operator=$USER`, then `make tailnet`.
+2. Create `terraform/terraform.tfvars` (git-ignored), then run `make up`:
+   ```hcl
+   mlflow_extra_allowed_hosts = ["aigm-a.tail0d18c6.ts.net", "aigm-a.tail0d18c6.ts.net:443"]
+   mlflow_users               = ["user1", "user2"]   # one MLflow login per teammate
+   ```
+
+Each teammate gets their own MLflow login; nobody shares `mlops-ci`. Terraform generates
+the passwords. The prod owner prints a teammate's login and sends it to them privately:
+
+```bash
+MLFLOW_HOST_URI=https://aigm-a.tail0d18c6.ts.net bash scripts/mlflow-env.sh --user user1
+```
+
+The teammate puts those three `export` lines in their shell (not in the repo). Removing a
+name from `mlflow_users` does not delete the login. Delete it as admin in the MLflow UI.
 
 ### Monitoring (namespace `monitoring`)
 

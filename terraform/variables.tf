@@ -27,3 +27,13 @@ variable "mlflow_extra_allowed_hosts" {
   type        = list(string)
   default     = []
 }
+
+variable "mlflow_users" {
+  description = "Extra MLflow logins (one per dev machine/person); passwords are generated. Prod only, set in terraform.tfvars."
+  type        = list(string)
+  default     = []
+  validation {
+    condition     = alltrue([for u in var.mlflow_users : can(regex("^[a-z][a-z0-9-]{1,30}$", u)) && u != "admin" && u != "mlops-ci"])
+    error_message = "User names: lowercase letters, digits, '-'; not admin or mlops-ci."
+  }
+}
