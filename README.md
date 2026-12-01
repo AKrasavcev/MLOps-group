@@ -9,7 +9,8 @@ Prerequisites: Docker, [kind](https://kind.sigs.k8s.io/), kubectl, Terraform ≥
 
 ```bash
 make up      # cluster + platform + monitoring from zero (idempotent, safe to re-run; ~3 min)
-make down    # delete the cluster and everything in it
+make down    # delete the cluster and all its data (MLflow runs, DBs); passwords are kept
+make destroy # make down + forget the passwords (next make up generates new ones)
 ```
 
 `make up` switches kubectl to the context `kind-captionguard`.
@@ -57,6 +58,10 @@ bash scripts/mlflow-env.sh --admin     # browser login for http://localhost:5000
 Notes:
 - Postgres creates the `mlflow_auth` and `captionguard` databases only on a fresh volume.
   If you change a password in Terraform, run `make down && make up`.
+- MLflow users should not change their password in the UI. The next platform update resets it
+  to the Terraform one. To give someone a new password, run
+  `terraform -chdir=terraform apply -replace='random_password.mlflow_user["user1"]'`,
+  then send them the new login again.
 - Do not interrupt `make up`. A killed apply can leave an empty `terraform.tfstate`.
   To recover: `cp terraform/terraform.tfstate.backup terraform/terraform.tfstate`,
   delete `terraform/.terraform.tfstate.lock.info`, then `make down && make up`.

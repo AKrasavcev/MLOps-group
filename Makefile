@@ -1,7 +1,7 @@
 # Single entry point for common commands (AGENTS.md §6).
 TF := terraform -chdir=terraform
 
-.PHONY: up down tailnet
+.PHONY: up down purge tailnet
 
 ## up: create the local kind cluster from zero (idempotent, safe to re-run)
 up:
@@ -10,8 +10,13 @@ up:
 	kubectl config use-context "$$($(TF) output -raw kube_context)"
 	kubectl get nodes
 
-## down: delete the cluster and everything in it
+## down: delete the cluster and all its data, but keep the generated passwords
+##       (the next `make up` reuses them, so MLflow/Grafana logins stay the same)
 down:
+	$(TF) destroy -input=false -auto-approve -target=kind_cluster.this
+
+## destroy: delete everything, including the passwords (next `make up` generates new ones)
+destroy:
 	$(TF) destroy -input=false -auto-approve
 
 ## tailnet: (prod only) publish MLflow and Grafana on the tailnet over HTTPS (survives restarts)
