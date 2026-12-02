@@ -1,0 +1,4 @@
+# metrics-server for `kubectl top` and the HPA (chart metrics-server 3.14.0).
+# kind kubelets use self-signed certs, so TLS verification must be skipped.
+args:
+  - --kubelet-insecure-tls

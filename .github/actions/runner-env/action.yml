@@ -1,0 +1,18 @@
+name: Prod runner env
+description: >
+  kubectl pointed at the kind cluster (kubeconfig taken fresh from kind on every job, so it
+  survives `make down && make up`) and the cluster reachable. Adapted from MLOps-BERT_Tiny.
+runs:
+  using: composite
+  steps:
+    - name: kubeconfig + cluster
+      shell: bash
+      run: |
+        if ! kind get clusters 2>/dev/null | grep -qx captionguard; then
+          echo "::error::kind cluster 'captionguard' is not running on prod (run 'make up' there)"
+          exit 1
+        fi
+        kc="$RUNNER_TEMP/kubeconfig"
+        kind get kubeconfig --name captionguard > "$kc"
+        echo "KUBECONFIG=$kc" >> "$GITHUB_ENV"
+        KUBECONFIG="$kc" kubectl -n captionguard get deploy
