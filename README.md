@@ -157,6 +157,25 @@ kind binds those components to `127.0.0.1`, so Prometheus can't reach them, and 
 "target down" alerts would fire forever. The `Watchdog` alert always fires on purpose:
 it shows that the alert pipeline works.
 
+## Data pipeline (T1)
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+make install   # requirements-dev.txt + the captionguard package (editable)
+make data      # dvc repro prepare: HF download at the pinned revision -> data/processed/
+make test      # unit + data contract tests on the committed fixture
+```
+
+- Sources, pinned revisions and licenses of every dataset: [data/MANIFEST.yaml](data/MANIFEST.yaml).
+- Split: LP-MusicCaps-MC's own train/test split. It is by clip, so no `ytid` is in both (checked).
+- Balance: per clip, the human caption plus **one** LLM caption (`writing` / `summary` / `paraphrase`),
+  drawn with seed `params.yaml: seed` from those with ≥ 15 words. `caption_attribute_prediction` is never used.
+- Processed schema (`data/processed/{train,test}.parquet`): `item_id` (ytid), `text`, `label` (0 = human,
+  1 = ai), `source` (`lpmc_human`, `lpmc_writing`, …), `n_words`. The rules are in
+  [src/captionguard/data/contracts.py](src/captionguard/data/contracts.py).
+- The 15-word minimum lives in [src/captionguard/text.py](src/captionguard/text.py); the API should import it
+  so the 422 rule matches training.
+
 ## Connecting to the DVC remote
 
 Data and model artifacts are tracked with DVC. The DVC remote is an SSH server

@@ -1,0 +1,10 @@
+# Hyperparameters and data rules for the DVC pipeline (dvc.yaml). Logged to MLflow with every run.
+seed: 42
+
+prepare:
+  min_words: 15                       # same as captionguard.text.MIN_WORDS (API 422 rule)
+  human_column: caption_ground_truth
+  ai_columns:                         # one of these per clip, seeded; never caption_attribute_prediction
+    - caption_writing
+    - caption_summary
+    - caption_paraphrase
