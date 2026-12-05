@@ -1,0 +1,9 @@
+{
+  "run_id": "7f1da7f71a304b3a80836f500230ba0f",
+  "baseline_run_id": "4392ec06ac944123b7a1f84f19439d52",
+  "model_uri": "models:/m-9ad8cc1c58b4462085dbdbd09736295b",
+  "model_type": "tfidf",
+  "threshold": 0.502501,
+  "baseline_threshold": 0.345066,
+  "tracking_uri": "https://aigm-a.tail0d18c6.ts.net/"
+}

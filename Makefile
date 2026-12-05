@@ -1,7 +1,7 @@
 # Single entry point for common commands (AGENTS.md §6).
 TF := terraform -chdir=terraform
 
-.PHONY: up down destroy tailnet install data lint test
+.PHONY: up down destroy tailnet install data train lint test
 
 ## up: create the local kind cluster from zero (idempotent, safe to re-run)
 up:
@@ -33,6 +33,11 @@ install:
 ##       (from a clean clone run `dvc pull` first; the gated msd download needs HF_TOKEN)
 data:
 	dvc repro prepare prepare_drift
+
+## train: train baseline + model, evaluate -> metrics/metrics.json; logs to $MLFLOW_TRACKING_URI
+##        (team server: export your MLFLOW_TRACKING_* first; unset = local mlflow.db, drafts only)
+train:
+	dvc repro evaluate
 
 ## lint: ruff
 lint:

@@ -12,6 +12,9 @@ MANIFEST_PATH = ROOT / "data" / "MANIFEST.yaml"
 RAW_DIR = ROOT / "data" / "raw"
 PROCESSED_DIR = ROOT / "data" / "processed"
 DRIFT_DIR = ROOT / "data" / "drift"
+MODELS_DIR = ROOT / "models"
+RUN_INFO_PATH = MODELS_DIR / "run.json"
+METRICS_PATH = ROOT / "metrics" / "metrics.json"
 
 
 def load_yaml(path: Path) -> dict[str, Any]:

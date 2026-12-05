@@ -182,6 +182,24 @@ make test      # unit + data contract tests on the committed fixture
 - The 15-word minimum lives in [src/captionguard/text.py](src/captionguard/text.py); the API should import it
   so the 422 rule matches training.
 
+### Training
+
+```bash
+# your MLflow login from the prod owner (three export lines, never in the repo)
+export MLFLOW_TRACKING_URI=https://aigm-a.tail0d18c6.ts.net MLFLOW_TRACKING_USERNAME=... MLFLOW_TRACKING_PASSWORD=...
+make train     # dvc repro evaluate: baseline + v1 -> models/, metrics/metrics.json, one MLflow run
+```
+
+- `params.yaml: model.type` picks the model: `tfidf` (v1, char 2–5 + word 1–2 TF-IDF + LogisticRegression),
+  `weak` (v3, red-gate demo), `baseline` (word count only). The length baseline is always trained too
+  (nested MLflow run) because the gate compares against it.
+- Threshold: best F1 on a validation split (20 % of train, grouped by `ytid`) among thresholds with
+  FPR(human) ≤ `threshold.max_val_fpr`. It is stored inside the model and logged as a param.
+- Every model is an MLflow pyfunc: DataFrame with `text` → DataFrame with `p_ai`, `label` (`human`/`ai`).
+  `models/model` is the same model as the one logged to the run (`models/run.json` has the ids).
+- Run tags: `git_commit`, `dvc_data_md5`, `dvc_drift_md5`, `seed`, `model_type`; inputs logged with `log_input`.
+- Without `MLFLOW_TRACKING_URI`, runs go to a local `mlflow.db` (git-ignored). Those are drafts (PLAN §2.7).
+
 ## Connecting to the DVC remote
 
 Data and model artifacts are tracked with DVC. The DVC remote is an SSH server

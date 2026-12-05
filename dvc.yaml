@@ -65,3 +65,43 @@ stages:
       - drift
     outs:
       - data/drift
+
+  train:
+    cmd: python -m captionguard.train
+    deps:
+      - src/captionguard/train.py
+      - src/captionguard/models
+      - src/captionguard/metrics.py
+      - src/captionguard/lineage.py
+      - src/captionguard/tracking.py
+      - src/captionguard/config.py
+      - data/processed
+      - data/drift/s3_cc_train.parquet
+    params:
+      - seed
+      - train
+      - threshold
+      - model
+      - mlflow
+    outs:
+      - models/model
+      - models/baseline
+      - models/run.json:
+          cache: false
+
+  evaluate:
+    cmd: python -m captionguard.evaluate
+    deps:
+      - src/captionguard/evaluate.py
+      - src/captionguard/metrics.py
+      - src/captionguard/train.py
+      - models/model
+      - models/baseline
+      - models/run.json
+      - data/processed
+      - data/drift
+    params:
+      - train.extra_sets
+    metrics:
+      - metrics/metrics.json:
+          cache: false
