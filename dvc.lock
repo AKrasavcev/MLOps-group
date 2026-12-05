@@ -187,7 +187,7 @@ stages:
         mlflow:
           experiment: captionguard
         model:
-          type: tfidf
+          type: weak
           tfidf:
             char_ngram_range:
             - 2
@@ -215,18 +215,18 @@ stages:
     outs:
     - path: models/baseline
       hash: md5
-      md5: 4ce317a16ad7925fbbdf49c5667ddd38.dir
+      md5: 21a2b75933fbd2adfa1f2fb885dbc312.dir
       size: 50152
       nfiles: 27
     - path: models/model
       hash: md5
-      md5: b30330edaa438e11efa0ed99b98a860a.dir
-      size: 2116740
+      md5: 6d262350d86939de9b2d65943b6ea06a.dir
+      size: 50957
       nfiles: 27
     - path: models/run.json
       hash: md5
-      md5: f0a54e5200720d9a90c4a00632adb481
-      size: 308
+      md5: 905c67f8a611d3ac7a0077f630727f4d
+      size: 307
   evaluate:
     cmd: python -m captionguard.evaluate
     deps:
@@ -242,18 +242,18 @@ stages:
       nfiles: 2
     - path: models/baseline
       hash: md5
-      md5: 4ce317a16ad7925fbbdf49c5667ddd38.dir
+      md5: 21a2b75933fbd2adfa1f2fb885dbc312.dir
       size: 50152
       nfiles: 27
     - path: models/model
       hash: md5
-      md5: b30330edaa438e11efa0ed99b98a860a.dir
-      size: 2116740
+      md5: 6d262350d86939de9b2d65943b6ea06a.dir
+      size: 50957
       nfiles: 27
     - path: models/run.json
       hash: md5
-      md5: f0a54e5200720d9a90c4a00632adb481
-      size: 308
+      md5: 905c67f8a611d3ac7a0077f630727f4d
+      size: 307
     - path: src/captionguard/evaluate.py
       hash: md5
       md5: 9478a28ef0299e6f924b84ef70f234ec
@@ -272,5 +272,5 @@ stages:
     outs:
     - path: metrics/metrics.json
       hash: md5
-      md5: a553fa483a82bc6147ab33c792c41e08
-      size: 841
+      md5: 396a7bb0e4804430fa38d70351c4809a
+      size: 850
