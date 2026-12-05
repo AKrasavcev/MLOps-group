@@ -175,9 +175,8 @@ make test      # unit + data contract tests on the committed fixture
   1 = ai), `source` (`lpmc_human`, `lpmc_writing`, …), `n_words`. The rules are in
   [src/captionguard/data/contracts.py](src/captionguard/data/contracts.py).
 - Drift sets (`data/drift/`, same schema, one source per file): `s1_lpmc_test` (copy of test), `s2_msd`
-  (5k LP-MusicCaps-MSD tracks, ai), `s3_cc_train` / `s3_cc_test` (ConceptCaps, ai), `s4_sdd` (Song Describer,
-  human). ConceptCaps' own splits share concept ids, so train rows with a test id are dropped.
-  Only `s3_cc_train` may ever be trained on (S3 retrain). LP-MusicCaps-MSD is gated: downloading it again
+  (5k LP-MusicCaps-MSD tracks, ai), `s3_cc_test` (ConceptCaps, ai), `s4_sdd_train` / `s4_sdd_test`
+  (Song Describer human captions, split 80/20 by track). Only `s4_sdd_train` may ever be trained on (S4 retrain). LP-MusicCaps-MSD is gated: downloading it again
   needs `HF_TOKEN` from an account that accepted its terms; everyone else uses `dvc pull`.
 - The 15-word minimum lives in [src/captionguard/text.py](src/captionguard/text.py); the API should import it
   so the 422 rule matches training.
@@ -212,6 +211,18 @@ python -m captionguard.register register --promote  # first deploy: straight to 
 ```
 
 Gates: F1(ai) ≥ 0.90, FPR(human) ≤ 0.05, F1 − baseline F1 ≥ 0.10, `ytid` overlap = 0.
+
+S4 retrain (AGENTS.md §9) and reproducibility (NFR-07):
+
+```bash
+make retrain     # dvc exp run -S train.extra_sets=[s4_sdd_train] -> gate -> register @candidate
+make reproduce   # re-train from DVC data, compare with the committed metrics.json (±0.01)
+```
+
+| | LP-MC F1 | LP-MC FPR | Song Describer held-out FPR | ConceptCaps recall | MSD recall |
+|---|---|---|---|---|---|
+| v1 | 0.991 | 0.017 | 0.695 | 1.000 | 0.996 |
+| v1 + `s4_sdd_train` | 0.989 | 0.005 | 0.046 | 0.997 | 0.878 |
 Each version is tagged with `git_commit`, `dvc_data_md5`, `model_type`, `threshold` and the test metrics.
 
 ## Connecting to the DVC remote

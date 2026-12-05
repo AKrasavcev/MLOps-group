@@ -18,8 +18,8 @@ def test_subsample_by_clip(processed_fixture):
     assert part.groupby("item_id").size().equals(df[df["item_id"].isin(part["item_id"])].groupby("item_id").size())
 
 
-@pytest.mark.parametrize("bad", [["s2_msd"], ["s4_sdd"], ["s3_cc_test"]])
-def test_only_s3_train_may_be_trained_on(params, bad):
+@pytest.mark.parametrize("bad", [["s2_msd"], ["s3_cc_test"], ["s3_cc_train"], ["s4_sdd_test"]])
+def test_only_s4_train_may_be_trained_on(params, bad):
     p = copy.deepcopy(params)
     p["train"]["extra_sets"] = bad
     with pytest.raises(SystemExit, match="extra_sets may only contain"):

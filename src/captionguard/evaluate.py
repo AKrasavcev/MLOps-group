@@ -24,7 +24,7 @@ from captionguard.metrics import binary_metrics, fpr, length_bucket
 from captionguard.tracking import setup
 from captionguard.train import load_training_data
 
-DRIFT_EVAL_SETS = ("s2_msd", "s3_cc_test", "s4_sdd")
+DRIFT_EVAL_SETS = ("s2_msd", "s3_cc_test", "s4_sdd_test")
 
 
 def predict(model, df: pd.DataFrame) -> pd.DataFrame:

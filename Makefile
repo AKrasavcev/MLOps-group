@@ -1,7 +1,7 @@
 # Single entry point for common commands (AGENTS.md §6).
 TF := terraform -chdir=terraform
 
-.PHONY: up down destroy tailnet install data train gate register lint test
+.PHONY: up down destroy tailnet install data train gate register retrain reproduce lint test
 
 ## up: create the local kind cluster from zero (idempotent, safe to re-run)
 up:
@@ -46,6 +46,19 @@ gate:
 ## register: new MLflow version from models/run.json as @candidate (promote: python -m captionguard.register promote)
 register:
 	python -m captionguard.register register
+
+## retrain: S4 retrain (LP-MC + s4_sdd_train) -> gate -> new version as @candidate. Promotion needs a human
+##          (python -m captionguard.register promote). Leaves params.yaml with the new extra_sets.
+retrain:
+	dvc exp run -S 'train.extra_sets=[s4_sdd_train]'
+	python -m captionguard.gate
+	python -m captionguard.register register
+
+## reproduce: NFR-07, re-train from the DVC data and compare with the committed metrics (±0.01)
+reproduce:
+	dvc repro -f -s train
+	dvc repro -f -s evaluate
+	python -m captionguard.reproduce
 
 ## lint: ruff
 lint:

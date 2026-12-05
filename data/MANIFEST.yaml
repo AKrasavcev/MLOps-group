@@ -33,9 +33,8 @@ datasets:
     license: CC BY 4.0
     license_source: "HF dataset card (`license: cc-by-4.0`)"
     license_verified: true
-    role: "drift S3 (new generator); train split only for the S3 retrain, test split for its evaluation"
+    role: "drift S3 (new generator); test split only, never used for training"
     files:
-      train: data/train-00000-of-00001.parquet
       test: data/test-00000-of-00001.parquet
 
   song_describer:
@@ -45,6 +44,6 @@ datasets:
     license: CC BY-SA 4.0
     license_source: "upstream Song Describer Dataset (Zenodo record 10072001); the HF mirror's card has no license field"
     license_verified: false
-    role: "drift S4 (new human source); never used for training"
+    role: "drift S4 (new human source); 80 % of tracks used only for the S4 retrain, 20 % held out"
     files:
       original: data/original-00000-of-00001.parquet

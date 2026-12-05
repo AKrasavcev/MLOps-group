@@ -6,7 +6,7 @@
 - Model threshold: best F1 on validation among thresholds with FPR(human) <= threshold.max_val_fpr
   (protects human writers).
 - Baseline threshold: best F1 on validation (gives the baseline its best shot, so the +0.10 gate is fair).
-- train.extra_sets lists drift sets to add to the training data. Only s3_cc_train is allowed (S3 retrain).
+- train.extra_sets lists drift sets to add to the training data. Only s4_sdd_train is allowed (S4 retrain).
 
 Outputs: models/model and models/baseline (MLflow pyfunc dirs, DVC-tracked) and models/run.json
 (run ids + model URI, read by evaluate and register).
@@ -34,7 +34,7 @@ from captionguard.models.pyfunc import CaptionGuardModel
 from captionguard.models.tfidf import make_tfidf
 from captionguard.tracking import setup
 
-ALLOWED_EXTRA_SETS = {"s3_cc_train"}  # AGENTS.md §3 rule 6
+ALLOWED_EXTRA_SETS = {"s4_sdd_train"}  # AGENTS.md §3 rule 6
 CODE_PATH = str(ROOT / "src" / "captionguard")
 INPUT_EXAMPLE = pd.DataFrame({"text": [
     "A mellow acoustic folk song with soft female vocals, fingerpicked guitar and a gentle violin melody "

@@ -76,7 +76,7 @@ stages:
       - src/captionguard/tracking.py
       - src/captionguard/config.py
       - data/processed
-      - data/drift/s3_cc_train.parquet
+      - data/drift/s4_sdd_train.parquet
     params:
       - seed
       - train

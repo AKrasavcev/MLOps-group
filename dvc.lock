@@ -66,7 +66,6 @@ stages:
     params:
       data/MANIFEST.yaml:
         datasets.conceptcaps.files:
-          train: data/train-00000-of-00001.parquet
           test: data/test-00000-of-00001.parquet
         datasets.conceptcaps.hf_id: bsienkiewicz/ConceptCaps
         datasets.conceptcaps.revision: 31aed55ba9ff564f12e35d3fcc88fd4a7435adfb
@@ -82,9 +81,9 @@ stages:
     outs:
     - path: data/raw/conceptcaps
       hash: md5
-      md5: d62e96a7b96b9671d2291f0553f4fd9d.dir
-      size: 3084443
-      nfiles: 2
+      md5: 7ef6d5861d0032460480d636da26a3f6.dir
+      size: 549955
+      nfiles: 1
     - path: data/raw/msd
       hash: md5
       md5: f94cb03af72c6a44fd1ec600ff7dc699.dir
@@ -104,9 +103,9 @@ stages:
       size: 844991
     - path: data/raw/conceptcaps
       hash: md5
-      md5: d62e96a7b96b9671d2291f0553f4fd9d.dir
-      size: 3084443
-      nfiles: 2
+      md5: 7ef6d5861d0032460480d636da26a3f6.dir
+      size: 549955
+      nfiles: 1
     - path: data/raw/msd
       hash: md5
       md5: f94cb03af72c6a44fd1ec600ff7dc699.dir
@@ -123,8 +122,8 @@ stages:
       size: 2712
     - path: src/captionguard/data/drift.py
       hash: md5
-      md5: d853bc5bfa539cecc09dd27e3bed5ca8
-      size: 5432
+      md5: 91cc57a49f01dc035608c43abadf35e0
+      size: 5374
     - path: src/captionguard/text.py
       hash: md5
       md5: 077ed59de035bd89314cd685a0d5f5ad
@@ -132,6 +131,7 @@ stages:
     params:
       params.yaml:
         drift:
+          sdd_test_fraction: 0.2
           msd_sample: 5000
           msd_ai_columns:
           - caption_writing
@@ -142,16 +142,16 @@ stages:
     outs:
     - path: data/drift
       hash: md5
-      md5: b87c80f62610711592f338f50bde0aa1.dir
-      size: 3236074
+      md5: 4c985cf26019dfeea8f396d840dae0a1.dir
+      size: 1959965
       nfiles: 5
   train:
     cmd: python -m captionguard.train
     deps:
-    - path: data/drift/s3_cc_train.parquet
+    - path: data/drift/s4_sdd_train.parquet
       hash: md5
-      md5: 7afa0b8830823b6a241f0126c495cc82
-      size: 1281365
+      md5: 1efd8be37058d6d05e314fa82a0fec19
+      size: 54012
     - path: data/processed
       hash: md5
       md5: b58a8db6677ae084e4de4437ec53bd9d.dir
@@ -180,8 +180,8 @@ stages:
       size: 496
     - path: src/captionguard/train.py
       hash: md5
-      md5: 9602ef964696f43e99e3c27810a550e8
-      size: 8550
+      md5: de416fb6e20c69d6ffc46e899823a853
+      size: 8552
     params:
       params.yaml:
         mlflow:
@@ -215,25 +215,25 @@ stages:
     outs:
     - path: models/baseline
       hash: md5
-      md5: 259e4777d45b7ffd44c51492747416fa.dir
-      size: 49172
-      nfiles: 26
+      md5: 4ce317a16ad7925fbbdf49c5667ddd38.dir
+      size: 50152
+      nfiles: 27
     - path: models/model
       hash: md5
-      md5: 12343c8bdcd32000abcd42df5f42876e.dir
-      size: 2115760
-      nfiles: 26
+      md5: b30330edaa438e11efa0ed99b98a860a.dir
+      size: 2116740
+      nfiles: 27
     - path: models/run.json
       hash: md5
-      md5: 8804a18eb8ad3fb200e11cffd486a650
+      md5: f0a54e5200720d9a90c4a00632adb481
       size: 308
   evaluate:
     cmd: python -m captionguard.evaluate
     deps:
     - path: data/drift
       hash: md5
-      md5: b87c80f62610711592f338f50bde0aa1.dir
-      size: 3236074
+      md5: 4c985cf26019dfeea8f396d840dae0a1.dir
+      size: 1959965
       nfiles: 5
     - path: data/processed
       hash: md5
@@ -242,35 +242,35 @@ stages:
       nfiles: 2
     - path: models/baseline
       hash: md5
-      md5: 259e4777d45b7ffd44c51492747416fa.dir
-      size: 49172
-      nfiles: 26
+      md5: 4ce317a16ad7925fbbdf49c5667ddd38.dir
+      size: 50152
+      nfiles: 27
     - path: models/model
       hash: md5
-      md5: 12343c8bdcd32000abcd42df5f42876e.dir
-      size: 2115760
-      nfiles: 26
+      md5: b30330edaa438e11efa0ed99b98a860a.dir
+      size: 2116740
+      nfiles: 27
     - path: models/run.json
       hash: md5
-      md5: 8804a18eb8ad3fb200e11cffd486a650
+      md5: f0a54e5200720d9a90c4a00632adb481
       size: 308
     - path: src/captionguard/evaluate.py
       hash: md5
-      md5: 3bcadd0489824f886f48a6df281cbdbc
-      size: 4202
+      md5: 9478a28ef0299e6f924b84ef70f234ec
+      size: 4207
     - path: src/captionguard/metrics.py
       hash: md5
       md5: 91abd1aa23f45d6af72710c299a040c4
       size: 3040
     - path: src/captionguard/train.py
       hash: md5
-      md5: 9602ef964696f43e99e3c27810a550e8
-      size: 8550
+      md5: de416fb6e20c69d6ffc46e899823a853
+      size: 8552
     params:
       params.yaml:
         train.extra_sets: []
     outs:
     - path: metrics/metrics.json
       hash: md5
-      md5: 6d71eeb30f36b6aa1fabf23118757ed5
-      size: 831
+      md5: a553fa483a82bc6147ab33c792c41e08
+      size: 841

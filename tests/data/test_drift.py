@@ -26,7 +26,7 @@ def test_all_sets_present_and_valid(drift):
 
 
 @pytest.mark.parametrize(
-    ("name", "label"), [("s2_msd", AI), ("s3_cc_train", AI), ("s3_cc_test", AI), ("s4_sdd", HUMAN)]
+    ("name", "label"), [("s2_msd", AI), ("s3_cc_test", AI), ("s4_sdd_train", HUMAN), ("s4_sdd_test", HUMAN)]
 )
 def test_labels(drift, name, label):
     assert set(drift[name]["label"]) == {label}
@@ -36,11 +36,11 @@ def test_s1_is_the_lpmc_test_split(drift, processed_fixture):
     pd.testing.assert_frame_equal(drift["s1_lpmc_test"], processed_fixture["test"])
 
 
-def test_conceptcaps_train_has_no_test_ids(drift):
-    raw_train = pd.read_parquet(FIXTURES / "conceptcaps" / "train.parquet")
-    raw_test = pd.read_parquet(FIXTURES / "conceptcaps" / "test.parquet")
-    assert set(raw_train["id"]) & set(raw_test["id"]), "fixture should contain leaked ids"
-    assert not set(drift["s3_cc_train"]["item_id"]) & set(drift["s3_cc_test"]["item_id"])
+def test_song_describer_split_by_track(drift):
+    train, test = drift["s4_sdd_train"], drift["s4_sdd_test"]
+    assert train["item_id"].duplicated().any(), "fixture should contain tracks with several captions"
+    assert not set(train["item_id"]) & set(test["item_id"])
+    assert len(train) > len(test) > 0
 
 
 def test_msd_never_uses_excluded_column(drift):
