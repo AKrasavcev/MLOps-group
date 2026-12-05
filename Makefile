@@ -29,9 +29,10 @@ tailnet:
 install:
 	pip install -r requirements-dev.txt -e .
 
-## data: download LP-MusicCaps-MC (pinned revision) and build data/processed/{train,test}.parquet
+## data: download all datasets (pinned revisions), build data/processed/ and data/drift/
+##       (from a clean clone run `dvc pull` first; the gated msd download needs HF_TOKEN)
 data:
-	dvc repro prepare
+	dvc repro prepare prepare_drift
 
 ## lint: ruff
 lint:

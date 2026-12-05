@@ -162,7 +162,8 @@ it shows that the alert pipeline works.
 ```bash
 python -m venv .venv && source .venv/bin/activate
 make install   # requirements-dev.txt + the captionguard package (editable)
-make data      # dvc repro prepare: HF download at the pinned revision -> data/processed/
+dvc pull       # data from the DVC remote (needs the tailnet + your key, see below)
+make data      # dvc repro: rebuilds only what is out of date -> data/processed/, data/drift/
 make test      # unit + data contract tests on the committed fixture
 ```
 
@@ -173,6 +174,11 @@ make test      # unit + data contract tests on the committed fixture
 - Processed schema (`data/processed/{train,test}.parquet`): `item_id` (ytid), `text`, `label` (0 = human,
   1 = ai), `source` (`lpmc_human`, `lpmc_writing`, …), `n_words`. The rules are in
   [src/captionguard/data/contracts.py](src/captionguard/data/contracts.py).
+- Drift sets (`data/drift/`, same schema, one source per file): `s1_lpmc_test` (copy of test), `s2_msd`
+  (5k LP-MusicCaps-MSD tracks, ai), `s3_cc_train` / `s3_cc_test` (ConceptCaps, ai), `s4_sdd` (Song Describer,
+  human). ConceptCaps' own splits share concept ids, so train rows with a test id are dropped.
+  Only `s3_cc_train` may ever be trained on (S3 retrain). LP-MusicCaps-MSD is gated: downloading it again
+  needs `HF_TOKEN` from an account that accepted its terms; everyone else uses `dvc pull`.
 - The 15-word minimum lives in [src/captionguard/text.py](src/captionguard/text.py); the API should import it
   so the 422 rule matches training.
 

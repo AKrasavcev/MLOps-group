@@ -18,8 +18,8 @@ datasets:
     hf_id: seungheondoh/LP-MusicCaps-MSD
     url: https://huggingface.co/datasets/seungheondoh/LP-MusicCaps-MSD
     revision: 6742bcb0baa52ce5ca10c0279725774789e7729e
-    license: MIT
-    license_source: "assumed same as LP-MusicCaps-MC (same authors); the card is gated, check it after accepting the terms"
+    license: "MIT (assumed, see license_source)"
+    license_source: "not stated: the gated card (checked 2026-12-06) and the seungheondoh/lp-music-caps GitHub repo have no license; assumed MIT like LP-MusicCaps-MC (same authors). Used only for drift replay, never for training"
     license_verified: false
     gated: true            # needs a Hugging Face login that accepted the terms (HF_TOKEN)
     role: "drift S2 (new topic, same generator); subsampled, never used for training"

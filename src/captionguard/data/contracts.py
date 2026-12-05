@@ -34,8 +34,8 @@ def check_processed(df: pd.DataFrame, min_words: int = MIN_WORDS) -> list[str]:
         errors.append(f"{int((df['n_words'] < min_words).sum())} rows with fewer than {min_words} words")
     if not df["text"].map(count_words).equals(df["n_words"]):
         errors.append("n_words does not match count_words(text)")
-    if df.duplicated(["item_id", "source"]).any():
-        errors.append("duplicate (item_id, source) rows")
+    if df.duplicated(["item_id", "text"]).any():
+        errors.append("duplicate (item_id, text) rows")
     return errors
 
 

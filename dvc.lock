@@ -5,22 +5,15 @@ stages:
     deps:
     - path: src/captionguard/data/download.py
       hash: md5
-      md5: 92538d5101c1ea3a42a925cd9ad55022
-      size: 1588
+      md5: 3da536f9c539d11ec3bcf1e26291587d
+      size: 2216
     params:
       data/MANIFEST.yaml:
-        datasets.lpmc:
-          hf_id: seungheondoh/LP-MusicCaps-MC
-          url: https://huggingface.co/datasets/seungheondoh/LP-MusicCaps-MC
-          revision: f5a1c552bcf72364b50e5e12623f2051daa78798
-          license: MIT
-          license_source: 'HF dataset card (`license: mit`)'
-          license_verified: true
-          role: core train/test (human = caption_ground_truth, ai = 
-            caption_writing/summary/paraphrase)
-          files:
-            train: data/train-00000-of-00001-c4a67f61bdb1fbf4.parquet
-            test: data/test-00000-of-00001-7f4171b43c96395e.parquet
+        datasets.lpmc.files:
+          train: data/train-00000-of-00001-c4a67f61bdb1fbf4.parquet
+          test: data/test-00000-of-00001-7f4171b43c96395e.parquet
+        datasets.lpmc.hf_id: seungheondoh/LP-MusicCaps-MC
+        datasets.lpmc.revision: f5a1c552bcf72364b50e5e12623f2051daa78798
     outs:
     - path: data/raw/lpmc
       hash: md5
@@ -37,8 +30,8 @@ stages:
       nfiles: 2
     - path: src/captionguard/data/contracts.py
       hash: md5
-      md5: fc92d49e72dd248c0a680b9818e7f03e
-      size: 2716
+      md5: 14c443dd2d690fdc5bcc46ec559b777b
+      size: 2712
     - path: src/captionguard/data/prepare.py
       hash: md5
       md5: 3dd3d13b65f6334bf37187faf1be726f
@@ -63,3 +56,92 @@ stages:
       md5: b58a8db6677ae084e4de4437ec53bd9d.dir
       size: 1552689
       nfiles: 2
+  download_drift:
+    cmd: python -m captionguard.data.download msd conceptcaps song_describer
+    deps:
+    - path: src/captionguard/data/download.py
+      hash: md5
+      md5: 3da536f9c539d11ec3bcf1e26291587d
+      size: 2216
+    params:
+      data/MANIFEST.yaml:
+        datasets.conceptcaps.files:
+          train: data/train-00000-of-00001.parquet
+          test: data/test-00000-of-00001.parquet
+        datasets.conceptcaps.hf_id: bsienkiewicz/ConceptCaps
+        datasets.conceptcaps.revision: 31aed55ba9ff564f12e35d3fcc88fd4a7435adfb
+        datasets.msd.files:
+          test: data/test-00000-of-00001-dcf74b4dfad2da31.parquet
+        datasets.msd.hf_id: seungheondoh/LP-MusicCaps-MSD
+        datasets.msd.revision: 6742bcb0baa52ce5ca10c0279725774789e7729e
+        datasets.song_describer.files:
+          original: data/original-00000-of-00001.parquet
+        datasets.song_describer.hf_id: seungheondoh/eval-song_describer
+        datasets.song_describer.revision: 
+          696317bc4d2b675c69e3c99d6026033bee27937d
+    outs:
+    - path: data/raw/conceptcaps
+      hash: md5
+      md5: d62e96a7b96b9671d2291f0553f4fd9d.dir
+      size: 3084443
+      nfiles: 2
+    - path: data/raw/msd
+      hash: md5
+      md5: f94cb03af72c6a44fd1ec600ff7dc699.dir
+      size: 20463141
+      nfiles: 1
+    - path: data/raw/song_describer
+      hash: md5
+      md5: 0188b575200450a3c43c95fe1136bc53.dir
+      size: 111441
+      nfiles: 1
+  prepare_drift:
+    cmd: python -m captionguard.data.drift
+    deps:
+    - path: data/processed/test.parquet
+      hash: md5
+      md5: 7277391f4e06ef1802385bf26d7fda99
+      size: 844991
+    - path: data/raw/conceptcaps
+      hash: md5
+      md5: d62e96a7b96b9671d2291f0553f4fd9d.dir
+      size: 3084443
+      nfiles: 2
+    - path: data/raw/msd
+      hash: md5
+      md5: f94cb03af72c6a44fd1ec600ff7dc699.dir
+      size: 20463141
+      nfiles: 1
+    - path: data/raw/song_describer
+      hash: md5
+      md5: 0188b575200450a3c43c95fe1136bc53.dir
+      size: 111441
+      nfiles: 1
+    - path: src/captionguard/data/contracts.py
+      hash: md5
+      md5: 14c443dd2d690fdc5bcc46ec559b777b
+      size: 2712
+    - path: src/captionguard/data/drift.py
+      hash: md5
+      md5: d853bc5bfa539cecc09dd27e3bed5ca8
+      size: 5432
+    - path: src/captionguard/text.py
+      hash: md5
+      md5: 077ed59de035bd89314cd685a0d5f5ad
+      size: 320
+    params:
+      params.yaml:
+        drift:
+          msd_sample: 5000
+          msd_ai_columns:
+          - caption_writing
+          - caption_summary
+          - caption_paraphrase
+        prepare.min_words: 15
+        seed: 42
+    outs:
+    - path: data/drift
+      hash: md5
+      md5: b87c80f62610711592f338f50bde0aa1.dir
+      size: 3236074
+      nfiles: 5

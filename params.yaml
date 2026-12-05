@@ -8,3 +8,10 @@ prepare:
     - caption_writing
     - caption_summary
     - caption_paraphrase
+
+drift:
+  msd_sample: 5000                    # S2 tracks drawn (seeded) from the LP-MusicCaps-MSD test split
+  msd_ai_columns:                     # one per track, like prepare.ai_columns
+    - caption_writing
+    - caption_summary
+    - caption_paraphrase
