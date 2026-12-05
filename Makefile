@@ -1,7 +1,7 @@
 # Single entry point for common commands (AGENTS.md §6).
 TF := terraform -chdir=terraform
 
-.PHONY: up down destroy tailnet install data train lint test
+.PHONY: up down destroy tailnet install data train gate register lint test
 
 ## up: create the local kind cluster from zero (idempotent, safe to re-run)
 up:
@@ -38,6 +38,14 @@ data:
 ##        (team server: export your MLFLOW_TRACKING_* first; unset = local mlflow.db, drafts only)
 train:
 	dvc repro evaluate
+
+## gate: fail (exit 1) if metrics/metrics.json misses any quality gate in params.yaml
+gate:
+	python -m captionguard.gate
+
+## register: new MLflow version from models/run.json as @candidate (promote: python -m captionguard.register promote)
+register:
+	python -m captionguard.register register
 
 ## lint: ruff
 lint:

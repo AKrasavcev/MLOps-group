@@ -171,9 +171,9 @@ stages:
       size: 3040
     - path: src/captionguard/models
       hash: md5
-      md5: 3e318336a3fef03e0bbc78300792bca6.dir
-      size: 9298
-      nfiles: 8
+      md5: 438d1f6d9deb7f08f4184d9fabad0c11.dir
+      size: 3391
+      nfiles: 4
     - path: src/captionguard/tracking.py
       hash: md5
       md5: 9688f036811a860639e2642e53f98648

@@ -200,6 +200,20 @@ make train     # dvc repro evaluate: baseline + v1 -> models/, metrics/metrics.j
 - Run tags: `git_commit`, `dvc_data_md5`, `dvc_drift_md5`, `seed`, `model_type`; inputs logged with `log_input`.
 - Without `MLFLOW_TRACKING_URI`, runs go to a local `mlflow.db` (git-ignored). Those are drafts (PLAN §2.7).
 
+### Quality gate and registry
+
+```bash
+make gate                                    # all gates in params.yaml `gate:`; exit 1 if any fails
+python -m captionguard.gate --set f1_ai_min=0.999   # red run without a weak model
+make register                                # models/run.json -> new version of `captionguard`, @candidate
+python -m captionguard.register promote      # @candidate -> @champion, old champion -> @previous
+python -m captionguard.register rollback     # @champion -> @previous (again = undo)
+python -m captionguard.register register --promote  # first deploy: straight to @champion
+```
+
+Gates: F1(ai) ≥ 0.90, FPR(human) ≤ 0.05, F1 − baseline F1 ≥ 0.10, `ytid` overlap = 0.
+Each version is tagged with `git_commit`, `dvc_data_md5`, `model_type`, `threshold` and the test metrics.
+
 ## Connecting to the DVC remote
 
 Data and model artifacts are tracked with DVC. The DVC remote is an SSH server
