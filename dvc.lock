@@ -1,0 +1,65 @@
+schema: '2.0'
+stages:
+  download:
+    cmd: python -m captionguard.data.download lpmc
+    deps:
+    - path: src/captionguard/data/download.py
+      hash: md5
+      md5: 92538d5101c1ea3a42a925cd9ad55022
+      size: 1588
+    params:
+      data/MANIFEST.yaml:
+        datasets.lpmc:
+          hf_id: seungheondoh/LP-MusicCaps-MC
+          url: https://huggingface.co/datasets/seungheondoh/LP-MusicCaps-MC
+          revision: f5a1c552bcf72364b50e5e12623f2051daa78798
+          license: MIT
+          license_source: 'HF dataset card (`license: mit`)'
+          license_verified: true
+          role: core train/test (human = caption_ground_truth, ai = 
+            caption_writing/summary/paraphrase)
+          files:
+            train: data/train-00000-of-00001-c4a67f61bdb1fbf4.parquet
+            test: data/test-00000-of-00001-7f4171b43c96395e.parquet
+    outs:
+    - path: data/raw/lpmc
+      hash: md5
+      md5: f367af3cd2479d4f75df9ba028e2af51.dir
+      size: 4715997
+      nfiles: 2
+  prepare:
+    cmd: python -m captionguard.data.prepare
+    deps:
+    - path: data/raw/lpmc
+      hash: md5
+      md5: f367af3cd2479d4f75df9ba028e2af51.dir
+      size: 4715997
+      nfiles: 2
+    - path: src/captionguard/data/contracts.py
+      hash: md5
+      md5: fc92d49e72dd248c0a680b9818e7f03e
+      size: 2716
+    - path: src/captionguard/data/prepare.py
+      hash: md5
+      md5: 3dd3d13b65f6334bf37187faf1be726f
+      size: 3346
+    - path: src/captionguard/text.py
+      hash: md5
+      md5: 077ed59de035bd89314cd685a0d5f5ad
+      size: 320
+    params:
+      params.yaml:
+        prepare:
+          min_words: 15
+          human_column: caption_ground_truth
+          ai_columns:
+          - caption_writing
+          - caption_summary
+          - caption_paraphrase
+        seed: 42
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: b58a8db6677ae084e4de4437ec53bd9d.dir
+      size: 1552689
+      nfiles: 2

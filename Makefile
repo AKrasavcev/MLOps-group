@@ -1,7 +1,7 @@
 # Single entry point for common commands (AGENTS.md §6).
 TF := terraform -chdir=terraform
 
-.PHONY: up down destroy tailnet
+.PHONY: up down destroy tailnet install data lint test
 
 ## up: create the local kind cluster from zero (idempotent, safe to re-run)
 up:
@@ -24,3 +24,19 @@ tailnet:
 	tailscale serve --bg --https=443 http://127.0.0.1:5000
 	tailscale serve --bg --https=8443 http://127.0.0.1:3000
 	tailscale serve status
+
+## install: Python deps for data/training/tests + the captionguard package (editable), into the active venv
+install:
+	pip install -r requirements-dev.txt -e .
+
+## data: download LP-MusicCaps-MC (pinned revision) and build data/processed/{train,test}.parquet
+data:
+	dvc repro prepare
+
+## lint: ruff
+lint:
+	ruff check .
+
+## test: unit + data contract tests (fixture only, no DVC remote or cluster needed)
+test:
+	pytest

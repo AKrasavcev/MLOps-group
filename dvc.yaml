@@ -1,0 +1,24 @@
+# Pipeline (AGENTS.md §5). `dvc repro` runs whatever is out of date; outputs go to the DVC remote.
+stages:
+  download:
+    cmd: python -m captionguard.data.download lpmc
+    deps:
+      - src/captionguard/data/download.py
+    params:
+      - data/MANIFEST.yaml:
+          - datasets.lpmc
+    outs:
+      - data/raw/lpmc
+
+  prepare:
+    cmd: python -m captionguard.data.prepare
+    deps:
+      - src/captionguard/data/prepare.py
+      - src/captionguard/data/contracts.py
+      - src/captionguard/text.py
+      - data/raw/lpmc
+    params:
+      - seed
+      - prepare
+    outs:
+      - data/processed
