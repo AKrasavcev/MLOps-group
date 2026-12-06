@@ -1,0 +1,276 @@
+schema: '2.0'
+stages:
+  download:
+    cmd: python -m captionguard.data.download lpmc
+    deps:
+    - path: src/captionguard/data/download.py
+      hash: md5
+      md5: 3da536f9c539d11ec3bcf1e26291587d
+      size: 2216
+    params:
+      data/MANIFEST.yaml:
+        datasets.lpmc.files:
+          train: data/train-00000-of-00001-c4a67f61bdb1fbf4.parquet
+          test: data/test-00000-of-00001-7f4171b43c96395e.parquet
+        datasets.lpmc.hf_id: seungheondoh/LP-MusicCaps-MC
+        datasets.lpmc.revision: f5a1c552bcf72364b50e5e12623f2051daa78798
+    outs:
+    - path: data/raw/lpmc
+      hash: md5
+      md5: f367af3cd2479d4f75df9ba028e2af51.dir
+      size: 4715997
+      nfiles: 2
+  prepare:
+    cmd: python -m captionguard.data.prepare
+    deps:
+    - path: data/raw/lpmc
+      hash: md5
+      md5: f367af3cd2479d4f75df9ba028e2af51.dir
+      size: 4715997
+      nfiles: 2
+    - path: src/captionguard/data/contracts.py
+      hash: md5
+      md5: 14c443dd2d690fdc5bcc46ec559b777b
+      size: 2712
+    - path: src/captionguard/data/prepare.py
+      hash: md5
+      md5: 3dd3d13b65f6334bf37187faf1be726f
+      size: 3346
+    - path: src/captionguard/text.py
+      hash: md5
+      md5: 077ed59de035bd89314cd685a0d5f5ad
+      size: 320
+    params:
+      params.yaml:
+        prepare:
+          min_words: 15
+          human_column: caption_ground_truth
+          ai_columns:
+          - caption_writing
+          - caption_summary
+          - caption_paraphrase
+        seed: 42
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: b58a8db6677ae084e4de4437ec53bd9d.dir
+      size: 1552689
+      nfiles: 2
+  download_drift:
+    cmd: python -m captionguard.data.download msd conceptcaps song_describer
+    deps:
+    - path: src/captionguard/data/download.py
+      hash: md5
+      md5: 3da536f9c539d11ec3bcf1e26291587d
+      size: 2216
+    params:
+      data/MANIFEST.yaml:
+        datasets.conceptcaps.files:
+          test: data/test-00000-of-00001.parquet
+        datasets.conceptcaps.hf_id: bsienkiewicz/ConceptCaps
+        datasets.conceptcaps.revision: 31aed55ba9ff564f12e35d3fcc88fd4a7435adfb
+        datasets.msd.files:
+          test: data/test-00000-of-00001-dcf74b4dfad2da31.parquet
+        datasets.msd.hf_id: seungheondoh/LP-MusicCaps-MSD
+        datasets.msd.revision: 6742bcb0baa52ce5ca10c0279725774789e7729e
+        datasets.song_describer.files:
+          original: data/original-00000-of-00001.parquet
+        datasets.song_describer.hf_id: seungheondoh/eval-song_describer
+        datasets.song_describer.revision: 
+          696317bc4d2b675c69e3c99d6026033bee27937d
+    outs:
+    - path: data/raw/conceptcaps
+      hash: md5
+      md5: 7ef6d5861d0032460480d636da26a3f6.dir
+      size: 549955
+      nfiles: 1
+    - path: data/raw/msd
+      hash: md5
+      md5: f94cb03af72c6a44fd1ec600ff7dc699.dir
+      size: 20463141
+      nfiles: 1
+    - path: data/raw/song_describer
+      hash: md5
+      md5: 0188b575200450a3c43c95fe1136bc53.dir
+      size: 111441
+      nfiles: 1
+  prepare_drift:
+    cmd: python -m captionguard.data.drift
+    deps:
+    - path: data/processed/test.parquet
+      hash: md5
+      md5: 7277391f4e06ef1802385bf26d7fda99
+      size: 844991
+    - path: data/raw/conceptcaps
+      hash: md5
+      md5: 7ef6d5861d0032460480d636da26a3f6.dir
+      size: 549955
+      nfiles: 1
+    - path: data/raw/msd
+      hash: md5
+      md5: f94cb03af72c6a44fd1ec600ff7dc699.dir
+      size: 20463141
+      nfiles: 1
+    - path: data/raw/song_describer
+      hash: md5
+      md5: 0188b575200450a3c43c95fe1136bc53.dir
+      size: 111441
+      nfiles: 1
+    - path: src/captionguard/data/contracts.py
+      hash: md5
+      md5: 14c443dd2d690fdc5bcc46ec559b777b
+      size: 2712
+    - path: src/captionguard/data/drift.py
+      hash: md5
+      md5: 91cc57a49f01dc035608c43abadf35e0
+      size: 5374
+    - path: src/captionguard/text.py
+      hash: md5
+      md5: 077ed59de035bd89314cd685a0d5f5ad
+      size: 320
+    params:
+      params.yaml:
+        drift:
+          sdd_test_fraction: 0.2
+          msd_sample: 5000
+          msd_ai_columns:
+          - caption_writing
+          - caption_summary
+          - caption_paraphrase
+        prepare.min_words: 15
+        seed: 42
+    outs:
+    - path: data/drift
+      hash: md5
+      md5: 4c985cf26019dfeea8f396d840dae0a1.dir
+      size: 1959965
+      nfiles: 5
+  train:
+    cmd: python -m captionguard.train
+    deps:
+    - path: data/drift/s4_sdd_train.parquet
+      hash: md5
+      md5: 1efd8be37058d6d05e314fa82a0fec19
+      size: 54012
+    - path: data/processed
+      hash: md5
+      md5: b58a8db6677ae084e4de4437ec53bd9d.dir
+      size: 1552689
+      nfiles: 2
+    - path: src/captionguard/config.py
+      hash: md5
+      md5: 1f3edfbb58a2a3e3ab628edb94007340
+      size: 793
+    - path: src/captionguard/lineage.py
+      hash: md5
+      md5: a4bfcff5fe285cddc88d1154f9886eef
+      size: 1123
+    - path: src/captionguard/metrics.py
+      hash: md5
+      md5: 91abd1aa23f45d6af72710c299a040c4
+      size: 3040
+    - path: src/captionguard/models
+      hash: md5
+      md5: 438d1f6d9deb7f08f4184d9fabad0c11.dir
+      size: 3391
+      nfiles: 4
+    - path: src/captionguard/tracking.py
+      hash: md5
+      md5: 9688f036811a860639e2642e53f98648
+      size: 496
+    - path: src/captionguard/train.py
+      hash: md5
+      md5: de416fb6e20c69d6ffc46e899823a853
+      size: 8552
+    params:
+      params.yaml:
+        mlflow:
+          experiment: captionguard
+        model:
+          type: tfidf
+          tfidf:
+            char_ngram_range:
+            - 2
+            - 5
+            word_ngram_range:
+            - 1
+            - 2
+            min_df: 2
+            max_features: 200000
+            C: 4.0
+          weak:
+            char_ngram_range:
+            - 1
+            - 1
+            min_df: 1
+            max_features: 20
+            C: 0.01
+            train_fraction: 0.05
+        seed: 42
+        threshold:
+          max_val_fpr: 0.04
+        train:
+          val_fraction: 0.2
+          extra_sets: []
+    outs:
+    - path: models/baseline
+      hash: md5
+      md5: 4ce317a16ad7925fbbdf49c5667ddd38.dir
+      size: 50152
+      nfiles: 27
+    - path: models/model
+      hash: md5
+      md5: b30330edaa438e11efa0ed99b98a860a.dir
+      size: 2116740
+      nfiles: 27
+    - path: models/run.json
+      hash: md5
+      md5: f0a54e5200720d9a90c4a00632adb481
+      size: 308
+  evaluate:
+    cmd: python -m captionguard.evaluate
+    deps:
+    - path: data/drift
+      hash: md5
+      md5: 4c985cf26019dfeea8f396d840dae0a1.dir
+      size: 1959965
+      nfiles: 5
+    - path: data/processed
+      hash: md5
+      md5: b58a8db6677ae084e4de4437ec53bd9d.dir
+      size: 1552689
+      nfiles: 2
+    - path: models/baseline
+      hash: md5
+      md5: 4ce317a16ad7925fbbdf49c5667ddd38.dir
+      size: 50152
+      nfiles: 27
+    - path: models/model
+      hash: md5
+      md5: b30330edaa438e11efa0ed99b98a860a.dir
+      size: 2116740
+      nfiles: 27
+    - path: models/run.json
+      hash: md5
+      md5: f0a54e5200720d9a90c4a00632adb481
+      size: 308
+    - path: src/captionguard/evaluate.py
+      hash: md5
+      md5: 9478a28ef0299e6f924b84ef70f234ec
+      size: 4207
+    - path: src/captionguard/metrics.py
+      hash: md5
+      md5: 91abd1aa23f45d6af72710c299a040c4
+      size: 3040
+    - path: src/captionguard/train.py
+      hash: md5
+      md5: de416fb6e20c69d6ffc46e899823a853
+      size: 8552
+    params:
+      params.yaml:
+        train.extra_sets: []
+    outs:
+    - path: metrics/metrics.json
+      hash: md5
+      md5: a553fa483a82bc6147ab33c792c41e08
+      size: 841

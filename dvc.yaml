@@ -1,0 +1,107 @@
+# Pipeline (AGENTS.md §5). Download stages track only the data-defining manifest keys, so
+# editing a license note does not re-download.
+# `dvc repro` runs whatever is out of date; outputs go to the DVC remote.
+stages:
+  download:
+    cmd: python -m captionguard.data.download lpmc
+    deps:
+      - src/captionguard/data/download.py
+    params:
+      - data/MANIFEST.yaml:
+          - datasets.lpmc.hf_id
+          - datasets.lpmc.revision
+          - datasets.lpmc.files
+    outs:
+      - data/raw/lpmc
+
+  prepare:
+    cmd: python -m captionguard.data.prepare
+    deps:
+      - src/captionguard/data/prepare.py
+      - src/captionguard/data/contracts.py
+      - src/captionguard/text.py
+      - data/raw/lpmc
+    params:
+      - seed
+      - prepare
+    outs:
+      - data/processed
+
+  # Drift sources (AGENTS.md §9). msd is gated: the first download needs HF_TOKEN of an account that
+  # accepted its terms. Everyone else gets the files with `dvc pull`.
+  download_drift:
+    cmd: python -m captionguard.data.download msd conceptcaps song_describer
+    deps:
+      - src/captionguard/data/download.py
+    params:
+      - data/MANIFEST.yaml:
+          - datasets.msd.hf_id
+          - datasets.msd.revision
+          - datasets.msd.files
+          - datasets.conceptcaps.hf_id
+          - datasets.conceptcaps.revision
+          - datasets.conceptcaps.files
+          - datasets.song_describer.hf_id
+          - datasets.song_describer.revision
+          - datasets.song_describer.files
+    outs:
+      - data/raw/msd
+      - data/raw/conceptcaps
+      - data/raw/song_describer
+
+  prepare_drift:
+    cmd: python -m captionguard.data.drift
+    deps:
+      - src/captionguard/data/drift.py
+      - src/captionguard/data/contracts.py
+      - src/captionguard/text.py
+      - data/processed/test.parquet
+      - data/raw/msd
+      - data/raw/conceptcaps
+      - data/raw/song_describer
+    params:
+      - seed
+      - prepare.min_words
+      - drift
+    outs:
+      - data/drift
+
+  train:
+    cmd: python -m captionguard.train
+    deps:
+      - src/captionguard/train.py
+      - src/captionguard/models
+      - src/captionguard/metrics.py
+      - src/captionguard/lineage.py
+      - src/captionguard/tracking.py
+      - src/captionguard/config.py
+      - data/processed
+      - data/drift/s4_sdd_train.parquet
+    params:
+      - seed
+      - train
+      - threshold
+      - model
+      - mlflow
+    outs:
+      - models/model
+      - models/baseline
+      - models/run.json:
+          cache: false
+
+  evaluate:
+    cmd: python -m captionguard.evaluate
+    deps:
+      - src/captionguard/evaluate.py
+      - src/captionguard/metrics.py
+      - src/captionguard/train.py
+      - models/model
+      - models/baseline
+      - models/run.json
+      - data/processed
+      - data/drift
+    params:
+      - train.extra_sets
+    metrics:
+      - metrics/metrics.json:
+          cache: false

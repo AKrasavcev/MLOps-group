@@ -17,3 +17,10 @@ terraform/*.tfvars
 terraform/*.tfplan
 terraform/.terraform.tfstate.lock.info
 terraform/*-config
+
+# Packaging / local MLflow
+*.egg-info/
+build/
+mlruns/
+mlartifacts/
+mlflow.db

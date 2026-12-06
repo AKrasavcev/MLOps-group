@@ -1,7 +1,7 @@
 # Single entry point for common commands (AGENTS.md §6).
 TF := terraform -chdir=terraform
 
-.PHONY: up down destroy tailnet
+.PHONY: up down destroy tailnet install data train gate register retrain reproduce lint test
 
 ## up: create the local kind cluster from zero (idempotent, safe to re-run)
 up:
@@ -24,3 +24,46 @@ tailnet:
 	tailscale serve --bg --https=443 http://127.0.0.1:5000
 	tailscale serve --bg --https=8443 http://127.0.0.1:3000
 	tailscale serve status
+
+## install: Python deps for data/training/tests + the captionguard package (editable), into the active venv
+install:
+	pip install -r requirements-dev.txt -e .
+
+## data: download all datasets (pinned revisions), build data/processed/ and data/drift/
+##       (from a clean clone run `dvc pull` first; the gated msd download needs HF_TOKEN)
+data:
+	dvc repro prepare prepare_drift
+
+## train: train baseline + model, evaluate -> metrics/metrics.json; logs to $MLFLOW_TRACKING_URI
+##        (team server: export your MLFLOW_TRACKING_* first; unset = local mlflow.db, drafts only)
+train:
+	dvc repro evaluate
+
+## gate: fail (exit 1) if metrics/metrics.json misses any quality gate in params.yaml
+gate:
+	python -m captionguard.gate
+
+## register: new MLflow version from models/run.json as @candidate (promote: python -m captionguard.register promote)
+register:
+	python -m captionguard.register register
+
+## retrain: S4 retrain (LP-MC + s4_sdd_train) -> gate -> new version as @candidate. Promotion needs a human
+##          (python -m captionguard.register promote). Leaves params.yaml with the new extra_sets.
+retrain:
+	dvc exp run -S 'train.extra_sets=[s4_sdd_train]'
+	python -m captionguard.gate
+	python -m captionguard.register register
+
+## reproduce: NFR-07, re-train from the DVC data and compare with the committed metrics (±0.01)
+reproduce:
+	dvc repro -f -s train
+	dvc repro -f -s evaluate
+	python -m captionguard.reproduce
+
+## lint: ruff
+lint:
+	ruff check .
+
+## test: unit + data contract tests (fixture only, no DVC remote or cluster needed)
+test:
+	pytest

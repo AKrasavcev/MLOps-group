@@ -157,6 +157,74 @@ kind binds those components to `127.0.0.1`, so Prometheus can't reach them, and 
 "target down" alerts would fire forever. The `Watchdog` alert always fires on purpose:
 it shows that the alert pipeline works.
 
+## Data pipeline (T1)
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+make install   # requirements-dev.txt + the captionguard package (editable)
+dvc pull       # data from the DVC remote (needs the tailnet + your key, see below)
+make data      # dvc repro: rebuilds only what is out of date -> data/processed/, data/drift/
+make test      # unit + data contract tests on the committed fixture
+```
+
+- Sources, pinned revisions and licenses of every dataset: [data/MANIFEST.yaml](data/MANIFEST.yaml).
+- Split: LP-MusicCaps-MC's own train/test split. It is by clip, so no `ytid` is in both (checked).
+- Balance: per clip, the human caption plus **one** LLM caption (`writing` / `summary` / `paraphrase`),
+  drawn with seed `params.yaml: seed` from those with ≥ 15 words. `caption_attribute_prediction` is never used.
+- Processed schema (`data/processed/{train,test}.parquet`): `item_id` (ytid), `text`, `label` (0 = human,
+  1 = ai), `source` (`lpmc_human`, `lpmc_writing`, …), `n_words`. The rules are in
+  [src/captionguard/data/contracts.py](src/captionguard/data/contracts.py).
+- Drift sets (`data/drift/`, same schema, one source per file): `s1_lpmc_test` (copy of test), `s2_msd`
+  (5k LP-MusicCaps-MSD tracks, ai), `s3_cc_test` (ConceptCaps, ai), `s4_sdd_train` / `s4_sdd_test`
+  (Song Describer human captions, split 80/20 by track). Only `s4_sdd_train` may ever be trained on (S4 retrain). LP-MusicCaps-MSD is gated: downloading it again
+  needs `HF_TOKEN` from an account that accepted its terms; everyone else uses `dvc pull`.
+- The 15-word minimum lives in [src/captionguard/text.py](src/captionguard/text.py); the API should import it
+  so the 422 rule matches training.
+
+### Training
+
+```bash
+# your MLflow login from the prod owner (three export lines, never in the repo)
+export MLFLOW_TRACKING_URI=https://aigm-a.tail0d18c6.ts.net MLFLOW_TRACKING_USERNAME=... MLFLOW_TRACKING_PASSWORD=...
+make train     # dvc repro evaluate: baseline + v1 -> models/, metrics/metrics.json, one MLflow run
+```
+
+- `params.yaml: model.type` picks the model: `tfidf` (v1, char 2–5 + word 1–2 TF-IDF + LogisticRegression),
+  `weak` (v3, red-gate demo), `baseline` (word count only). The length baseline is always trained too
+  (nested MLflow run) because the gate compares against it.
+- Threshold: best F1 on a validation split (20 % of train, grouped by `ytid`) among thresholds with
+  FPR(human) ≤ `threshold.max_val_fpr`. It is stored inside the model and logged as a param.
+- Every model is an MLflow pyfunc: DataFrame with `text` → DataFrame with `p_ai`, `label` (`human`/`ai`).
+  `models/model` is the same model as the one logged to the run (`models/run.json` has the ids).
+- Run tags: `git_commit`, `dvc_data_md5`, `dvc_drift_md5`, `seed`, `model_type`; inputs logged with `log_input`.
+- Without `MLFLOW_TRACKING_URI`, runs go to a local `mlflow.db` (git-ignored). Those are drafts (PLAN §2.7).
+
+### Quality gate and registry
+
+```bash
+make gate                                    # all gates in params.yaml `gate:`; exit 1 if any fails
+python -m captionguard.gate --set f1_ai_min=0.999   # red run without a weak model
+make register                                # models/run.json -> new version of `captionguard`, @candidate
+python -m captionguard.register promote      # @candidate -> @champion, old champion -> @previous
+python -m captionguard.register rollback     # @champion -> @previous (again = undo)
+python -m captionguard.register register --promote  # first deploy: straight to @champion
+```
+
+Gates: F1(ai) ≥ 0.90, FPR(human) ≤ 0.05, F1 − baseline F1 ≥ 0.10, `ytid` overlap = 0.
+
+S4 retrain (AGENTS.md §9) and reproducibility (NFR-07):
+
+```bash
+make retrain     # dvc exp run -S train.extra_sets=[s4_sdd_train] -> gate -> register @candidate
+make reproduce   # re-train from DVC data, compare with the committed metrics.json (±0.01)
+```
+
+| | LP-MC F1 | LP-MC FPR | Song Describer held-out FPR | ConceptCaps recall | MSD recall |
+|---|---|---|---|---|---|
+| v1 | 0.991 | 0.017 | 0.695 | 1.000 | 0.996 |
+| v1 + `s4_sdd_train` | 0.989 | 0.005 | 0.046 | 0.997 | 0.878 |
+Each version is tagged with `git_commit`, `dvc_data_md5`, `model_type`, `threshold` and the test metrics.
+
 ## Connecting to the DVC remote
 
 Data and model artifacts are tracked with DVC. The DVC remote is an SSH server
