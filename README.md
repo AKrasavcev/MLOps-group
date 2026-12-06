@@ -82,6 +82,7 @@ Setup on prod. This is done once; the serve config survives reboots.
 2. Create `terraform/terraform.tfvars` (git-ignored), then run `make up`:
    ```hcl
    mlflow_extra_allowed_hosts = ["aigm-a.tail0d18c6.ts.net", "aigm-a.tail0d18c6.ts.net:443"]
+   mlflow_extra_cors_origins  = ["https://aigm-a.tail0d18c6.ts.net"]   # else the UI's POSTs get 403
    mlflow_users               = ["user1", "user2"]   # one MLflow login per teammate
    ```
 
