@@ -30,12 +30,12 @@ stages:
       nfiles: 2
     - path: src/captionguard/data/contracts.py
       hash: md5
-      md5: 14c443dd2d690fdc5bcc46ec559b777b
-      size: 2712
+      md5: 8948b6b2bd3fb5c701044b2957801b11
+      size: 2697
     - path: src/captionguard/data/prepare.py
       hash: md5
-      md5: 3dd3d13b65f6334bf37187faf1be726f
-      size: 3346
+      md5: c82daacaab1e86eac6c79c67fc47aeca
+      size: 3330
     - path: src/captionguard/text.py
       hash: md5
       md5: 077ed59de035bd89314cd685a0d5f5ad
@@ -118,12 +118,12 @@ stages:
       nfiles: 1
     - path: src/captionguard/data/contracts.py
       hash: md5
-      md5: 14c443dd2d690fdc5bcc46ec559b777b
-      size: 2712
+      md5: 8948b6b2bd3fb5c701044b2957801b11
+      size: 2697
     - path: src/captionguard/data/drift.py
       hash: md5
-      md5: 91cc57a49f01dc035608c43abadf35e0
-      size: 5374
+      md5: 19ecfd920f7dbf45b7aae8596af57d04
+      size: 5373
     - path: src/captionguard/text.py
       hash: md5
       md5: 077ed59de035bd89314cd685a0d5f5ad
@@ -171,8 +171,8 @@ stages:
       size: 3040
     - path: src/captionguard/models
       hash: md5
-      md5: 438d1f6d9deb7f08f4184d9fabad0c11.dir
-      size: 3391
+      md5: ab015cac79535ce489759f96e945985d.dir
+      size: 3359
       nfiles: 4
     - path: src/captionguard/tracking.py
       hash: md5
@@ -180,8 +180,8 @@ stages:
       size: 496
     - path: src/captionguard/train.py
       hash: md5
-      md5: de416fb6e20c69d6ffc46e899823a853
-      size: 8552
+      md5: b22e637c4bbcdb53cf80b34f4b04e624
+      size: 8564
     params:
       params.yaml:
         mlflow:
@@ -211,22 +211,23 @@ stages:
           max_val_fpr: 0.04
         train:
           val_fraction: 0.2
-          extra_sets: []
+          extra_sets:
+          - s4_sdd_train
     outs:
     - path: models/baseline
       hash: md5
-      md5: 4ce317a16ad7925fbbdf49c5667ddd38.dir
-      size: 50152
-      nfiles: 27
+      md5: a1f88ce880861d322791c9617f1d9d12.dir
+      size: 54595
+      nfiles: 29
     - path: models/model
       hash: md5
-      md5: b30330edaa438e11efa0ed99b98a860a.dir
-      size: 2116740
-      nfiles: 27
+      md5: 1e12795ba60a4dac2854ff651be37e44.dir
+      size: 2220018
+      nfiles: 29
     - path: models/run.json
       hash: md5
-      md5: f0a54e5200720d9a90c4a00632adb481
-      size: 308
+      md5: 46fd0ed3a5176037cfa1d8bced73b859
+      size: 307
   evaluate:
     cmd: python -m captionguard.evaluate
     deps:
@@ -242,18 +243,18 @@ stages:
       nfiles: 2
     - path: models/baseline
       hash: md5
-      md5: 4ce317a16ad7925fbbdf49c5667ddd38.dir
-      size: 50152
-      nfiles: 27
+      md5: a1f88ce880861d322791c9617f1d9d12.dir
+      size: 54595
+      nfiles: 29
     - path: models/model
       hash: md5
-      md5: b30330edaa438e11efa0ed99b98a860a.dir
-      size: 2116740
-      nfiles: 27
+      md5: 1e12795ba60a4dac2854ff651be37e44.dir
+      size: 2220018
+      nfiles: 29
     - path: models/run.json
       hash: md5
-      md5: f0a54e5200720d9a90c4a00632adb481
-      size: 308
+      md5: 46fd0ed3a5176037cfa1d8bced73b859
+      size: 307
     - path: src/captionguard/evaluate.py
       hash: md5
       md5: 9478a28ef0299e6f924b84ef70f234ec
@@ -264,13 +265,14 @@ stages:
       size: 3040
     - path: src/captionguard/train.py
       hash: md5
-      md5: de416fb6e20c69d6ffc46e899823a853
-      size: 8552
+      md5: b22e637c4bbcdb53cf80b34f4b04e624
+      size: 8564
     params:
       params.yaml:
-        train.extra_sets: []
+        train.extra_sets:
+        - s4_sdd_train
     outs:
     - path: metrics/metrics.json
       hash: md5
-      md5: a553fa483a82bc6147ab33c792c41e08
-      size: 841
+      md5: 4d59b2b3d72c454a4b84751051ae0a16
+      size: 848

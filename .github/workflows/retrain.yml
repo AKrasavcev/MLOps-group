@@ -1,0 +1,214 @@
+name: Retrain
+
+# T2.8 (PLAN §2 #4). Retrain on the prod runner, then a human approves before anything changes in prod:
+#   train:   dvc pull -> retrain (LP-MC train + the chosen extra set) -> quality gate -> register as @candidate
+#            (a red gate stops here, nothing is registered)
+#   promote: waits for approval of the `production` environment (required reviewers = the 3 members)
+#            -> @candidate -> @champion (old champion -> @previous) -> roll the pods onto it -> smoke test
+#            -> on failure, automatic rollback (alias back + rollout undo), as in cd.yml.
+# The image is not rebuilt: the running image is redeployed with the new model version.
+# Triggers: by hand (Actions tab), or by an alert / script through the API:
+#   gh api repos/<owner>/MLOps-group/dispatches -f event_type=retrain \
+#     -F 'client_payload[reason]=LowLiveAccuracy' -F 'client_payload[extra_sets]=s4_sdd_train'
+# Both run the workflow from master only. Self-hosted jobs never run on pull_request (PLAN §2.9).
+# After a promotion, commit the uploaded `retrain-result` files (params.yaml, dvc.lock, metrics.json, run.json)
+# so git matches the champion; CD then sees that run.json already has a version and changes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      extra_sets:
+        description: "Extra training data on top of LP-MC train (s4_sdd_train = S4 retrain; none = LP-MC only)"
+        type: choice
+        options: [s4_sdd_train, none]
+        default: s4_sdd_train
+      reason:
+        description: "Why (alert name, ticket); stored on the model version as tag retrain_reason"
+        required: false
+        default: manual
+  repository_dispatch:
+    types: [retrain]
+
+permissions:
+  contents: read
+
+env:
+  EXTRA_SETS: ${{ inputs.extra_sets || github.event.client_payload.extra_sets || 's4_sdd_train' }}
+  REASON: ${{ inputs.reason || github.event.client_payload.reason || 'repository_dispatch' }}
+
+jobs:
+  train:
+    name: Retrain, gate, register @candidate
+    if: github.ref == 'refs/heads/master'   # reviewed code only
+    runs-on: [self-hosted, prod]
+    timeout-minutes: 60
+    # Training only adds a candidate to the registry; it does not touch the deployment, so it does not
+    # block CD / rollback (group `prod`). Two retrains never run at once.
+    concurrency:
+      group: retrain
+      cancel-in-progress: false
+    outputs:
+      version: ${{ steps.register.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: ./.github/actions/runner-env
+      - uses: ./.github/actions/registry-env    # MLflow login (mlops-ci); PYTHON is replaced by train-env
+      - uses: ./.github/actions/train-env
+
+      - name: Validate inputs
+        run: |
+          case "$EXTRA_SETS" in
+            s4_sdd_train) echo "SETS=[s4_sdd_train]" >> "$GITHUB_ENV" ;;
+            none)         echo "SETS=[]" >> "$GITHUB_ENV" ;;
+            *) echo "::error::extra_sets must be s4_sdd_train or none (only s4_sdd_train may be trained on)"; exit 1 ;;
+          esac
+
+      - name: dvc pull (processed + drift data)
+        run: dvc pull prepare prepare_drift
+
+      # Same as `make retrain` (dvc exp run -S ...), but without git experiment refs: set the param in place
+      # (comments kept), then force train + evaluate, so every retrain is a fresh MLflow run.
+      - name: Train + evaluate
+        run: |
+          sed -i -E "s/^(  extra_sets: )\[[^]]*\]/\1$SETS/" params.yaml
+          grep -E "^  extra_sets: " params.yaml | grep -qF "extra_sets: $SETS" \
+            || { echo "::error::could not set train.extra_sets in params.yaml"; exit 1; }
+          dvc repro -f -s train
+          dvc repro -f -s evaluate
+
+      - name: Quality gate
+        run: python -m captionguard.gate
+
+      - name: Register @candidate
+        id: register
+        run: |
+          python -m captionguard.register --output "$RUNNER_TEMP/register.json" register
+          python - "$RUNNER_TEMP/register.json" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, sys
+          print(f"version={json.load(open(sys.argv[1]))['version']}")
+          PY
+
+      - name: Summary for the approver
+        env:
+          VERSION: ${{ steps.register.outputs.version }}
+        run: |
+          python - >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import os
+          from mlflow import MlflowClient
+          from captionguard.register import MODEL_NAME, CHAMPION, get_alias_version
+          c, v = MlflowClient(), os.environ["VERSION"]
+          c.set_model_version_tag(MODEL_NAME, v, "retrain_reason", os.environ["REASON"])
+          champ = get_alias_version(c, MODEL_NAME, CHAMPION)
+          tags = lambda ver: c.get_model_version(MODEL_NAME, ver).tags if ver else {}
+          new, old = tags(v), tags(champ)
+          print(f"### Candidate v{v} is waiting for approval\n")
+          print(f"Reason: **{os.environ['REASON']}**. Approve the `production` environment to make it @champion.\n")
+          print(f"| | candidate v{v} | champion v{champ or '-'} |\n|---|---|---|")
+          for k in ("f1_ai", "fpr_human", "roc_auc", "baseline_f1", "extra_sets", "model_type", "git_commit"):
+              print(f"| `{k}` | {new.get(k, '-')} | {old.get(k, '-')} |")
+          PY
+
+      - name: Upload retrain result
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: retrain-result
+          path: |
+            params.yaml
+            dvc.lock
+            metrics/metrics.json
+            models/run.json
+
+  promote:
+    name: Promote @candidate (needs approval), roll out, smoke
+    needs: train
+    runs-on: [self-hosted, prod]
+    environment: production   # required reviewers; deployment branches: master only
+    timeout-minutes: 20
+    concurrency:
+      group: prod
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      packages: read   # docker pull of the running GHCR image if it is not in the local docker cache
+    env:
+      VERSION: ${{ needs.train.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: ./.github/actions/runner-env
+      - uses: ./.github/actions/registry-env
+
+      # The approval may come hours later: promote exactly the version this run trained, nothing newer.
+      - name: Promote v${{ env.VERSION }}
+        id: promote
+        run: |
+          $PYTHON - >> "$GITHUB_OUTPUT" <<'PY'
+          import os, sys
+          from mlflow import MlflowClient
+          from captionguard.register import MODEL_NAME, CANDIDATE, CHAMPION, get_alias_version, promote_candidate
+          c, v = MlflowClient(), os.environ["VERSION"]
+          cand = get_alias_version(c, MODEL_NAME, CANDIDATE)
+          if cand != v:
+              sys.exit(f"::error::@{CANDIDATE} is v{cand}, not v{v} from this run; start a new retrain")
+          print(f"before={get_alias_version(c, MODEL_NAME, CHAMPION) or ''}")
+          print(promote_candidate(c, MODEL_NAME), file=sys.stderr)
+          PY
+
+      - name: Image (the one running now)
+        id: image
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image=$(kubectl -n captionguard get deploy captionguard-api -o jsonpath='{.spec.template.spec.containers[0].image}')
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+          echo "old_revision=$(kubectl -n captionguard get deploy captionguard-api \
+            -o jsonpath='{.metadata.annotations.deployment\.kubernetes\.io/revision}')" >> "$GITHUB_OUTPUT"
+          if [[ "$image" == ghcr.io/* ]] && ! docker image inspect "$image" > /dev/null 2>&1; then
+            export DOCKER_CONFIG="$RUNNER_TEMP/docker"   # own docker config, token never in ~/.docker
+            echo "DOCKER_CONFIG=$DOCKER_CONFIG" >> "$GITHUB_ENV"
+            echo "$TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          fi
+
+      - name: Deploy (same image, new model version)
+        env:
+          IMAGE: ${{ steps.image.outputs.image }}
+        run: SKIP_BUILD=1 bash scripts/deploy_api.sh
+
+      - name: Smoke test
+        env:
+          EXPECT_IMAGE: ${{ steps.image.outputs.image }}
+        run: bash scripts/smoke_test.sh "$VERSION"
+
+      - name: Roll back (deploy or smoke test failed)
+        if: failure() && steps.promote.outcome == 'success'
+        env:
+          BEFORE: ${{ steps.promote.outputs.before }}
+          OLD_REVISION: ${{ steps.image.outputs.old_revision }}
+        run: |
+          args=()
+          if [ -n "$BEFORE" ]; then args+=(--alias --to-version "$BEFORE")
+          else echo "::warning::first champion ever, no older model version to roll back to"; fi
+          new_revision=$(kubectl -n captionguard get deploy captionguard-api \
+            -o jsonpath='{.metadata.annotations.deployment\.kubernetes\.io/revision}' 2>/dev/null || true)
+          if [ -n "$OLD_REVISION" ] && [ "$new_revision" != "$OLD_REVISION" ]; then
+            args+=(--undo --to-revision "$OLD_REVISION")
+          fi
+          if [ ${#args[@]} -eq 0 ]; then echo "::error::nothing to roll back to"; exit 1; fi
+          set -o pipefail
+          bash scripts/rollback.sh "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/rollback.log"
+          {
+            echo "### Promotion of v$VERSION failed, rolled back (\`rollback.sh ${args[*]}\`)"
+            echo '```'; tail -5 "$RUNNER_TEMP/rollback.log"; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Summary
+        if: success()
+        run: |
+          {
+            echo "### Promoted"
+            echo ""
+            echo "| | |"
+            echo "|---|---|"
+            echo "| model | \`captionguard\` v$VERSION (@champion), before: v${{ steps.promote.outputs.before }} (now @previous) |"
+            echo "| image | \`${{ steps.image.outputs.image }}\` (unchanged) |"
+            echo "| reason | $REASON |"
+            echo "| next | commit the \`retrain-result\` artifact files to master |"
+          } >> "$GITHUB_STEP_SUMMARY"

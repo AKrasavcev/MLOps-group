@@ -1,0 +1,25 @@
+name: Train env
+description: >
+  For training on the prod runner (retrain.yml). A venv with requirements-dev.txt (training deps + DVC with SSH),
+  cached in the runner's home per requirements hash, put first on PATH (dvc.yaml stages call `python`), and
+  PYTHONPATH=src. Also sets PYTHON (like registry-env). The DVC remote needs no secrets here: the runner user's
+  ~/.ssh/config has the pain-dvc key (scripts/setup_runner.sh).
+runs:
+  using: composite
+  steps:
+    - name: Python venv for training
+      shell: bash
+      run: |
+        hash=$(cat requirements-dev.txt requirements-train.txt | sha256sum | cut -c1-12)
+        venv="$HOME/.cache/captionguard/venv-train-$hash"
+        if [ ! -x "$venv/bin/python" ]; then
+          # Build in a temp dir and move it in place, so a failed pip install never leaves a half-made venv.
+          rm -rf "$venv.tmp"
+          python3 -m venv "$venv.tmp"
+          "$venv.tmp/bin/pip" install -q -r requirements-dev.txt
+          mv "$venv.tmp" "$venv"
+        fi
+        echo "$venv/bin" >> "$GITHUB_PATH"
+        echo "PYTHON=$venv/bin/python" >> "$GITHUB_ENV"
+        echo "PYTHONPATH=$GITHUB_WORKSPACE/src" >> "$GITHUB_ENV"
+        echo "MLFLOW_DISABLE_AGENT_HINT=1" >> "$GITHUB_ENV"

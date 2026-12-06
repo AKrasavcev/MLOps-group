@@ -5,7 +5,7 @@ kind: Deployment
 metadata:
   name: captionguard-api
 spec:
-  replicas: 2                      # T2.7: remove this line once the HPA owns the replica count
+  # no `replicas:`: the HPA (hpa.yaml) owns the replica count, 2..5
   revisionHistoryLimit: 5          # old ReplicaSets kept for `kubectl rollout undo`
   strategy:
     type: RollingUpdate

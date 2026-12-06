@@ -1,0 +1,28 @@
+# Autoscaling on CPU (NFR-05: scale out to >= 3 pods under load). Needs metrics-server (terraform/monitoring.tf)
+# and CPU requests on the container (deployment.yaml). The HPA owns the replica count, so the
+# Deployment has no `replicas:` field (otherwise every `kubectl apply` would reset it).
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: captionguard-api
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: captionguard-api
+  minReplicas: 2          # 2 so that a killed pod or a node-level hiccup never drops the API (chaos test T2.10)
+  maxReplicas: 5          # 5 x 1 CPU limit fits the namespace ResourceQuota (limits.cpu 12) with MLflow + Postgres
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 70}   # % of the 250m request
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies:
+        - {type: Pods, value: 2, periodSeconds: 30}             # at most +2 pods per 30 s
+    scaleDown:
+      stabilizationWindowSeconds: 120                           # 2 min of low load before pods are removed
+      policies:
+        - {type: Pods, value: 1, periodSeconds: 60}
