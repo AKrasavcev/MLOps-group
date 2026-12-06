@@ -250,7 +250,7 @@ forks never touch prod.
 ### CD and rollback ([cd.yml](.github/workflows/cd.yml), [rollback.yml](.github/workflows/rollback.yml))
 
 Both run only on the self-hosted prod runner and only from `master`, one at a time (concurrency group `prod`,
-shared with `retrain.yml` later). **CD** starts by itself when CI is green on a push to `master`
+shared with the promote job of [retrain.yml](#retrain-retrainyml)). **CD** starts by itself when CI is green on a push to `master`
 (or by hand: Actions → CD → Run workflow):
 
 | Step | What happens | If it fails |
@@ -290,6 +290,35 @@ On prod, use the workflow (it is logged and does not run alongside a deploy). No
 - The GHCR login uses the job's `GITHUB_TOKEN` (`packages: read`) and a per-job `DOCKER_CONFIG`, so no token is
   left in the runner's home.
 - Until T3.1 replaces the draft API, the smoke test checks `/health` only and prints a `SMOKE WARN`.
+
+### Retrain ([retrain.yml](.github/workflows/retrain.yml))
+
+Retraining on the prod runner. A human approves before anything changes in prod. Start it from Actions → Retrain →
+Run workflow, or `gh workflow run retrain.yml -f extra_sets=s4_sdd_train -f reason=LowLiveAccuracy`.
+An alert or a script can start it through the API (`repository_dispatch`, needs a token with write access):
+
+```bash
+gh api repos/AKrasavcev/MLOps-group/dispatches -f event_type=retrain \
+  -F 'client_payload[reason]=LowLiveAccuracy' -F 'client_payload[extra_sets]=s4_sdd_train'
+```
+
+| Job | Step | What happens | If it fails |
+|---|---|---|---|
+| `train` | Data | `dvc pull prepare prepare_drift` (runner's own DVC key) | stop |
+| | Train | `train.extra_sets` set in `params.yaml` (`s4_sdd_train` = S4 retrain, `none` = LP-MC only), then `dvc repro -f -s train` + `-s evaluate`: always a fresh MLflow run | stop |
+| | Gate | `python -m captionguard.gate` | stop, nothing registered (red gate run) |
+| | Register | new version as `@candidate`, tag `retrain_reason`. The run summary compares candidate and champion metrics for the approver. Artifact `retrain-result`: `params.yaml`, `dvc.lock`, `metrics/metrics.json`, `models/run.json` | stop |
+| `promote` | Approval | waits for a required reviewer of the `production` environment (Review deployments → Approve, or Reject) | rejected = nothing changes, the version stays `@candidate` |
+| | Promote | checks that `@candidate` is still the version this run trained, then `@candidate` → `@champion` (old champion → `@previous`) | stop |
+| | Deploy + smoke | the **running image** is redeployed pinned to the new version (`deploy_api.sh`), then the smoke test | auto-rollback, as in CD |
+
+- Training needs the full data, so it runs on the prod runner (tailnet + DVC key), never on GitHub-hosted runners.
+  Its venv (`requirements-dev.txt`) is made once per requirements hash in `~ghrunner/.cache/captionguard/` by
+  [.github/actions/train-env](.github/actions/train-env/action.yml).
+- The `train` job does not block CD or rollback (its own concurrency group). `promote` is in group `prod`.
+- After a promotion, commit the `retrain-result` files to `master` so git matches the champion. CD then finds that
+  `models/run.json` already has a version (`--if-new`) and leaves the aliases alone.
+- Same steps by hand on prod: `make retrain`, then `python -m captionguard.register promote` and `make deploy`.
 
 ### Load test ([loadtest/](loadtest/))
 
