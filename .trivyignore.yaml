@@ -6,8 +6,3 @@ misconfigurations:
     statement: >
       False positive. ConfigMap postgres-init holds the init SQL "CREATE ROLE ... PASSWORD :'app_pw'";
       the password itself comes from the captionguard-db Secret via an env var, not from the ConfigMap.
-  - id: KSV-0014
-    paths: ["platform/templates/postgres.yaml"]   # relative to the scanned dir (k8s/)
-    statement: >
-      Accepted for now. Postgres writes to its data dir (PVC), /var/run/postgresql and /tmp; a read-only
-      root FS needs extra emptyDirs and a DB restart on prod. Follow-up with the security work (T2.7).

@@ -230,7 +230,7 @@ forks never touch prod.
 - Trivy and gitleaks run as containers pinned by version and digest (`env:` at the top of `ci.yml`);
   GitHub actions are pinned by commit SHA.
 - Accepted Trivy findings live in [.trivyignore.yaml](.trivyignore.yaml), each scoped to its file with a reason.
-  Currently two, both in the Postgres template of the platform chart.
+  Currently one false positive (KSV-0109, the Postgres init SQL, which holds no password).
 - Run the same checks locally before a PR:
   ```bash
   make lint test
