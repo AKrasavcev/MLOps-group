@@ -13,4 +13,6 @@ resources:
   - configmap.yaml
   - deployment.yaml
   - service.yaml
-# T2.7 adds hpa.yaml + networkpolicy.yaml here; T3.3 adds servicemonitor.yaml.
+  - hpa.yaml
+  - networkpolicy.yaml
+# T3.3 adds servicemonitor.yaml.

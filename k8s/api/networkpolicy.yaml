@@ -1,0 +1,34 @@
+# API pods: anyone may call :8000 (host via NodePort 30800, Prometheus scrape, in-cluster clients);
+# outbound only DNS, MLflow (model download) and Postgres (prediction store). No internet egress.
+# The namespace-wide default-deny for ingress and the MLflow/Postgres rules are in
+# k8s/platform/templates/networkpolicy.yaml. Enforced by kindnet (kind >= v0.24).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: captionguard-api
+spec:
+  podSelector:
+    matchLabels: {app: captionguard-api}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - ports:
+        - {protocol: TCP, port: 8000}
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: kube-system}
+          podSelector:
+            matchLabels: {k8s-app: kube-dns}
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+    - to:
+        - podSelector:
+            matchLabels: {app: mlflow}
+      ports:
+        - {protocol: TCP, port: 5000}
+    - to:
+        - podSelector:
+            matchLabels: {app: postgres}
+      ports:
+        - {protocol: TCP, port: 5432}
