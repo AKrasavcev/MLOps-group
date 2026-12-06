@@ -5,35 +5,40 @@ prepare:
   min_words: 15                       # same as captionguard.text.MIN_WORDS (API 422 rule)
   human_column: caption_ground_truth
   ai_columns:                         # one of these per clip, seeded; never caption_attribute_prediction
-    - caption_writing
-    - caption_summary
-    - caption_paraphrase
-
+  - caption_writing
+  - caption_summary
+  - caption_paraphrase
 drift:
   sdd_test_fraction: 0.2              # Song Describer tracks held out for S4 replay/evaluation
   msd_sample: 5000                    # S2 tracks drawn (seeded) from the LP-MusicCaps-MSD test split
   msd_ai_columns:                     # one per track, like prepare.ai_columns
-    - caption_writing
-    - caption_summary
-    - caption_paraphrase
-
+  - caption_writing
+  - caption_summary
+  - caption_paraphrase
 train:
   val_fraction: 0.2                   # grouped by item_id, used to pick the threshold
-  extra_sets: []                      # S4 retrain only: [s4_sdd_train]
+  extra_sets:                         # S4 retrain only: [s4_sdd_train]
 
+  - s4_sdd_train
 threshold:
   max_val_fpr: 0.04                   # FPR(human) cap on validation; buffer below the 0.05 gate
 
 model:
   type: tfidf                         # tfidf (v1) | weak (v3 red-gate demo) | baseline
   tfidf:
-    char_ngram_range: [2, 5]
-    word_ngram_range: [1, 2]          # null = char n-grams only
+    char_ngram_range:
+    - 2
+    - 5
+    word_ngram_range:                 # null = char n-grams only
+    - 1
+    - 2
     min_df: 2
     max_features: 200000
     C: 4.0
   weak:                               # deliberately bad: tiny vocabulary, 5 % of the clips
-    char_ngram_range: [1, 1]
+    char_ngram_range:
+    - 1
+    - 1
     min_df: 1
     max_features: 20
     C: 0.01
