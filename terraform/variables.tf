@@ -28,6 +28,12 @@ variable "mlflow_extra_allowed_hosts" {
   default     = []
 }
 
+variable "mlflow_extra_cors_origins" {
+  description = "Extra browser origins MLflow accepts POSTs from, e.g. https://<prod>.ts.net for `tailscale serve`."
+  type        = list(string)
+  default     = []
+}
+
 variable "mlflow_users" {
   description = "Extra MLflow logins (one per dev machine/person); passwords are generated. Prod only, set in terraform.tfvars."
   type        = list(string)
