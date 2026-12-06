@@ -57,6 +57,9 @@ spec:
             - --backend-store-uri=postgresql+psycopg2://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@postgres:5432/$(POSTGRES_DB)
             - --artifacts-destination=/mlartifacts
             - --allowed-hosts={{ join "," $hosts }}
+            {{- with .Values.mlflow.extraCorsOrigins }}
+            - --cors-allowed-origins={{ join "," . }}
+            {{- end }}
           securityContext:
             allowPrivilegeEscalation: false
             capabilities: {drop: [ALL]}

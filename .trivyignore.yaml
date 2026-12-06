@@ -1,0 +1,8 @@
+# Accepted Trivy findings (CI: trivy image + trivy config). Each entry is scoped to the files it is about
+# and says why, so the same check still fails anywhere else (e.g. in k8s/api).
+misconfigurations:
+  - id: KSV-0109
+    paths: ["platform/templates/postgres.yaml"]   # relative to the scanned dir (k8s/)
+    statement: >
+      False positive. ConfigMap postgres-init holds the init SQL "CREATE ROLE ... PASSWORD :'app_pw'";
+      the password itself comes from the captionguard-db Secret via an env var, not from the ConfigMap.

@@ -1,4 +1,4 @@
-"""Drift datasets (AGENTS.md §9): same contract as training data, right labels, no leakage."""
+"""Drift datasets: same contract as training data, right labels, no leakage."""
 import copy
 from pathlib import Path
 

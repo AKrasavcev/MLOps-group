@@ -65,10 +65,15 @@ spec:
               valueFrom: {secretKeyRef: {name: captionguard-db, key: POSTGRES_DB}}
           securityContext:
             allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true   # writable: data (PVC), socket dir and /tmp (emptyDirs)
             capabilities: {drop: [ALL]}
           volumeMounts:
             - name: data
               mountPath: /var/lib/postgresql/data
+            - name: run
+              mountPath: /var/run/postgresql   # unix socket + lock file
+            - name: tmp
+              mountPath: /tmp
             - name: init
               mountPath: /docker-entrypoint-initdb.d
               readOnly: true
@@ -87,6 +92,10 @@ spec:
         - name: init
           configMap:
             name: postgres-init
+        - name: run
+          emptyDir: {sizeLimit: 16Mi}
+        - name: tmp
+          emptyDir: {sizeLimit: 256Mi}
 ---
 apiVersion: v1
 kind: Service

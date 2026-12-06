@@ -103,3 +103,34 @@ def test_local_run_info_refused_on_server(tmp_path, monkeypatch):
     monkeypatch.setenv("MLFLOW_TRACKING_URI", "https://mlflow.example")
     with pytest.raises(SystemExit, match="local"):
         reg.load_run_info(path)
+
+
+def test_register_if_new_skips_known_run(run, monkeypatch):
+    """CD on a code-only push: the run in models/run.json already has a version -> no new version, aliases kept."""
+    client = FakeClient({"champion": "7", "previous": "6"})
+    client.search_model_versions = MagicMock(return_value=[SimpleNamespace(version="3"), SimpleNamespace(version="5")])
+    register_model = MagicMock()
+    monkeypatch.setattr(reg.mlflow, "register_model", register_model)
+
+    result = reg.register({"run_id": "abc123", "model_uri": "models:/m-1"}, name="m", to_champion=True,
+                          client=client, if_new=True)
+
+    register_model.assert_not_called()
+    assert result["registered"] is False and result["version"] == "5"
+    assert client.aliases == {"champion": "7", "previous": "6"}
+    assert result["champion_before"] == "7"
+
+
+def test_register_if_new_registers_unknown_run(run, monkeypatch):
+    client = FakeClient({"champion": "2"})
+    client.search_model_versions = MagicMock(return_value=[])
+    client.get_run = MagicMock(return_value=run)
+    client.set_model_version_tag = MagicMock()
+    client.update_model_version = MagicMock()
+    monkeypatch.setattr(reg.mlflow, "register_model", MagicMock(return_value=SimpleNamespace(version=3)))
+
+    result = reg.register({"run_id": "abc123", "model_uri": "models:/m-1"}, name="m", to_champion=True,
+                          client=client, if_new=True)
+
+    assert result["registered"] is True and result["version"] == "3" and result["champion_before"] == "2"
+    assert client.aliases == {"champion": "3", "previous": "2"}

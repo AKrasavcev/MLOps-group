@@ -2,7 +2,7 @@
 
   python -m captionguard.data.drift
 
-| file              | source                              | label | use (AGENTS.md §9)                          |
+| file              | source                              | label | use                                         |
 |-------------------|-------------------------------------|-------|---------------------------------------------|
 | s1_lpmc_test      | data/processed/test.parquet (copy)  | both  | S1 no drift                                 |
 | s2_msd            | LP-MusicCaps-MSD test, subsample    | ai    | S2 new topic, same generator                |

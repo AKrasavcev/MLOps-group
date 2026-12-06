@@ -4,7 +4,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 
-# Secrets (AGENTS.md §15)
+# Secrets
 .env
 *.env
 kubeconfig*

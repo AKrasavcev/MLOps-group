@@ -16,6 +16,7 @@ mlflow:
   nodePort: 30500
   storageSize: 5Gi
   extraAllowedHosts: []   # e.g. prod tailnet hostname for `tailscale serve`
+  extraCorsOrigins: []    # e.g. https://<prod>.ts.net; without it the UI's POSTs get 403 "Cross-origin request blocked"
   flaskSecretKey: ""      # set by Terraform
   adminPassword: ""       # set by Terraform
   ciUser: mlops-ci        # machine user for training Jobs, API, CI

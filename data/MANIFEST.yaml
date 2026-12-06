@@ -1,4 +1,4 @@
-# Source and license of every dataset (AGENTS.md §3 rule 5, NFR-09).
+# Source and license of every dataset (NFR-09).
 # `download` fetches exactly these files at exactly this revision, so the raw data is pinned.
 # Text only: no audio, no personal data. tests/data/test_contracts.py checks every entry.
 datasets:
