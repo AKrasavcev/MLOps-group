@@ -1,7 +1,7 @@
 # Single entry point for common commands (AGENTS.md §6).
 TF := terraform -chdir=terraform
 
-.PHONY: up down destroy tailnet backup restore install data train gate register retrain reproduce lint test
+.PHONY: up down destroy tailnet backup restore install data train gate register retrain reproduce image deploy lint test
 
 ## up: create the local kind cluster from zero (idempotent, safe to re-run)
 up:
@@ -71,6 +71,14 @@ reproduce:
 	dvc repro -f -s train
 	dvc repro -f -s evaluate
 	python -m captionguard.reproduce
+
+## image: build the API image captionguard/api:sha-<git sha> (docker/Dockerfile.api), no kind load, no deploy
+image:
+	BUILD_ONLY=1 bash scripts/deploy_api.sh
+
+## deploy: build the API image, kind load, deploy k8s/api pinned to the current @champion version, wait for rollout
+deploy:
+	bash scripts/deploy_api.sh
 
 ## lint: ruff
 lint:

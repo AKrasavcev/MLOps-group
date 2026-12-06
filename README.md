@@ -187,6 +187,34 @@ kind binds those components to `127.0.0.1`, so Prometheus can't reach them, and 
 "target down" alerts would fire forever. The `Watchdog` alert always fires on purpose:
 it shows that the alert pipeline works.
 
+### API image and deployment (namespace `captionguard`)
+
+```bash
+make image    # build captionguard/api:sha-<git sha> (docker/Dockerfile.api), nothing else
+make deploy   # build, kind load, deploy k8s/api pinned to the current @champion version, wait for rollout
+curl -s localhost:8000/health
+```
+
+- Image ([docker/Dockerfile.api](docker/Dockerfile.api), deps in [requirements-api.txt](requirements-api.txt)):
+  multi-stage, runs as uid 10001 (non-root), tagged with the git SHA (`-dirty` if `src/` or the image
+  files have uncommitted changes), never `latest`. The build context is the repo root, but
+  [.dockerignore](.dockerignore) lets in only `pyproject.toml`, `requirements-api.txt` and `src/`.
+- Manifests ([k8s/api/](k8s/api/), kustomize): ConfigMap `captionguard-api-config` (`MODEL_URI`, `LOG_LEVEL`),
+  Deployment `captionguard-api` (2 replicas, RollingUpdate `maxUnavailable: 0`, startup/readiness/liveness
+  probes on `/health`), Service `captionguard-api` (:8000, NodePort 30800 → http://localhost:8000).
+- Secrets are only referenced, never written here. The platform chart creates them: `mlflow-client`
+  (MLflow login, `envFrom`) and `captionguard-db` (`DATABASE_URL` for the prediction store).
+- Pod hardening: `runAsNonRoot`, `readOnlyRootFilesystem` (only `/tmp` is writable, an emptyDir where
+  MLflow downloads the model), `allowPrivilegeEscalation: false`, all capabilities dropped,
+  seccomp `RuntimeDefault`, no service-account token.
+- Model version: at startup each pod resolves `@champion` to a version number and loads that version.
+  [scripts/deploy_api.sh](scripts/deploy_api.sh) writes the same number into the pod annotation
+  `captionguard/model-version`, so after `register promote` / `rollback` a new `make deploy` rolls the pods.
+  `/health` shows `model_version`, `image` and `git_commit`.
+- CD (T2.6) reuses the script: `IMAGE=ghcr.io/... SKIP_BUILD=1 bash scripts/deploy_api.sh`.
+- `src/captionguard/api/app.py` is a **draft** with only `/health`. T3.1 replaces it; its docstring
+  lists what the image and the manifests expect.
+
 ## Data pipeline (T1)
 
 ```bash
