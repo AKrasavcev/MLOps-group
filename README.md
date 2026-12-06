@@ -9,7 +9,7 @@ Prerequisites: Docker, [kind](https://kind.sigs.k8s.io/), kubectl, Terraform ≥
 
 ```bash
 make up      # cluster + platform + monitoring from zero (idempotent, safe to re-run; ~3 min)
-make down    # delete the cluster and all its data (MLflow runs, DBs); passwords are kept
+make down    # make backup, then delete the cluster and all its data (MLflow runs, DBs); passwords are kept
 make destroy # make down + forget the passwords (next make up generates new ones)
 ```
 
@@ -82,6 +82,7 @@ Setup on prod. This is done once; the serve config survives reboots.
 2. Create `terraform/terraform.tfvars` (git-ignored), then run `make up`:
    ```hcl
    mlflow_extra_allowed_hosts = ["aigm-a.tail0d18c6.ts.net", "aigm-a.tail0d18c6.ts.net:443"]
+   mlflow_extra_cors_origins  = ["https://aigm-a.tail0d18c6.ts.net"]   # else the UI's POSTs get 403
    mlflow_users               = ["user1", "user2"]   # one MLflow login per teammate
    ```
 
@@ -122,6 +123,35 @@ Then run the **Runner check** workflow (Actions tab, or `gh workflow run runner-
 It checks the cluster, the MLflow login and `dvc status -c`, and fails if the runner user can sudo.
 
 Service: `sudo systemctl status 'actions.runner.AKrasavcev-MLOps-group.*'`.
+
+### MLflow backup (prod)
+
+All MLflow state lives on two PVCs inside the kind node: the Postgres volume (databases
+`mlflow` and `captionguard`) and the MLflow artifacts volume (model files). Deleting the
+cluster deletes them. [scripts/mlflow_backup.sh](scripts/mlflow_backup.sh) copies them to
+the host, and optionally to the DVC LXC:
+
+```bash
+make backup                                   # -> ~/captionguard-backups/<UTC timestamp>/
+BACKUP_REMOTE=pain-dvc:mlflow-backups make backup   # + offsite copy (tar over ssh, home of user dvc)
+make restore                                  # newest backup into the running cluster, after `make up`
+make restore B=~/captionguard-backups/<UTC>   # a specific backup
+```
+
+- A backup has `mlflow.dump` and `captionguard.dump` (`pg_dump -Fc`), `artifacts.tar.gz`,
+  `INFO` (images, git commit) and `SHA256SUMS`. The newest `BACKUP_KEEP` (default 7) are
+  kept locally and offsite. A half-written backup is deleted.
+- `make down` runs `make backup` first and stops if it fails. Use `SKIP_BACKUP=1 make down`
+  if the cluster is already broken.
+- An MLflow with no runs (e.g. right after `make up`) is not backed up, so an empty backup never
+  becomes the newest one that `make restore` picks. `FORCE=1 make backup` backs it up anyway.
+- The `mlflow_auth` database and the Postgres roles are **not** backed up. Logins come from
+  the Terraform passwords, and `make up` recreates the MLflow users. After `make destroy`
+  everyone gets new passwords, but the restored runs and registry are unchanged.
+- Restore checks the checksums and asks first (`FORCE=1` skips the question). Then it unpacks
+  the artifacts, stops MLflow, runs `pg_restore --clean` for both databases and starts MLflow.
+  Restore into the same MLflow image version as in `INFO`.
+- An offsite copy that fails only prints a warning. The local backup is still made.
 
 ### Monitoring (namespace `monitoring`)
 

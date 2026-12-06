@@ -67,6 +67,7 @@ resource "helm_release" "platform" {
 
   set_list = [
     { name = "mlflow.extraAllowedHosts", value = var.mlflow_extra_allowed_hosts },
+    { name = "mlflow.extraCorsOrigins", value = var.mlflow_extra_cors_origins },
   ]
 
   set_sensitive = concat([
