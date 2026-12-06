@@ -1,7 +1,7 @@
 # Single entry point for common commands.
 TF := terraform -chdir=terraform
 
-.PHONY: up down destroy tailnet backup restore install data train gate register retrain reproduce image deploy smoke rollback lint test
+.PHONY: up down destroy tailnet backup restore install data train gate register retrain reproduce image deploy smoke rollback loadtest lint test
 
 ## up: create the local kind cluster from zero (idempotent, safe to re-run)
 up:
@@ -88,6 +88,11 @@ smoke:
 ##           and/or --undo [--to-revision R] (kubectl rollout undo). On prod use the Rollback workflow instead.
 rollback:
 	bash scripts/rollback.sh $(ARGS)
+
+## loadtest: Locust against the deployed API: 50 RPS (NFR-03 p95 < 150 ms), then RPS_SCALE (NFR-05 HPA >= 3 pods),
+##           then a cooldown -> loadtest/results/<UTC>/summary.md (~9 min). Needs: pip install -r loadtest/requirements.txt
+loadtest:
+	bash loadtest/run.sh
 
 ## lint: ruff
 lint:

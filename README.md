@@ -291,6 +291,32 @@ On prod, use the workflow (it is logged and does not run alongside a deploy). No
   left in the runner's home.
 - Until T3.1 replaces the draft API, the smoke test checks `/health` only and prints a `SMOKE WARN`.
 
+### Load test ([loadtest/](loadtest/))
+
+```bash
+pip install -r loadtest/requirements.txt   # Locust, into the dev venv (pandas is already there)
+make loadtest                              # ~9 min; needs the API deployed (make deploy)
+```
+
+[loadtest/run.sh](loadtest/run.sh) runs [Locust](loadtest/locustfile.py) twice against `http://localhost:8000/predict`
+(NodePort, so kube-proxy spreads the load over all pods), each time with a 20 s ramp and a 120 s hold. While it runs,
+it records the HPA every 10 s:
+
+| Run | Load | Checks |
+|---|---|---|
+| `nfr03` | 50 RPS | NFR-03: p95 < 150 ms, errors ≤ 1 % |
+| `scale` | `RPS_SCALE` (default 150) | NFR-05: the HPA scales out to ≥ 3 pods |
+| cooldown | none, 240 s | the HPA scales back down (evidence only) |
+
+- Every simulated user sends 1 request/s, so users = RPS. Each request opens its own TCP connection, because with
+  keep-alive the pods the HPA adds later would get no traffic.
+- Captions come from `data/processed/test.parquet` (after `dvc pull`), otherwise from the committed LP-MC fixture.
+- Output in `loadtest/results/<UTC>/`: `summary.md` (PASS/FAIL per NFR, both runs, HPA timeline), Locust
+  `*_report.html` + `*_stats.csv`, `hpa.csv`, `hpa-events.txt` (`kubectl describe hpa`). Commit the run you
+  use as evidence. The script exits 1 if an NFR fails.
+- Knobs: `RPS_SCALE`, `RPS_NFR03`, `RAMP`, `HOLD`, `COOLDOWN`, `SAMPLE`, `HOST`. `LT_PATH=/health` is a dry run
+  of the tooling that does not need `/predict`; its summary is marked as not NFR evidence.
+
 ## Data pipeline (T1)
 
 ```bash
