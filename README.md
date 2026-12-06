@@ -215,6 +215,29 @@ curl -s localhost:8000/health
 - `src/captionguard/api/app.py` is a **draft** with only `/health`. T3.1 replaces it; its docstring
   lists what the image and the manifests expect.
 
+### CI ([.github/workflows/ci.yml](.github/workflows/ci.yml))
+
+Runs on every pull request, on push to `master` and by hand. GitHub-hosted runners only, so PRs from
+forks never touch prod.
+
+| Job | What fails it |
+|---|---|
+| Lint + tests | `ruff`; `pytest`: unit, data-contract and model tests on the committed fixture (incl. a small train and the quality gate on `metrics/metrics.json`); `k8s/api` must render with kustomize |
+| Secret scan | `gitleaks` finds a secret anywhere in the git history |
+| Config scan | Trivy: a HIGH/CRITICAL misconfiguration in `k8s/` (manifests + Helm chart) or `docker/` |
+| API image | Build `docker/Dockerfile.api`, Trivy: a HIGH/CRITICAL CVE that has a fix. On push to `master` only: push `ghcr.io/akrasavcev/captionguard-api:sha-<12 chars of the commit>` (never `latest`) |
+
+- Trivy and gitleaks run as containers pinned by version and digest (`env:` at the top of `ci.yml`);
+  GitHub actions are pinned by commit SHA.
+- Accepted Trivy findings live in [.trivyignore.yaml](.trivyignore.yaml), each scoped to its file with a reason.
+  Currently two, both in the Postgres template of the platform chart.
+- Run the same checks locally before a PR:
+  ```bash
+  make lint test
+  docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact
+  docker run --rm -v "$PWD:/repo:ro" -w /repo aquasec/trivy:0.77.0 config --severity HIGH,CRITICAL --ignorefile .trivyignore.yaml k8s
+  ```
+
 ## Data pipeline (T1)
 
 ```bash
