@@ -2,7 +2,8 @@
 # Deploy the CaptionGuard API (k8s/api) to the kind cluster and wait for the rollout.
 #   bash scripts/deploy_api.sh                 # build captionguard/api:sha-<git sha>, kind load, deploy
 #   BUILD_ONLY=1 bash scripts/deploy_api.sh    # only build the image (make image)
-#   IMAGE=ghcr.io/... SKIP_BUILD=1 bash ...    # deploy an image that exists already (CD, T2.6)
+#   IMAGE=ghcr.io/... SKIP_BUILD=1 bash ...    # deploy an image built elsewhere (CD, cd.yml): docker pull
+#                                              # if missing, kind load (kind itself never pulls from GHCR)
 # The image tag is the git SHA (with -dirty for uncommitted changes), never `latest`.
 # The pod annotation captionguard/model-version = the current @champion version, so after a
 # `register promote` / `rollback`, running this again rolls the pods onto the new version.
@@ -24,8 +25,10 @@ IMAGE=${IMAGE:-captionguard/api:$tag}
 if [ "${SKIP_BUILD:-}" != 1 ]; then
   docker build -q -f docker/Dockerfile.api --build-arg GIT_COMMIT="$sha" -t "$IMAGE" .
   [ "${BUILD_ONLY:-}" != 1 ] || { echo "built $IMAGE"; exit 0; }
-  kind load docker-image "$IMAGE" --name "$CLUSTER"
+else
+  docker image inspect "$IMAGE" > /dev/null 2>&1 || docker pull -q "$IMAGE"
 fi
+kind load docker-image "$IMAGE" --name "$CLUSTER"
 
 # Champion version from the registry (mlops-ci login from the cluster Secret). Fails if there is no champion.
 get() { kubectl --context "$CTX" -n $NS get secret mlflow-client -o jsonpath="{.data.$1}" | base64 -d; }

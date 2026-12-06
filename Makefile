@@ -1,7 +1,7 @@
-# Single entry point for common commands (AGENTS.md §6).
+# Single entry point for common commands.
 TF := terraform -chdir=terraform
 
-.PHONY: up down destroy tailnet backup restore install data train gate register retrain reproduce image deploy lint test
+.PHONY: up down destroy tailnet backup restore install data train gate register retrain reproduce image deploy smoke rollback lint test
 
 ## up: create the local kind cluster from zero (idempotent, safe to re-run)
 up:
@@ -79,6 +79,15 @@ image:
 ## deploy: build the API image, kind load, deploy k8s/api pinned to the current @champion version, wait for rollout
 deploy:
 	bash scripts/deploy_api.sh
+
+## smoke: smoke test of the deployed API on localhost:8000 (V=<n>: /health must report model version n)
+smoke:
+	bash scripts/smoke_test.sh $(V)
+
+## rollback: roll the API back, then smoke test. ARGS: --alias [--to-version N] (MLflow @champion -> @previous)
+##           and/or --undo [--to-revision R] (kubectl rollout undo). On prod use the Rollback workflow instead.
+rollback:
+	bash scripts/rollback.sh $(ARGS)
 
 ## lint: ruff
 lint:

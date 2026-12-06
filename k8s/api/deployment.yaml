@@ -1,5 +1,5 @@
 # Probes, rollout strategy and model-version annotation from mlops-lab k8s/inference.yaml.
-# Security: non-root, read-only root FS, no privilege escalation, no capabilities (AGENTS.md §11).
+# Security: non-root, read-only root FS, no privilege escalation, no capabilities.
 apiVersion: apps/v1
 kind: Deployment
 metadata:

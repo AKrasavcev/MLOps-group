@@ -1,4 +1,4 @@
-"""Data contract tests (AGENTS.md §3, §11; NFR-09). Run on the committed fixture, and on the real
+"""Data contract tests (NFR-09). Run on the committed fixture, and on the real
 processed data too when it is present locally (after `dvc pull` / `dvc repro`)."""
 from pathlib import Path
 

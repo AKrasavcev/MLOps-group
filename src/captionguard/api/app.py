@@ -3,7 +3,7 @@
 What the image and the k8s manifests (k8s/api/) expect from this module. Keep these when you replace it:
 - `captionguard.api.app:app` is an ASGI app. The image runs it with uvicorn on $PORT (8000).
 - `GET /health` returns 200 only when the model is loaded, and 503 otherwise. The startup, readiness and liveness
-  probes all use it. The body includes `model_version` and `image` (AGENTS.md §7).
+  probes all use it. The body includes `model_version` and `image`.
 - The model is loaded once at startup from $MODEL_URI (default `models:/captionguard@champion`). The MLflow login
   comes from the `mlflow-client` Secret (MLFLOW_TRACKING_URI/USERNAME/PASSWORD).
 - Only /tmp is writable. The root FS is read-only.

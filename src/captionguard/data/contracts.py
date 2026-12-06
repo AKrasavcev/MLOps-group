@@ -1,4 +1,4 @@
-"""Data contract for processed and drift datasets (docs/contracts.md, AGENTS.md §3).
+"""Data contract for processed and drift datasets (docs/contracts.md).
 
 Used as hard checks at the end of `prepare` and by tests/data/test_contracts.py.
 """

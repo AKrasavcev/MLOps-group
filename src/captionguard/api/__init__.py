@@ -1,1 +1,1 @@
-"""CaptionGuard HTTP API (AGENTS.md §7)."""
+"""CaptionGuard HTTP API."""

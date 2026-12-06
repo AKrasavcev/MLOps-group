@@ -3,7 +3,7 @@ name: CI
 # T2.5. GitHub-hosted runners only, safe for pull requests from forks (PLAN §2.9).
 # lint + tests (fixture data, no DVC remote) | secret scan | config scan | image build + CVE scan.
 # The image is pushed to GHCR (tag sha-<12 chars of the commit>, never `latest`) only on push to master.
-# deploy.yml (T2.6) deploys that tag on the prod runner.
+# cd.yml (T2.6) deploys that tag on the prod runner.
 on:
   pull_request:
   push:
@@ -115,7 +115,7 @@ jobs:
           key: trivy-db-${{ steps.date.outputs.day }}
           restore-keys: trivy-db-
 
-      # AGENTS.md §10: fail on HIGH/CRITICAL CVEs that have a fix (NFR-08).
+      # Fail on HIGH/CRITICAL CVEs that have a fix (NFR-08).
       - name: trivy image
         run: |
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$HOME/.cache/trivy:/root/.cache/trivy" \
