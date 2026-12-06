@@ -1,4 +1,4 @@
-"""Quality gate (AGENTS.md §4): exit 1 if any gate fails. Adapted from MLOps-BERT_Tiny quality_gate.py.
+"""Quality gate: exit 1 if any gate fails. Adapted from MLOps-BERT_Tiny quality_gate.py.
 
   python -m captionguard.gate                           # metrics/metrics.json vs params.yaml gate
   python -m captionguard.gate --set f1_ai_min=0.999     # override a threshold (red-run demo)

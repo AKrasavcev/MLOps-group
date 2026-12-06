@@ -1,0 +1,18 @@
+# CaptionGuard API (T2.4). Apply with `make deploy` (scripts/deploy_api.sh). It sets the
+# image (git-SHA tag, never `latest`) and the champion's model version. Plain `kubectl apply -k k8s/api`
+# leaves the placeholder image `captionguard-api` from deployment.yaml, which does not exist.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: captionguard
+labels:
+  - pairs:
+      app.kubernetes.io/name: captionguard-api
+      app.kubernetes.io/part-of: captionguard
+    includeSelectors: false
+resources:
+  - configmap.yaml
+  - deployment.yaml
+  - service.yaml
+  - hpa.yaml
+  - networkpolicy.yaml
+# T3.3 adds servicemonitor.yaml.

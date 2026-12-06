@@ -1,4 +1,4 @@
-"""Length-only baseline (AGENTS.md §4): logistic regression on the word count.
+"""Length-only baseline: logistic regression on the word count.
 
 The real model must beat it by >= 0.10 F1, which shows it learns more than "AI captions are shorter".
 """

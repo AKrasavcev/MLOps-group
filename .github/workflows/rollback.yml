@@ -1,0 +1,57 @@
+name: Rollback
+
+# T2.6, adapted from MLOps-BERT_Tiny rollback.yml. Manual rollback on the prod runner, two ways:
+#   alias: MLflow @champion -> @previous (or a given version), pods rolled onto it (same image)
+#   undo:  kubectl rollout undo -> previous image (or a given revision); pods still load the current @champion
+#   both:  alias + undo
+# Then the smoke test. Running `alias` twice returns to where you started (the old champion becomes @previous).
+on:
+  workflow_dispatch:
+    inputs:
+      method:
+        description: "alias = MLflow @champion back; undo = kubectl rollout undo (image); both"
+        type: choice
+        options: [alias, undo, both]
+        default: alias
+      version:
+        description: "alias: model version to make @champion (empty = @previous)"
+        required: false
+        default: ""
+      revision:
+        description: "undo: Deployment revision (empty = the one before; see kubectl rollout history)"
+        required: false
+        default: ""
+
+concurrency:
+  group: prod
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  rollback:
+    if: github.ref == 'refs/heads/master'   # scripts from reviewed code only
+    runs-on: [self-hosted, prod]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: ./.github/actions/runner-env
+      - uses: ./.github/actions/registry-env
+
+      - name: Roll back
+        env:
+          METHOD: ${{ inputs.method }}
+          VERSION: ${{ inputs.version }}
+          REVISION: ${{ inputs.revision }}
+        run: |
+          args=()
+          case "$METHOD" in alias|both) args+=(--alias ${VERSION:+--to-version "$VERSION"}) ;; esac
+          case "$METHOD" in undo|both) args+=(--undo ${REVISION:+--to-revision "$REVISION"}) ;; esac
+          kubectl -n captionguard rollout history deployment/captionguard-api | tail -6
+          set -o pipefail
+          bash scripts/rollback.sh "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/rollback.log"
+          {
+            echo "### Rollback (\`rollback.sh ${args[*]}\`)"
+            echo '```'; tail -20 "$RUNNER_TEMP/rollback.log"; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,4 +1,4 @@
-"""Quality gates (AGENTS.md §4, NFR-01/02): gate logic + the committed metrics/metrics.json passes."""
+"""Quality gates (NFR-01/02): gate logic + the committed metrics/metrics.json passes."""
 import json
 
 import pytest

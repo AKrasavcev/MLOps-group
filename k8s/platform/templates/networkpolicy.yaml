@@ -1,0 +1,44 @@
+# Namespace-wide NetworkPolicies (T2.7). Enforced by kindnet (kind >= v0.24).
+# 1. default-deny-ingress: no pod in the namespace accepts traffic unless a policy below
+#    (or k8s/api/networkpolicy.yaml for the API) allows it. Egress stays open except for the API.
+# 2. MLflow :5000 is open to everyone who reaches it (host NodePort 30500 / tailscale serve,
+#    API pods, training Jobs, CI). Access control is MLflow basic-auth.
+# 3. Postgres :5432 only from MLflow, the API and pods labelled captionguard/db-access: "true"
+#    (e.g. the drift CronJob). `make backup` uses kubectl exec, which is not network traffic.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+spec:
+  podSelector: {}
+  policyTypes: [Ingress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mlflow
+spec:
+  podSelector:
+    matchLabels: {app: mlflow}
+  policyTypes: [Ingress]
+  ingress:
+    - ports:
+        - {protocol: TCP, port: 5000}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: postgres
+spec:
+  podSelector:
+    matchLabels: {app: postgres}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchExpressions:
+              - {key: app, operator: In, values: [mlflow, captionguard-api]}
+        - podSelector:
+            matchLabels: {captionguard/db-access: "true"}
+      ports:
+        - {protocol: TCP, port: 5432}

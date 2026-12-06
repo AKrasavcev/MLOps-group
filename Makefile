@@ -1,7 +1,7 @@
-# Single entry point for common commands (AGENTS.md §6).
+# Single entry point for common commands.
 TF := terraform -chdir=terraform
 
-.PHONY: up down destroy tailnet install data train gate register retrain reproduce lint test
+.PHONY: up down destroy tailnet backup restore install data train gate register retrain reproduce image deploy smoke rollback loadtest lint test
 
 ## up: create the local kind cluster from zero (idempotent, safe to re-run)
 up:
@@ -11,8 +11,10 @@ up:
 	kubectl get nodes
 
 ## down: delete the cluster and all its data, but keep the generated passwords
-##       (the next `make up` reuses them, so MLflow/Grafana logins stay the same)
+##       (the next `make up` reuses them, so MLflow/Grafana logins stay the same).
+##       Takes a `make backup` first; SKIP_BACKUP=1 skips it (e.g. cluster already broken)
 down:
+	@if [ "$(SKIP_BACKUP)" != 1 ]; then $(MAKE) backup || { echo "backup failed; not deleting the cluster (SKIP_BACKUP=1 to force)"; exit 1; }; fi
 	$(TF) destroy -input=false -auto-approve -target=kind_cluster.this
 
 ## destroy: delete everything, including the passwords (next `make up` generates new ones)
@@ -24,6 +26,16 @@ tailnet:
 	tailscale serve --bg --https=443 http://127.0.0.1:5000
 	tailscale serve --bg --https=8443 http://127.0.0.1:3000
 	tailscale serve status
+
+## backup: dump MLflow DB + prediction store + artifacts to ~/captionguard-backups/<UTC>/
+##         (BACKUP_REMOTE=pain-dvc:mlflow-backups also copies offsite; keeps the newest BACKUP_KEEP=7)
+backup:
+	bash scripts/mlflow_backup.sh backup
+
+## restore: restore the newest backup (or B=<backup dir>) into the running cluster (after `make up`);
+##          asks first, FORCE=1 skips
+restore:
+	bash scripts/mlflow_backup.sh restore "$(B)"
 
 ## install: Python deps for data/training/tests + the captionguard package (editable), into the active venv
 install:
@@ -59,6 +71,28 @@ reproduce:
 	dvc repro -f -s train
 	dvc repro -f -s evaluate
 	python -m captionguard.reproduce
+
+## image: build the API image captionguard/api:sha-<git sha> (docker/Dockerfile.api), no kind load, no deploy
+image:
+	BUILD_ONLY=1 bash scripts/deploy_api.sh
+
+## deploy: build the API image, kind load, deploy k8s/api pinned to the current @champion version, wait for rollout
+deploy:
+	bash scripts/deploy_api.sh
+
+## smoke: smoke test of the deployed API on localhost:8000 (V=<n>: /health must report model version n)
+smoke:
+	bash scripts/smoke_test.sh $(V)
+
+## rollback: roll the API back, then smoke test. ARGS: --alias [--to-version N] (MLflow @champion -> @previous)
+##           and/or --undo [--to-revision R] (kubectl rollout undo). On prod use the Rollback workflow instead.
+rollback:
+	bash scripts/rollback.sh $(ARGS)
+
+## loadtest: Locust against the deployed API: 50 RPS (NFR-03 p95 < 150 ms), then RPS_SCALE (NFR-05 HPA >= 3 pods),
+##           then a cooldown -> loadtest/results/<UTC>/summary.md (~9 min). Needs: pip install -r loadtest/requirements.txt
+loadtest:
+	bash loadtest/run.sh
 
 ## lint: ruff
 lint:

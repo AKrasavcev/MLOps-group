@@ -1,0 +1,9 @@
+# Build context = repo root (docker/Dockerfile.api). Only pyproject.toml, requirements-api.txt
+# and src/ are needed. Everything else stays out, above all secrets and Terraform state.
+*
+!pyproject.toml
+!requirements-api.txt
+!src/
+**/__pycache__
+**/*.py[cod]
+**/*.egg-info

@@ -1,0 +1,68 @@
+# Probes, rollout strategy and model-version annotation from mlops-lab k8s/inference.yaml.
+# Security: non-root, read-only root FS, no privilege escalation, no capabilities.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: captionguard-api
+spec:
+  # no `replicas:`: the HPA (hpa.yaml) owns the replica count, 2..5
+  revisionHistoryLimit: 5          # old ReplicaSets kept for `kubectl rollout undo`
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}   # zero downtime: a new pod is Ready before an old one stops
+  selector:
+    matchLabels: {app: captionguard-api}
+  template:
+    metadata:
+      labels: {app: captionguard-api}
+      annotations:
+        captionguard/model-version: "unset"   # set by deploy_api.sh; a change restarts the pods
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: api
+          image: captionguard-api          # replaced by kustomize `images` (deploy_api.sh)
+          imagePullPolicy: IfNotPresent    # kind-loaded image, no registry pull on prod
+          ports:
+            - {name: http, containerPort: 8000}
+          envFrom:
+            - configMapRef: {name: captionguard-api-config}
+            - secretRef: {name: mlflow-client}       # MLFLOW_TRACKING_URI/USERNAME/PASSWORD
+          env:
+            - name: DATABASE_URL                     # prediction store (used from T3.2 on)
+              valueFrom:
+                secretKeyRef: {name: captionguard-db, key: DATABASE_URL}
+            - name: IMAGE                            # shown in /health; set by deploy_api.sh
+              value: "unset"
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}           # model download + Python temp files
+          startupProbe:              # model download + load: allow up to 2 min
+            httpGet: {path: /health, port: http}
+            periodSeconds: 2
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 20
+            timeoutSeconds: 3
+          resources:                 # the namespace ResourceQuota requires requests + limits
+            requests: {cpu: 250m, memory: 384Mi}
+            limits: {cpu: "1", memory: 1Gi}
+      volumes:
+        - name: tmp
+          emptyDir: {sizeLimit: 512Mi}

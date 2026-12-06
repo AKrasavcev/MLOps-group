@@ -34,7 +34,7 @@ from captionguard.models.pyfunc import CaptionGuardModel
 from captionguard.models.tfidf import make_tfidf
 from captionguard.tracking import setup
 
-ALLOWED_EXTRA_SETS = {"s4_sdd_train"}  # AGENTS.md §3 rule 6
+ALLOWED_EXTRA_SETS = {"s4_sdd_train"}  # only S4 train may be trained on
 CODE_PATH = str(ROOT / "src" / "captionguard")
 INPUT_EXAMPLE = pd.DataFrame({"text": [
     "A mellow acoustic folk song with soft female vocals, fingerpicked guitar and a gentle violin melody "

@@ -1,0 +1,15 @@
+# In-cluster: http://captionguard-api.captionguard.svc:8000. Host: http://localhost:8000
+# (kind maps NodePort 30800 to 127.0.0.1:8000, terraform/variables.tf port_mappings).
+apiVersion: v1
+kind: Service
+metadata:
+  name: captionguard-api
+spec:
+  type: NodePort
+  selector:
+    app: captionguard-api
+  ports:
+    - name: http          # ServiceMonitor (T3.3) scrapes this port name
+      port: 8000
+      targetPort: http
+      nodePort: 30800
