@@ -1,13 +1,14 @@
 """MLflow Model Registry: register, promote, roll back. Adapted from MLOps-BERT_Tiny register.py.
 
   python -m captionguard.register register             # models/run.json -> new version, alias @candidate
-  python -m captionguard.register register --promote   # ... and straight to @champion (first deploy / CD)
+  python -m captionguard.register register --promote   # ... and straight to @champion (first deploy)
+  python -m captionguard.register register --promote --if-new   # CD: only if this run has no version yet
   python -m captionguard.register promote              # @candidate -> @champion, old champion -> @previous
   python -m captionguard.register rollback             # @champion -> @previous (a second rollback undoes it)
   python -m captionguard.register rollback --to-version 3
 
 The API loads models:/captionguard@champion, so moving the alias + `kubectl rollout restart` is the deploy,
-and the same move in reverse is the rollback (AGENTS.md §10). Retraining stops at @candidate until a human
+and the same move in reverse is the rollback. Retraining stops at @candidate until a human
 approves the `production` environment, which then runs `promote`.
 """
 from __future__ import annotations
@@ -83,8 +84,24 @@ def version_tags(run) -> dict[str, str]:
     return tags
 
 
-def register(run_info: dict, name: str = MODEL_NAME, to_champion: bool = False, client=None) -> dict[str, object]:
+def find_version(client, name: str, run_id: str) -> str | None:
+    """Newest registered version made from `run_id`, or None."""
+    found = client.search_model_versions(f"name='{name}' and run_id='{run_id}'")
+    return str(max(int(v.version) for v in found)) if found else None
+
+
+def register(run_info: dict, name: str = MODEL_NAME, to_champion: bool = False, client=None,
+             if_new: bool = False) -> dict[str, object]:
+    """New version from run_info. `champion_before` lets CD roll the alias back if the deploy fails.
+
+    if_new (CD): when this run already has a version, register nothing and leave the aliases alone, so a
+    code-only push does not undo a retrain promotion or a rollback (`registered` is then False).
+    """
     client = client or MlflowClient()
+    before = get_alias_version(client, name, CHAMPION)
+    if if_new and (existing := find_version(client, name, run_info["run_id"])) is not None:
+        return {"model_name": name, "version": existing, "run_id": run_info["run_id"], "registered": False,
+                "champion_before": before, **aliases(client, name)}
     run = client.get_run(run_info["run_id"])  # fails early if the run is not on this server
     version = str(mlflow.register_model(run_info["model_uri"], name).version)
     tags = version_tags(run)
@@ -98,7 +115,8 @@ def register(run_info: dict, name: str = MODEL_NAME, to_champion: bool = False, 
     else:
         client.set_registered_model_alias(name, CANDIDATE, version)
         result = aliases(client, name)
-    return {"model_name": name, "version": version, "run_id": run_info["run_id"], **result}
+    return {"model_name": name, "version": version, "run_id": run_info["run_id"], "registered": True,
+            "champion_before": before, **result}
 
 
 def load_run_info(path: Path) -> dict:
@@ -117,6 +135,7 @@ def main(argv: list[str] | None = None) -> None:
     sub = parser.add_subparsers(dest="command", required=True)
     reg = sub.add_parser("register", help="new version from models/run.json, alias @candidate")
     reg.add_argument("--promote", action="store_true", help="make it @champion right away")
+    reg.add_argument("--if-new", action="store_true", help="skip (aliases untouched) if this run has a version")
     sub.add_parser("promote", help="@candidate -> @champion")
     rb = sub.add_parser("rollback", help="@champion -> @previous")
     rb.add_argument("--to-version")
@@ -125,7 +144,7 @@ def main(argv: list[str] | None = None) -> None:
     mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI") or LOCAL_URI)
     client = MlflowClient()
     if args.command == "register":
-        result = register(load_run_info(RUN_INFO_PATH), args.model_name, args.promote, client)
+        result = register(load_run_info(RUN_INFO_PATH), args.model_name, args.promote, client, args.if_new)
     elif args.command == "promote":
         result = promote_candidate(client, args.model_name)
     else:

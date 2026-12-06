@@ -1,4 +1,4 @@
-# Pipeline (AGENTS.md §5). Download stages track only the data-defining manifest keys, so
+# Pipeline. Download stages track only the data-defining manifest keys, so
 # editing a license note does not re-download.
 # `dvc repro` runs whatever is out of date; outputs go to the DVC remote.
 stages:
@@ -27,7 +27,7 @@ stages:
     outs:
       - data/processed
 
-  # Drift sources (AGENTS.md §9). msd is gated: the first download needs HF_TOKEN of an account that
+  # Drift sources. msd is gated: the first download needs HF_TOKEN of an account that
   # accepted its terms. Everyone else gets the files with `dvc pull`.
   download_drift:
     cmd: python -m captionguard.data.download msd conceptcaps song_describer

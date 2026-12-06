@@ -1,4 +1,4 @@
-"""v1: character n-gram TF-IDF (+ optional word n-grams) + LogisticRegression (AGENTS.md §4).
+"""v1: character n-gram TF-IDF (+ optional word n-grams) + LogisticRegression.
 
 The same builder makes the deliberately weak v3 (red quality gate demo) with a tiny vocabulary.
 """

@@ -187,6 +187,102 @@ kind binds those components to `127.0.0.1`, so Prometheus can't reach them, and 
 "target down" alerts would fire forever. The `Watchdog` alert always fires on purpose:
 it shows that the alert pipeline works.
 
+### API image and deployment (namespace `captionguard`)
+
+```bash
+make image    # build captionguard/api:sha-<git sha> (docker/Dockerfile.api), nothing else
+make deploy   # build, kind load, deploy k8s/api pinned to the current @champion version, wait for rollout
+curl -s localhost:8000/health
+```
+
+- Image ([docker/Dockerfile.api](docker/Dockerfile.api), deps in [requirements-api.txt](requirements-api.txt)):
+  multi-stage, runs as uid 10001 (non-root), tagged with the git SHA (`-dirty` if `src/` or the image
+  files have uncommitted changes), never `latest`. The build context is the repo root, but
+  [.dockerignore](.dockerignore) lets in only `pyproject.toml`, `requirements-api.txt` and `src/`.
+- Manifests ([k8s/api/](k8s/api/), kustomize): ConfigMap `captionguard-api-config` (`MODEL_URI`, `LOG_LEVEL`),
+  Deployment `captionguard-api` (2 replicas, RollingUpdate `maxUnavailable: 0`, startup/readiness/liveness
+  probes on `/health`), Service `captionguard-api` (:8000, NodePort 30800 → http://localhost:8000).
+- Secrets are only referenced, never written here. The platform chart creates them: `mlflow-client`
+  (MLflow login, `envFrom`) and `captionguard-db` (`DATABASE_URL` for the prediction store).
+- Pod hardening: `runAsNonRoot`, `readOnlyRootFilesystem` (only `/tmp` is writable, an emptyDir where
+  MLflow downloads the model), `allowPrivilegeEscalation: false`, all capabilities dropped,
+  seccomp `RuntimeDefault`, no service-account token.
+- Model version: at startup each pod resolves `@champion` to a version number and loads that version.
+  [scripts/deploy_api.sh](scripts/deploy_api.sh) writes the same number into the pod annotation
+  `captionguard/model-version`, so after `register promote` / `rollback` a new `make deploy` rolls the pods.
+  `/health` shows `model_version`, `image` and `git_commit`.
+- CD ([cd.yml](#cd-and-rollback-cdyml-rollbackyml)) reuses the script: `IMAGE=ghcr.io/... SKIP_BUILD=1
+  bash scripts/deploy_api.sh` pulls the CI image if it is not local yet, `kind load`s it and deploys it.
+- `src/captionguard/api/app.py` is a **draft** with only `/health`. T3.1 replaces it; its docstring
+  lists what the image and the manifests expect.
+
+### CI ([.github/workflows/ci.yml](.github/workflows/ci.yml))
+
+Runs on every pull request, on push to `master` and by hand. GitHub-hosted runners only, so PRs from
+forks never touch prod.
+
+| Job | What fails it |
+|---|---|
+| Lint + tests | `ruff`; `pytest`: unit, data-contract and model tests on the committed fixture (incl. a small train and the quality gate on `metrics/metrics.json`); `k8s/api` must render with kustomize |
+| Secret scan | `gitleaks` finds a secret anywhere in the git history |
+| Config scan | Trivy: a HIGH/CRITICAL misconfiguration in `k8s/` (manifests + Helm chart) or `docker/` |
+| API image | Build `docker/Dockerfile.api`, Trivy: a HIGH/CRITICAL CVE that has a fix. On push to `master` only: push `ghcr.io/akrasavcev/captionguard-api:sha-<12 chars of the commit>` (never `latest`) |
+
+- Trivy and gitleaks run as containers pinned by version and digest (`env:` at the top of `ci.yml`);
+  GitHub actions are pinned by commit SHA.
+- Accepted Trivy findings live in [.trivyignore.yaml](.trivyignore.yaml), each scoped to its file with a reason.
+  Currently one false positive (KSV-0109, the Postgres init SQL, which holds no password).
+- Run the same checks locally before a PR:
+  ```bash
+  make lint test
+  docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact
+  docker run --rm -v "$PWD:/repo:ro" -w /repo aquasec/trivy:0.77.0 config --severity HIGH,CRITICAL --ignorefile .trivyignore.yaml k8s
+  ```
+
+### CD and rollback ([cd.yml](.github/workflows/cd.yml), [rollback.yml](.github/workflows/rollback.yml))
+
+Both run only on the self-hosted prod runner and only from `master`, one at a time (concurrency group `prod`,
+shared with `retrain.yml` later). **CD** starts by itself when CI is green on a push to `master`
+(or by hand: Actions → CD → Run workflow):
+
+| Step | What happens | If it fails |
+|---|---|---|
+| GHCR pull | `docker pull ghcr.io/akrasavcev/captionguard-api:sha-<12>`, the image CI built and scanned for this commit | stop, nothing changed |
+| Quality gate | `python -m captionguard.gate` on the committed `metrics/metrics.json` | stop, nothing changed |
+| Register | `register --promote --if-new`: the run in `models/run.json` becomes a new version and `@champion` (old champion → `@previous`) **only if that run has no version yet**. A code-only push keeps the aliases, so it never undoes a retrain promotion or a manual rollback | stop |
+| Deploy | `scripts/deploy_api.sh`: `kind load`, `kubectl apply -k`, pods pinned to the `@champion` version, wait for the rollout | auto-rollback |
+| Smoke test | [scripts/smoke_test.sh](scripts/smoke_test.sh): `/health` ok with the expected model version **and** image; once `/predict` exists (T3.1), a 20-word text → 200 with `p_ai`/`label`, a short text → 422 | auto-rollback |
+
+Auto-rollback: if this run moved `@champion`, it goes back to the old version; if this run changed the
+Deployment, `kubectl rollout undo` goes back to the old revision. Then the smoke test runs again on the old state.
+The run stays red, and its summary shows what was rolled back.
+
+**Rollback** (Actions → Rollback → Run workflow, or `gh workflow run rollback.yml -f method=alias`) shows both
+ways:
+
+| `method` | What it does |
+|---|---|
+| `alias` | MLflow `@champion` → `@previous` (or `version`), then the running image is redeployed pinned to it. Running it twice returns to where you started |
+| `undo` | `kubectl rollout undo` (or `--to-revision`): previous image and pod template. The pods still load the current `@champion` |
+| `both` | alias, then undo |
+
+Same thing locally (needs a Python with mlflow, e.g. the `make install` venv; MLflow login is read from the cluster):
+
+```bash
+make smoke V=3                                    # /health ok and serving model version 3
+make rollback ARGS=--alias                        # @champion -> @previous, redeploy, smoke
+make rollback ARGS="--undo --to-revision 4"       # kubectl rollout undo, smoke
+kubectl -n captionguard rollout history deployment/captionguard-api
+```
+
+On prod, use the workflow (it is logged and does not run alongside a deploy). Notes:
+- The registry Python on the runner is a small venv (`mlflow-skinny` + `pyyaml`, pins from the requirements files)
+  in `~ghrunner/.cache/captionguard/`, made once per pin set by [.github/actions/registry-env](.github/actions/registry-env/action.yml).
+  The MLflow login is `mlops-ci` from the cluster Secret, masked in the logs.
+- The GHCR login uses the job's `GITHUB_TOKEN` (`packages: read`) and a per-job `DOCKER_CONFIG`, so no token is
+  left in the runner's home.
+- Until T3.1 replaces the draft API, the smoke test checks `/health` only and prints a `SMOKE WARN`.
+
 ## Data pipeline (T1)
 
 ```bash
@@ -236,13 +332,13 @@ make gate                                    # all gates in params.yaml `gate:`;
 python -m captionguard.gate --set f1_ai_min=0.999   # red run without a weak model
 make register                                # models/run.json -> new version of `captionguard`, @candidate
 python -m captionguard.register promote      # @candidate -> @champion, old champion -> @previous
-python -m captionguard.register rollback     # @champion -> @previous (again = undo)
+python -m captionguard.register rollback     # @champion -> @previous (again = undo); `make rollback` also redeploys
 python -m captionguard.register register --promote  # first deploy: straight to @champion
 ```
 
 Gates: F1(ai) ≥ 0.90, FPR(human) ≤ 0.05, F1 − baseline F1 ≥ 0.10, `ytid` overlap = 0.
 
-S4 retrain (AGENTS.md §9) and reproducibility (NFR-07):
+S4 retrain and reproducibility (NFR-07):
 
 ```bash
 make retrain     # dvc exp run -S train.extra_sets=[s4_sdd_train] -> gate -> register @candidate

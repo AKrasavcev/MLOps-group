@@ -5,6 +5,9 @@
 locals {
   mlflow_image = "captionguard/mlflow:v3.18.0-auth1"
   repo_root    = abspath("${path.module}/..")
+  # The helm provider does not see edits to a local chart's templates (only values / chart version).
+  # Passing a hash of all chart files as a value makes any edit in k8s/platform an upgrade.
+  platform_chart_hash = sha1(join(",", [for f in sort(fileset("${local.repo_root}/k8s/platform", "**")) : filesha1("${local.repo_root}/k8s/platform/${f}")]))
 }
 
 resource "random_password" "postgres" {
@@ -63,6 +66,7 @@ resource "helm_release" "platform" {
 
   set = [
     { name = "mlflow.image", value = local.mlflow_image },
+    { name = "chartHash", value = local.platform_chart_hash },
   ]
 
   set_list = [

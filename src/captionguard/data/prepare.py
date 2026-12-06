@@ -2,7 +2,7 @@
 
   python -m captionguard.data.prepare
 
-Rules (AGENTS.md §3):
+Rules:
 - The split is LP-MC's own train/test split. It is by clip, so no ytid is in both; validate_split checks it.
 - Balance: per clip, the human caption plus ONE LLM caption, drawn with a seeded RNG from the LLM
   columns that have at least `min_words` words. That gives ~1:1 classes without class weights.

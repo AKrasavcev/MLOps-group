@@ -1,0 +1,11 @@
+# Non-secret API settings. Secrets come from the platform chart (k8s/platform/templates/secrets.yaml):
+# `mlflow-client` (MLflow login) and `captionguard-db` (prediction store).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: captionguard-api-config
+data:
+  # The pod resolves the alias to a version once, at startup, and serves that version until restarted.
+  # deploy_api.sh writes that version into the pod annotation, so moving @champion + `make deploy` rolls the pods.
+  MODEL_URI: "models:/captionguard@champion"
+  LOG_LEVEL: "INFO"

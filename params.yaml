@@ -42,7 +42,7 @@ model:
 mlflow:
   experiment: captionguard
 
-gate:                                 # captionguard.gate, AGENTS.md §4 (CI fails if any is violated)
+gate:                                 # captionguard.gate (CI fails if any is violated)
   f1_ai_min: 0.90
   fpr_human_max: 0.05
   baseline_margin_min: 0.10           # f1_ai - baseline_f1

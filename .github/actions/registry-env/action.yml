@@ -1,0 +1,35 @@
+name: Registry env
+description: >
+  For jobs that move MLflow aliases on prod (cd.yml, rollback.yml). Sets PYTHON to a small venv with
+  mlflow-skinny + pyyaml (pins from the requirements files, cached in the runner's home per pin set), and
+  MLFLOW_TRACKING_URI/USERNAME/PASSWORD to the mlops-ci login from the cluster Secret (password masked).
+  Run after ./.github/actions/runner-env (needs the kubeconfig).
+runs:
+  using: composite
+  steps:
+    - name: Python venv for the registry
+      shell: bash
+      run: |
+        pins=$(grep -hE '^(mlflow-skinny|pyyaml)==' requirements-api.txt requirements-train.txt | sort -u)
+        venv="$HOME/.cache/captionguard/venv-registry-$(echo "$pins" | sha256sum | cut -c1-12)"
+        if [ ! -x "$venv/bin/python" ]; then
+          # Build in a temp dir and move it in place, so a failed pip install never leaves a half-made venv.
+          rm -rf "$venv.tmp"
+          python3 -m venv "$venv.tmp"
+          "$venv.tmp/bin/pip" install -q $pins
+          mv "$venv.tmp" "$venv"
+        fi
+        echo "PYTHON=$venv/bin/python" >> "$GITHUB_ENV"
+        echo "PYTHONPATH=$GITHUB_WORKSPACE/src" >> "$GITHUB_ENV"
+        echo "MLFLOW_DISABLE_AGENT_HINT=1" >> "$GITHUB_ENV"
+
+    - name: MLflow login (mlops-ci)
+      shell: bash
+      run: |
+        eval "$(bash scripts/mlflow-env.sh)"
+        echo "::add-mask::$MLFLOW_TRACKING_PASSWORD"
+        {
+          echo "MLFLOW_TRACKING_URI=$MLFLOW_TRACKING_URI"
+          echo "MLFLOW_TRACKING_USERNAME=$MLFLOW_TRACKING_USERNAME"
+          echo "MLFLOW_TRACKING_PASSWORD=$MLFLOW_TRACKING_PASSWORD"
+        } >> "$GITHUB_ENV"

@@ -1,0 +1,136 @@
+name: CD
+
+# T2.6, adapted from MLOps-BERT_Tiny cd.yml. Runs on the self-hosted prod runner after CI is green on a push to
+# master (CI already tested, scanned and pushed ghcr.io/<owner>/captionguard-api:sha-<12>), or by hand from master.
+#   quality gate (metrics/metrics.json) -> register models/run.json @champion (only if that run is new)
+#   -> deploy the CI image pinned to @champion -> smoke test -> on failure, automatic rollback.
+# A code-only push (models/run.json unchanged) keeps the aliases as they are, so it never undoes a
+# retrain promotion (retrain.yml) or a manual rollback (rollback.yml).
+# Self-hosted jobs never run on pull_request (PLAN §2.9).
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [master]
+  workflow_dispatch:
+
+# One prod change at a time: deploy, rollback and retrain share the cluster and the @champion alias.
+concurrency:
+  group: prod
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+jobs:
+  deploy:
+    name: Gate, register, deploy, smoke
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master') ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: [self-hosted, prod]
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: read   # docker pull of the CI image from GHCR
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ env.SHA }}
+
+      - uses: ./.github/actions/runner-env
+      - uses: ./.github/actions/registry-env
+
+      - name: Image
+        id: meta
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/captionguard-api:sha-${SHA::12}" >> "$GITHUB_OUTPUT"
+
+      # Own docker config per job, so the GHCR token never lands in the runner user's ~/.docker.
+      - name: GHCR login + pull
+        env:
+          IMAGE: ${{ steps.meta.outputs.image }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "DOCKER_CONFIG=$RUNNER_TEMP/docker" >> "$GITHUB_ENV"
+          export DOCKER_CONFIG="$RUNNER_TEMP/docker"
+          echo "$TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker pull -q "$IMAGE" || { echo "::error::$IMAGE not in GHCR (did CI push it for ${SHA::12}?)"; exit 1; }
+
+      # Same gate as CI's test_committed_metrics_pass_gates, repeated here so nothing below runs on a red gate.
+      - name: Quality gate
+        run: $PYTHON -m captionguard.gate
+
+      - name: Register models/run.json -> @champion (only if new)
+        id: register
+        run: |
+          $PYTHON -m captionguard.register --output "$RUNNER_TEMP/register.json" register --promote --if-new
+          python3 - "$RUNNER_TEMP/register.json" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, sys
+          r = json.load(open(sys.argv[1]))
+          moved = r["registered"] and r["champion_before"] != r["champion"]
+          print(f"champion={r['champion']}")
+          print(f"before={r['champion_before'] or ''}")
+          print(f"moved={'true' if moved else 'false'}")
+          print(f"registered={'true' if r['registered'] else 'false'}")
+          PY
+
+      - name: Deploy
+        id: deploy
+        env:
+          IMAGE: ${{ steps.meta.outputs.image }}
+        run: |
+          rev() { kubectl -n captionguard get deploy captionguard-api \
+                    -o jsonpath='{.metadata.annotations.deployment\.kubernetes\.io/revision}' 2>/dev/null || true; }
+          echo "old_revision=$(rev)" >> "$GITHUB_OUTPUT"
+          SKIP_BUILD=1 bash scripts/deploy_api.sh
+
+      - name: Smoke test
+        env:
+          EXPECT_IMAGE: ${{ steps.meta.outputs.image }}
+        run: bash scripts/smoke_test.sh "${{ steps.register.outputs.champion }}"
+
+      # Automatic rollback: alias back to the old champion if this run moved it, and the
+      # Deployment back to its old revision if this run changed it. The job stays red.
+      - name: Roll back (deploy or smoke test failed)
+        if: failure() && steps.register.outcome == 'success'
+        env:
+          MOVED: ${{ steps.register.outputs.moved }}
+          BEFORE: ${{ steps.register.outputs.before }}
+          OLD_REVISION: ${{ steps.deploy.outputs.old_revision }}
+        run: |
+          args=()
+          if [ "$MOVED" = true ]; then
+            if [ -n "$BEFORE" ]; then args+=(--alias --to-version "$BEFORE")
+            else echo "::warning::first champion ever, no older model version to roll back to"; fi
+          fi
+          new_revision=$(kubectl -n captionguard get deploy captionguard-api \
+            -o jsonpath='{.metadata.annotations.deployment\.kubernetes\.io/revision}' 2>/dev/null || true)
+          if [ -n "$OLD_REVISION" ] && [ "$new_revision" != "$OLD_REVISION" ]; then
+            args+=(--undo --to-revision "$OLD_REVISION")
+          fi
+          if [ ${#args[@]} -eq 0 ]; then echo "::error::nothing to roll back to"; exit 1; fi
+          set -o pipefail
+          bash scripts/rollback.sh "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/rollback.log"
+          {
+            echo "### Deploy failed, rolled back (\`rollback.sh ${args[*]}\`)"
+            echo '```'; tail -5 "$RUNNER_TEMP/rollback.log"; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Summary
+        if: success()
+        env:
+          IMAGE: ${{ steps.meta.outputs.image }}
+        run: |
+          {
+            echo "### Deployed"
+            echo ""
+            echo "| | |"
+            echo "|---|---|"
+            echo "| model | \`captionguard\` v${{ steps.register.outputs.champion }} (@champion) |"
+            echo "| registry | new version: ${{ steps.register.outputs.registered }}, champion moved: ${{ steps.register.outputs.moved }} (before: v${{ steps.register.outputs.before }}) |"
+            echo "| image | \`$IMAGE\` |"
+            echo "| commit | \`$SHA\` |"
+          } >> "$GITHUB_STEP_SUMMARY"

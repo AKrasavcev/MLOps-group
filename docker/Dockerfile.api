@@ -1,0 +1,40 @@
+# CaptionGuard API image (T2.4). Build context = repo root:
+#   docker build -f docker/Dockerfile.api --build-arg GIT_COMMIT=$(git rev-parse HEAD) -t captionguard/api:sha-<sha> .
+# Multi-stage + non-root user from mlops-lab docker/Dockerfile.serve.
+# Runs with a read-only root FS in k8s: the only writable path is /tmp (emptyDir),
+# where MLflow downloads the model.
+FROM python:3.12-slim-trixie AS base
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
+
+FROM base AS builder
+ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+COPY requirements-api.txt /tmp/
+RUN python -m venv /opt/venv \
+    && /opt/venv/bin/pip install -r /tmp/requirements-api.txt
+# The captionguard package itself (api + shared rules such as text.MIN_WORDS), no extra deps.
+COPY pyproject.toml /src/
+COPY src /src/src
+RUN /opt/venv/bin/pip install --no-deps /src
+
+FROM base AS runtime
+ARG GIT_COMMIT=unknown
+LABEL org.opencontainers.image.source="https://github.com/AKrasavcev/MLOps-group" \
+      org.opencontainers.image.revision="${GIT_COMMIT}" \
+      org.opencontainers.image.title="captionguard-api"
+ENV PATH="/opt/venv/bin:$PATH" \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    GIT_COMMIT=${GIT_COMMIT} \
+    GIT_PYTHON_REFRESH=quiet \
+    HOME=/tmp \
+    TMPDIR=/tmp \
+    MODEL_URI=models:/captionguard@champion \
+    PORT=8000
+COPY --from=builder /opt/venv /opt/venv
+RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin app
+USER 10001
+WORKDIR /tmp
+EXPOSE 8000
+CMD ["sh", "-c", "exec uvicorn captionguard.api.app:app --host 0.0.0.0 --port ${PORT} --no-access-log"]
