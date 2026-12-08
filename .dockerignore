@@ -3,6 +3,7 @@
 *
 !pyproject.toml
 !requirements-api.txt
+!requirements-drift.txt
 !src/
 **/__pycache__
 **/*.py[cod]
