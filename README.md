@@ -227,6 +227,9 @@ curl -s localhost:8000/health
 - Monitoring: `make deploy` also installs the ServiceMonitor, 4 alerts ([alerts.yaml](k8s/api/alerts.yaml)) and the
   Grafana dashboard **CaptionGuard** ([dashboard.json](k8s/api/dashboard.json)). What to do when an alert fires:
   [docs/runbook.md](docs/runbook.md).
+- Drift: the CronJob `captionguard-drift` compares the last 500 texts with the training data (Evidently) every 2 minutes.
+  Reports are in MLflow, experiment `captionguard-drift`. `make replay S=s1|s2|s3|s4` sends a scenario with true labels,
+  `make drift` runs the check right away.
 
 ### CI ([.github/workflows/ci.yml](.github/workflows/ci.yml))
 
