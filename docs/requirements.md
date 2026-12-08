@@ -74,9 +74,9 @@ Status: **met** = test passes and evidence is stored; **partly** = met with a re
 | NFR-01 | `tests/model/test_gates.py` (gate logic + committed metrics pass); `python -m captionguard.gate` in CD and `retrain.yml` | `metrics/metrics.json`; MLflow run `4a0f5344…`; CI run log | F1(ai) **0.991**; baseline F1 0.659 (+0.33) | met |
 | NFR-02 | `tests/model/test_gates.py` (overall FPR); `tests/model/test_metrics.py` (FPR counts humans only, length buckets); slices logged by `evaluate.py` | `metrics.json` keys `fpr_by_len.*`, `fpr_by_source.*`; MLflow | overall **0.017**; 30–49 words 0.019; 50+ 0.002; **15–29 words 0.112** (n = 187) | partly: the gate checks overall FPR only; v1 misses the short-text slice (the S4 retrain reaches 0.027) |
 | NFR-03 | `make loadtest` (Locust, 50 RPS × 120 s) | `loadtest/results/20261208T174016Z/`, `loadtest/results/20261208T210554Z/` | p95 **110 ms** before the prediction store; **190 ms** after it (every `/predict` writes to Postgres), errors 0 % | open: fails since #11 |
-| NFR-04 | Chaos test: `kubectl delete pod` under traffic, time to Ready (planned E2E) | runbook "Pod killed"; HPA keeps ≥ 2 replicas | — | open |
+| NFR-04 | `make e2e`: `test_killed_pod_is_replaced_within_30_seconds` (force-deletes a pod under traffic) | `docs/evidence/e2e.txt` | back to 2 ready pods after **13 s**, 0 failed requests (dev cluster) | met |
 | NFR-05 | `make loadtest` (150 RPS phase) | `loadtest/results/*/summary.md`, `hpa-events.txt` | 2 → **5** pods in both runs | met |
-| NFR-06 | `make replay S=s4` + `make drift`; `tests/test_drift_monitoring.py` (replay keeps labels balanced, reference matches the features) | MLflow experiment `captionguard-drift` (HTML report); alerts `DataDrift`, `LowLiveAccuracy` | S4 fires DataDrift + LowLiveAccuracy within one 262-request replay (dev cluster, PR #14) | partly: no automated E2E yet |
+| NFR-06 | `make e2e`: `test_s4_fires_the_alerts`; `tests/test_drift_monitoring.py` (replay keeps labels balanced, reference matches the features) | `docs/evidence/e2e.txt`; MLflow experiment `captionguard-drift` (HTML report) | DataDrift + LowLiveAccuracy fire after one **262-request** S4 replay, 73 s after the drift check (dev cluster) | met |
 | NFR-07 | `make reproduce` (`captionguard.reproduce`, ± 0.01); `tests/model/test_reproduce.py` | MLflow runs `b2e6f1a2…` (PR #3) and `4a0f5344…` (PR #15, new run from the same DVC data and code) | identical metrics (F1 0.990797, FPR 0.016819) | met (manual run; CI has no DVC remote access) |
 | NFR-08 | CI: Trivy image (fail on fixable HIGH/CRITICAL), Trivy config, gitleaks, manifest render; non-root user in `docker/Dockerfile.api`, `securityContext` in `k8s/api/*.yaml` | CI run logs (green on `master`); NetworkPolicies in `k8s/api/networkpolicy.yaml`, `k8s/platform/templates/networkpolicy.yaml` | 0 fixable HIGH/CRITICAL; UID 10001; read-only root FS; default-deny ingress | met |
 | NFR-09 | `tests/data/test_contracts.py::test_manifest_has_license_for_every_dataset` (+ negative test) | `data/MANIFEST.yaml` | 4 datasets, each with license and source; 2 marked `license_verified: false` (MSD assumed MIT, drift replay only; Song Describer license from upstream) | met |
@@ -101,6 +101,5 @@ Describer is split by track, and that only `s4_sdd_train` may be trained on (`te
 ## 5. Open items before `team-final`
 
 - NFR-03: bring p95 back under 150 ms with the prediction store (write after the response or batch the inserts), then re-run `make loadtest`.
-- NFR-04 and NFR-06: E2E tests (pod kill, S4 replay → alert).
 - NFR-10: timed rehearsal of `rollback.yml`, alias and undo.
 - NFR-02: add a per-slice FPR gate, or document why the short-text slice is accepted.
