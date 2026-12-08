@@ -30,7 +30,10 @@ done
 echo "/health: $health"
 
 text="A warm acoustic folk song with gentle fingerpicked guitar, soft male vocals and a slow steady rhythm that feels calm."
-pred=$(curl -sf --max-time 10 -X POST "$API/predict" -H 'Content-Type: application/json' \
+# Retries: after the rollout an old pod may still be shutting down (connection refused). A real error
+# (500, wrong shape, no 422) still fails after the retries.
+RETRY=(--retry 5 --retry-delay 2 --retry-all-errors)
+pred=$(curl -sf "${RETRY[@]}" --max-time 10 -X POST "$API/predict" -H 'Content-Type: application/json' \
   -d "{\"text\": \"$text\"}") || fail "/predict did not answer 200"
 python3 - "$pred" <<'PY' || fail "/predict answer has the wrong shape: $pred"
 import json, sys
@@ -39,7 +42,7 @@ assert 0.0 <= float(r["p_ai"]) <= 1.0 and r["label"] in ("human", "ai") and r["m
 PY
 echo "/predict: $pred"
 
-code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 -X POST "$API/predict" \
+code=$(curl -s "${RETRY[@]}" -o /dev/null -w '%{http_code}' --max-time 10 -X POST "$API/predict" \
   -H 'Content-Type: application/json' -d '{"text": "too short"}')
 [ "$code" = 422 ] || fail "/predict with a short text gave $code, want 422 (insufficient_text)"
 
