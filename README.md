@@ -224,6 +224,9 @@ curl -s localhost:8000/health
 - Metrics: `GET /metrics`. `captionguard_live_accuracy` covers the last 200 predictions of the served model version
   that got a true label through `POST /feedback`; it is `NaN` below 50 labels. If Postgres is down, `/predict`
   still works and `captionguard_store_errors_total` goes up.
+- Monitoring: `make deploy` also installs the ServiceMonitor, 4 alerts ([alerts.yaml](k8s/api/alerts.yaml)) and the
+  Grafana dashboard **CaptionGuard** ([dashboard.json](k8s/api/dashboard.json)). What to do when an alert fires:
+  [docs/runbook.md](docs/runbook.md).
 
 ### CI ([.github/workflows/ci.yml](.github/workflows/ci.yml))
 
