@@ -57,8 +57,8 @@ jobs:
       - name: Validate inputs
         run: |
           case "$EXTRA_SETS" in
-            s4_sdd_train) echo "SETS=[s4_sdd_train]" >> "$GITHUB_ENV" ;;
-            none)         echo "SETS=[]" >> "$GITHUB_ENV" ;;
+            s4_sdd_train) echo "SETS=s4_sdd_train" >> "$GITHUB_ENV" ;;
+            none)         echo "SETS=" >> "$GITHUB_ENV" ;;
             *) echo "::error::extra_sets must be s4_sdd_train or none (only s4_sdd_train may be trained on)"; exit 1 ;;
           esac
 
@@ -66,12 +66,11 @@ jobs:
         run: dvc pull prepare prepare_drift
 
       # Same as `make retrain` (dvc exp run -S ...), but without git experiment refs: set the param in place
-      # (comments kept), then force train + evaluate, so every retrain is a fresh MLflow run.
+      # (comments kept; works on `[a]` and on the block list `dvc exp run` writes), then force train + evaluate,
+      # so every retrain is a fresh MLflow run.
       - name: Train + evaluate
         run: |
-          sed -i -E "s/^(  extra_sets: )\[[^]]*\]/\1$SETS/" params.yaml
-          grep -E "^  extra_sets: " params.yaml | grep -qF "extra_sets: $SETS" \
-            || { echo "::error::could not set train.extra_sets in params.yaml"; exit 1; }
+          python -m captionguard.params_edit $SETS
           dvc repro -f -s train
           dvc repro -f -s evaluate
 

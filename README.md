@@ -229,7 +229,8 @@ curl -s localhost:8000/health
   [docs/runbook.md](docs/runbook.md).
 - Drift: the CronJob `captionguard-drift` compares the last 500 texts with the training data (Evidently) every 2 minutes.
   Reports are in MLflow, experiment `captionguard-drift`. `make replay S=s1|s2|s3|s4` sends a scenario with true labels,
-  `make drift` runs the check right away.
+  `make drift` runs the check right away. The reference ([reference.csv](src/captionguard/monitoring/reference.csv))
+  is the DVC stage `reference` (LP-MC train texts); it ships in the image, so a change reaches prod with the next CI build.
 
 ### CI ([.github/workflows/ci.yml](.github/workflows/ci.yml))
 
@@ -311,7 +312,7 @@ gh api repos/AKrasavcev/MLOps-group/dispatches -f event_type=retrain \
 | Job | Step | What happens | If it fails |
 |---|---|---|---|
 | `train` | Data | `dvc pull prepare prepare_drift` (runner's own DVC key) | stop |
-| | Train | `train.extra_sets` set in `params.yaml` (`s4_sdd_train` = S4 retrain, `none` = LP-MC only), then `dvc repro -f -s train` + `-s evaluate`: always a fresh MLflow run | stop |
+| | Train | `train.extra_sets` set in `params.yaml` by `python -m captionguard.params_edit` (`s4_sdd_train` = S4 retrain, `none` = LP-MC only), then `dvc repro -f -s train` + `-s evaluate`: always a fresh MLflow run | stop |
 | | Gate | `python -m captionguard.gate` | stop, nothing registered (red gate run) |
 | | Register | new version as `@candidate`, tag `retrain_reason`. The run summary compares candidate and champion metrics for the approver. Artifact `retrain-result`: `params.yaml`, `dvc.lock`, `metrics/metrics.json`, `models/run.json` | stop |
 | `promote` | Approval | waits for a required reviewer of the `production` environment (Review deployments → Approve, or Reject) | rejected = nothing changes, the version stays `@candidate` |

@@ -66,6 +66,17 @@ stages:
     outs:
       - data/drift
 
+  # Drift reference: style features of 1000 human + 1000 ai training texts (numbers only, no texts).
+  # Kept in git (cache: false) because the image ships it; a change reaches prod with the next CI image.
+  reference:
+    cmd: python -m captionguard.monitoring.features
+    deps:
+      - src/captionguard/monitoring/features.py
+      - data/processed/train.parquet
+    outs:
+      - src/captionguard/monitoring/reference.csv:
+          cache: false
+
   train:
     cmd: python -m captionguard.train
     deps:
