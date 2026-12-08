@@ -221,6 +221,9 @@ curl -s localhost:8000/health
   `/health` shows `model_version`, `image` and `git_commit`.
 - CD ([cd.yml](#cd-and-rollback-cdyml-rollbackyml)) reuses the script: `IMAGE=ghcr.io/... SKIP_BUILD=1
   bash scripts/deploy_api.sh` pulls the CI image if it is not local yet, `kind load`s it and deploys it.
+- Metrics: `GET /metrics`. `captionguard_live_accuracy` covers the last 200 predictions of the served model version
+  that got a true label through `POST /feedback`; it is `NaN` below 50 labels. If Postgres is down, `/predict`
+  still works and `captionguard_store_errors_total` goes up.
 
 ### CI ([.github/workflows/ci.yml](.github/workflows/ci.yml))
 
