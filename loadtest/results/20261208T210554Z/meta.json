@@ -1,0 +1,21 @@
+{
+  "host": "http://localhost:8000",
+  "image": "ghcr.io/akrasavcev/captionguard-api:sha-74883eb8d6c4",
+  "model_version": "2",
+  "git": "74883eb8d6c4",
+  "hpa": "2-5 pods, CPU target 70%",
+  "sample_s": 10,
+  "locust": "2.48.0",
+  "runs": [
+    {
+      "name": "nfr03",
+      "rps": 50,
+      "hold": 120
+    },
+    {
+      "name": "scale",
+      "rps": 150,
+      "hold": 120
+    }
+  ]
+}
