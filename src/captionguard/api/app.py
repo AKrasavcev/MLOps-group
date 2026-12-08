@@ -1,27 +1,23 @@
-"""DRAFT, a placeholder made by T2.4 (API image + k8s) so the image runs. T3.1 replaces it.
+"""CaptionGuard API (AGENTS.md §7). Run by docker/Dockerfile.api as `captionguard.api.app:app`.
 
-What the image and the k8s manifests (k8s/api/) expect from this module. Keep these when you replace it:
-- `captionguard.api.app:app` is an ASGI app. The image runs it with uvicorn on $PORT (8000).
-- `GET /health` returns 200 only when the model is loaded, and 503 otherwise. The startup, readiness and liveness
-  probes all use it. The body includes `model_version` and `image`.
-- The model is loaded once at startup from $MODEL_URI (default `models:/captionguard@champion`). The MLflow login
-  comes from the `mlflow-client` Secret (MLFLOW_TRACKING_URI/USERNAME/PASSWORD).
-- Only /tmp is writable. The root FS is read-only.
-- Env from the Deployment: MODEL_URI, IMAGE (full image ref), GIT_COMMIT (baked into the image), LOG_LEVEL,
-  DATABASE_URL (prediction store, from the `captionguard-db` Secret).
-
-TODO T3.1: /predict, /predict/batch, the 422 insufficient_text rule (captionguard.text.MIN_WORDS), request_id,
-           tests with a fake model.
-TODO T3.2: /metrics (names from docs/contracts.md), the prediction store (DATABASE_URL), /feedback.
+The model is loaded once, at startup, from $MODEL_URI (a registry alias on the cluster, a folder locally).
+If loading fails the app stays up and /health answers 503, so the k8s probes keep the pod out of the Service.
+Input texts are never logged, only their length.
 """
 from __future__ import annotations
 
 import logging
 import os
+import time
+import uuid
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+import pandas as pd
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
+
+from captionguard.api.schemas import BatchRequest, Prediction, PredictRequest
+from captionguard.text import MIN_WORDS, count_words
 
 log = logging.getLogger("captionguard.api")
 logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
@@ -30,27 +26,32 @@ MODEL_URI = os.getenv("MODEL_URI", "models:/captionguard@champion")
 state: dict = {"model": None, "model_version": None, "error": None}
 
 
-def resolve_version(uri: str) -> str | None:
-    """models:/<name>@<alias> -> registry version number, so /health shows which version is pinned."""
-    if not (uri.startswith("models:/") and "@" in uri):
-        return None
+class InsufficientText(Exception):
+    """A text has fewer than MIN_WORDS words."""
+
+
+def resolve_model(uri: str) -> tuple[str, str]:
+    """(uri to load, version). An alias is pinned to its current version, so moving it later
+    cannot change what this pod serves."""
+    if not uri.startswith("models:/"):
+        return uri, "local"
+    if "@" not in uri:
+        return uri, uri.rsplit("/", 1)[1]
     from mlflow import MlflowClient
 
     name, alias = uri.removeprefix("models:/").split("@", 1)
-    return MlflowClient().get_model_version_by_alias(name, alias).version
+    version = str(MlflowClient().get_model_version_by_alias(name, alias).version)
+    return f"models:/{name}/{version}", version
 
 
 def load_model() -> None:
     import mlflow.pyfunc
 
     try:
-        version = resolve_version(MODEL_URI)
-        # Load the resolved version, not the alias, so a later alias move cannot change what this pod serves.
-        uri = f"models:/{MODEL_URI.removeprefix('models:/').split('@', 1)[0]}/{version}" if version else MODEL_URI
-        state["model"] = mlflow.pyfunc.load_model(uri)
-        state["model_version"] = version
+        uri, version = resolve_model(MODEL_URI)
+        state.update(model=mlflow.pyfunc.load_model(uri), model_version=version, error=None)
         log.info("model loaded: %s (version %s)", MODEL_URI, version)
-    except Exception as e:  # degraded: stay up, /health says 503, probes keep the pod out of the Service
+    except Exception as e:
         state["error"] = f"{type(e).__name__}: {e}"
         log.exception("model load failed: %s", MODEL_URI)
 
@@ -62,6 +63,41 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="CaptionGuard", lifespan=lifespan)
+
+
+@app.exception_handler(InsufficientText)
+async def insufficient_text(_, __):
+    return JSONResponse({"error": "insufficient_text"}, status_code=422)
+
+
+def classify(texts: list[str]) -> list[Prediction]:
+    if state["model"] is None:
+        raise HTTPException(503, "model not loaded")
+    n_words = [count_words(t) for t in texts]
+    if min(n_words) < MIN_WORDS:
+        raise InsufficientText
+    start = time.perf_counter()
+    out = state["model"].predict(pd.DataFrame({"text": texts}))
+    ms = (time.perf_counter() - start) * 1000
+    results = [
+        Prediction(label=label, p_ai=p_ai, model_version=state["model_version"], request_id=str(uuid.uuid4()))
+        for label, p_ai in zip(out["label"], out["p_ai"], strict=True)
+    ]
+    for r, n in zip(results, n_words, strict=True):
+        log.info("request_id=%s n_words=%d label=%s model_ms=%.1f", r.request_id, n, r.label, ms)
+    return results
+
+
+# Plain `def`: FastAPI runs these in a thread pool, so the CPU-bound model does not block /health.
+@app.post("/predict")
+def predict(body: PredictRequest) -> Prediction:
+    return classify([body.text])[0]
+
+
+@app.post("/predict/batch")
+def predict_batch(body: BatchRequest) -> list[Prediction]:
+    """All or nothing: one text that is too short rejects the whole batch."""
+    return classify(body.texts)
 
 
 @app.get("/health")
