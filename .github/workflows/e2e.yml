@@ -1,0 +1,31 @@
+name: E2E
+
+# Manual end-to-end test on prod: smoke test, killed pod (NFR-04), S4 replay -> alerts (NFR-06).
+# It fires real alerts for a few minutes and kills one API pod. Self-hosted, so never on pull_request.
+on:
+  workflow_dispatch:
+
+# Not at the same time as a deploy, rollback or promotion.
+concurrency:
+  group: prod
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: E2E on the prod cluster
+    if: github.ref == 'refs/heads/master'   # reviewed code only
+    runs-on: [self-hosted, prod]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: ./.github/actions/runner-env
+      - uses: ./.github/actions/train-env
+
+      - name: dvc pull (drift data)
+        run: dvc pull prepare_drift
+
+      - name: E2E tests
+        run: make e2e
