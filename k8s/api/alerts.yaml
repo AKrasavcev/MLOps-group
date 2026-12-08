@@ -1,0 +1,37 @@
+# NaN (no traffic, too few labels) never matches a comparison, so it never fires an alert.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: captionguard
+spec:
+  groups:
+    - name: captionguard
+      rules:
+        - alert: HighLatency
+          expr: histogram_quantile(0.95, sum by (le) (rate(captionguard_request_latency_seconds_bucket{endpoint="/predict"}[5m]))) > 0.3
+          for: 5m
+          labels: {severity: warning}
+          annotations:
+            summary: "p95 latency of /predict is {{ $value | humanizeDuration }} (limit 300 ms)"
+            runbook_url: https://github.com/AKrasavcev/MLOps-group/blob/master/docs/runbook.md#highlatency
+        - alert: HighErrorRate
+          expr: sum(rate(captionguard_requests_total{status=~"5.."}[5m])) / sum(rate(captionguard_requests_total[5m])) > 0.01
+          for: 5m
+          labels: {severity: critical}
+          annotations:
+            summary: "{{ $value | humanizePercentage }} of requests fail with 5xx (limit 1 %)"
+            runbook_url: https://github.com/AKrasavcev/MLOps-group/blob/master/docs/runbook.md#higherrorrate
+        - alert: LowLiveAccuracy
+          expr: min(captionguard_live_accuracy) < 0.85
+          for: 1m
+          labels: {severity: critical}
+          annotations:
+            summary: "Accuracy on the last 200 labelled requests is {{ $value | humanizePercentage }} (limit 85 %)"
+            runbook_url: https://github.com/AKrasavcev/MLOps-group/blob/master/docs/runbook.md#lowliveaccuracy
+        - alert: DataDrift
+          expr: max(captionguard_drift_share) > 0.5
+          for: 1m
+          labels: {severity: warning}
+          annotations:
+            summary: "{{ $value | humanizePercentage }} of the monitored features drifted (limit 50 %)"
+            runbook_url: https://github.com/AKrasavcev/MLOps-group/blob/master/docs/runbook.md#datadrift

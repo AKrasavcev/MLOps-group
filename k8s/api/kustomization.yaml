@@ -15,4 +15,12 @@ resources:
   - service.yaml
   - hpa.yaml
   - networkpolicy.yaml
-# T3.3 adds servicemonitor.yaml.
+  - servicemonitor.yaml
+  - alerts.yaml
+# Grafana loads every ConfigMap that has the label grafana_dashboard.
+configMapGenerator:
+  - name: captionguard-dashboard
+    files: [dashboard.json]
+    options:
+      disableNameSuffixHash: true
+      labels: {grafana_dashboard: "1"}

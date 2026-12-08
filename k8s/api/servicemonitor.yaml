@@ -1,0 +1,13 @@
+# Prometheus scrapes /metrics of every API pod. The stack picks up ServiceMonitors from any namespace.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: captionguard-api
+spec:
+  selector:
+    matchLabels: {app.kubernetes.io/name: captionguard-api}
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+      honorLabels: true   # keep our own `endpoint` label; Prometheus would rename it to exported_endpoint
