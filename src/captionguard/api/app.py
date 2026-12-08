@@ -22,6 +22,7 @@ from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from captionguard.api import metrics
 from captionguard.api.schemas import BatchRequest, FeedbackRequest, Prediction, PredictRequest
 from captionguard.api.store import PredictionStore
+from captionguard.api.writer import PredictionWriter
 from captionguard.text import MIN_WORDS, count_words
 
 log = logging.getLogger("captionguard.api")
@@ -31,6 +32,7 @@ MODEL_URI = os.getenv("MODEL_URI", "models:/captionguard@champion")
 state: dict = {"model": None, "model_version": None, "error": None}
 # None without DATABASE_URL (plain `make serve-local`): predictions work, /feedback answers 503.
 store = PredictionStore(os.environ["DATABASE_URL"]) if os.getenv("DATABASE_URL") else None
+writer: PredictionWriter | None = None   # started with the app when there is a store
 
 
 class InsufficientText(Exception):
@@ -66,11 +68,15 @@ def load_model() -> None:
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    global writer
     load_model()
     if store:
         store.open()
+        writer = PredictionWriter(store)
     yield
     if store:
+        writer.stop()
+        writer = None
         store.close()
 
 
@@ -101,20 +107,10 @@ def classify(texts: list[str]) -> list[Prediction]:
         metrics.P_AI.observe(r.p_ai)
         metrics.INPUT_WORDS.observe(n)
         log.info("request_id=%s n_words=%d label=%s model_ms=%.1f", r.request_id, n, r.label, ms)
-    save_predictions(texts, n_words, results)
-    return results
-
-
-def save_predictions(texts: list[str], n_words: list[int], results: list[Prediction]) -> None:
-    """A broken database must not break predictions: errors are counted and logged (without the text)."""
-    if store is None:
-        return
-    try:
-        store.save([(r.request_id, t, n, r.p_ai, r.label, r.model_version)
+    if writer:
+        writer.add([(r.request_id, t, n, r.p_ai, r.label, r.model_version)
                     for r, t, n in zip(results, texts, n_words, strict=True)])
-    except psycopg.Error as e:
-        metrics.STORE_ERRORS.inc()
-        log.warning("%d predictions not stored: %s", len(results), type(e).__name__)
+    return results
 
 
 def from_store(read) -> float:
@@ -146,7 +142,12 @@ def feedback(body: FeedbackRequest) -> None:
     if store is None:
         raise HTTPException(503, "no prediction store")
     try:
-        found = store.add_feedback(body.request_id, body.true_label)
+        # The prediction may still be in the queue of the pod that made it (writer.py): retry for up to 1 s.
+        for wait in (0, 0.02, 0.08, 0.3, 0.6):
+            time.sleep(wait)
+            found = store.add_feedback(body.request_id, body.true_label)
+            if found:
+                break
     except psycopg.Error as e:
         raise HTTPException(503, "prediction store unavailable") from e
     if not found:
