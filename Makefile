@@ -1,7 +1,7 @@
 # Single entry point for common commands.
 TF := terraform -chdir=terraform
 
-.PHONY: up down destroy tailnet backup restore install data train gate register retrain reproduce image deploy smoke rollback loadtest lint test serve-local replay drift
+.PHONY: up down destroy tailnet backup restore install data train gate register retrain reproduce image deploy smoke rollback loadtest lint test serve-local replay drift e2e
 
 ## up: create the local kind cluster from zero (idempotent, safe to re-run)
 up:
@@ -116,3 +116,7 @@ drift:
 	kubectl --context kind-captionguard -n captionguard create job --from=cronjob/captionguard-drift drift-now
 	kubectl --context kind-captionguard -n captionguard wait --for=condition=complete --timeout=180s job/drift-now
 	kubectl --context kind-captionguard -n captionguard logs job/drift-now
+
+## e2e: end-to-end tests on the running cluster, ~6 min: smoke, killed pod (NFR-04), S4 replay -> alerts (NFR-06)
+e2e:
+	E2E=1 pytest tests/e2e -v -s

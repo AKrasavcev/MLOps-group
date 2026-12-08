@@ -231,6 +231,9 @@ curl -s localhost:8000/health
   Reports are in MLflow, experiment `captionguard-drift`. `make replay S=s1|s2|s3|s4` sends a scenario with true labels,
   `make drift` runs the check right away. The reference ([reference.csv](src/captionguard/monitoring/reference.csv))
   is the DVC stage `reference` (LP-MC train texts); it ships in the image, so a change reaches prod with the next CI build.
+- E2E tests: `make e2e` ([tests/e2e](tests/e2e/test_cluster.py), ~6 min) runs the smoke test, kills a pod (NFR-04) and
+  replays S4 until the alerts fire (NFR-06). On prod: Actions → **E2E** → Run workflow. Last local run:
+  [docs/evidence/e2e.txt](docs/evidence/e2e.txt).
 
 ### CI ([.github/workflows/ci.yml](.github/workflows/ci.yml))
 

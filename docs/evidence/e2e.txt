@@ -1,0 +1,57 @@
+E2E=1 pytest tests/e2e -v -s
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- /home/aidasj/dev/untracked/MLOps-group/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/aidasj/dev/untracked/MLOps-group
+configfile: pyproject.toml
+plugins: platformdirs-4.14.9, hydra-core-1.3.8, anyio-4.16.0, locust-2.48.0
+collecting ... collected 3 items
+
+tests/e2e/test_cluster.py::test_deployed_api_serves_the_expected_model /health: {"status":"ok","model_loaded":true,"model_uri":"models:/captionguard@champion","model_version":"1","image":"captionguard/api:sha-911d1847080c","git_commit":"911d1847080c2167ad43a589f3601804cb48c429"}
+/predict: {"label":"ai","p_ai":0.9360543089546713,"model_version":"1","request_id":"5392d631-3dc9-4447-b49e-ead6dc203237"}
+SMOKE OK: model_version=1 image=captionguard/api:sha-911d1847080c
+PASSED
+tests/e2e/test_cluster.py::test_killed_pod_is_replaced_within_30_seconds NFR-04: killed captionguard-api-74b4bd8f56-rd7s8, back to 2 ready pods after 13 s, 0 failed requests
+PASSED
+tests/e2e/test_cluster.py::test_s4_fires_the_alerts make[1]: Entering directory '/home/aidasj/dev/untracked/MLOps-group'
+kubectl --context kind-captionguard -n captionguard delete job drift-now --ignore-not-found
+kubectl --context kind-captionguard -n captionguard create job --from=cronjob/captionguard-drift drift-now
+job.batch/drift-now created
+kubectl --context kind-captionguard -n captionguard wait --for=condition=complete --timeout=180s job/drift-now
+job.batch/drift-now condition met
+kubectl --context kind-captionguard -n captionguard logs job/drift-now
+drift share 0.17 on 500 texts, p-values {'n_words': 0.0005427685371753565, 'word_length': 0.3725202652264404, 'sentence_length': 0.22490794989785487, 'comma_rate': 0.4579757604274794, 'unique_words': 0.07741161491529376, 'stopword_rate': 0.5855914827410528}
+🏃 View run drift 17% at: http://mlflow.captionguard.svc:5000/#/experiments/2/runs/67b7c08d62b34a8fabe67417fdad60d4
+🧪 View experiment at: http://mlflow.captionguard.svc:5000/#/experiments/2
+make[1]: Leaving directory '/home/aidasj/dev/untracked/MLOps-group'
+make[1]: Entering directory '/home/aidasj/dev/untracked/MLOps-group'
+kubectl --context kind-captionguard -n captionguard delete job drift-now --ignore-not-found
+job.batch "drift-now" deleted from captionguard namespace
+kubectl --context kind-captionguard -n captionguard create job --from=cronjob/captionguard-drift drift-now
+job.batch/drift-now created
+kubectl --context kind-captionguard -n captionguard wait --for=condition=complete --timeout=180s job/drift-now
+job.batch/drift-now condition met
+kubectl --context kind-captionguard -n captionguard logs job/drift-now
+drift share 0.67 on 500 texts, p-values {'n_words': 4.3719741050808287e-07, 'word_length': 0.26476707000656236, 'sentence_length': 1.3793425545077364e-11, 'comma_rate': 0.32151469942988375, 'unique_words': 3.496411659910786e-07, 'stopword_rate': 0.00011773134988127372}
+🏃 View run drift 67% at: http://mlflow.captionguard.svc:5000/#/experiments/2/runs/81ad6a8293f84410acf889bed5da0950
+🧪 View experiment at: http://mlflow.captionguard.svc:5000/#/experiments/2
+make[1]: Leaving directory '/home/aidasj/dev/untracked/MLOps-group'
+make[1]: Entering directory '/home/aidasj/dev/untracked/MLOps-group'
+kubectl --context kind-captionguard -n captionguard delete job drift-now --ignore-not-found
+job.batch "drift-now" deleted from captionguard namespace
+kubectl --context kind-captionguard -n captionguard create job --from=cronjob/captionguard-drift drift-now
+job.batch/drift-now created
+kubectl --context kind-captionguard -n captionguard wait --for=condition=complete --timeout=180s job/drift-now
+job.batch/drift-now condition met
+kubectl --context kind-captionguard -n captionguard logs job/drift-now
+drift share 0.17 on 500 texts, p-values {'n_words': 0.0005427685371753565, 'word_length': 0.3725202652264404, 'sentence_length': 0.22490794989785487, 'comma_rate': 0.4579757604274794, 'unique_words': 0.07741161491529376, 'stopword_rate': 0.5855914827410528}
+🏃 View run drift 17% at: http://mlflow.captionguard.svc:5000/#/experiments/2/runs/98ddc9e1e45344148d2eff38033a8a16
+🧪 View experiment at: http://mlflow.captionguard.svc:5000/#/experiments/2
+make[1]: Leaving directory '/home/aidasj/dev/untracked/MLOps-group'
+s1: 500 requests, accuracy 0.986
+s4: 262 requests, accuracy 0.649
+NFR-06: ['DataDrift', 'LowLiveAccuracy'] firing 73 s after the S4 drift check
+s1: 500 requests, accuracy 0.986
+PASSED
+
+======================== 3 passed in 152.38s (0:02:32) =========================
