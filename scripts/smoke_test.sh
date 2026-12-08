@@ -3,7 +3,7 @@
 #   bash scripts/smoke_test.sh                     # /health ok, any model version
 #   bash scripts/smoke_test.sh 7                   # ... and /health must report model_version 7
 #   EXPECT_IMAGE=ghcr.io/...:sha-x bash scripts/smoke_test.sh 7   # ... and that image
-# Then, if the API has /predict (T3.1): a 15+ word text -> 200 with p_ai + label; a short text -> 422.
+# Then /predict: a 15+ word text -> 200 with p_ai + label; a short text -> 422.
 # API_URL defaults to the kind NodePort on the host (http://localhost:8000).
 set -euo pipefail
 
@@ -28,13 +28,6 @@ for attempt in $(seq 1 "${SMOKE_ATTEMPTS:-12}"); do
 done
 [ -n "$ok" ] || fail "/health not ok, or wrong model version / image"
 echo "/health: $health"
-
-# /predict exists only from T3.1 on; until then the draft API has /health only.
-if ! curl -sf --max-time 5 "$API/openapi.json" | grep -q '"/predict"'; then
-  echo "SMOKE WARN: the API has no /predict yet (draft app), checked /health only"
-  echo "SMOKE OK: model_version=$version image=$image"
-  exit 0
-fi
 
 text="A warm acoustic folk song with gentle fingerpicked guitar, soft male vocals and a slow steady rhythm that feels calm."
 pred=$(curl -sf --max-time 10 -X POST "$API/predict" -H 'Content-Type: application/json' \

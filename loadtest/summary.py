@@ -50,12 +50,9 @@ def main(out: Path) -> int:
                   f"| {'PASS' if good else 'FAIL'} |")
 
     timeline = "\n".join(f"| {r['time']} | {r['phase']} | {r['current']} | {r['desired']} | {r['cpu']} |" for r in hpa)
-    dry = ""
-    if meta["path"] != "/predict":
-        dry = "\n> **Dry run** against `/health`: the numbers do not count as NFR evidence.\n"
     (out / "summary.md").write_text(f"""# Load test {out.name}
-{dry}
-- Target: `{meta['host']}{meta['path']}` (NodePort → kube-proxy → API pods), one TCP connection per request
+
+- Target: `{meta['host']}/predict` (NodePort → kube-proxy → API pods), one TCP connection per request
 - Image `{meta['image']}`, model version `{meta['model_version']}`, git `{meta['git']}`
 - HPA: {meta['hpa']}
 - Locust {meta['locust']}; full reports: `*_report.html`, raw stats: `*_stats.csv`, HPA events: `hpa-events.txt`
