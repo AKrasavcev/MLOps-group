@@ -221,8 +221,6 @@ curl -s localhost:8000/health
   `/health` shows `model_version`, `image` and `git_commit`.
 - CD ([cd.yml](#cd-and-rollback-cdyml-rollbackyml)) reuses the script: `IMAGE=ghcr.io/... SKIP_BUILD=1
   bash scripts/deploy_api.sh` pulls the CI image if it is not local yet, `kind load`s it and deploys it.
-- `src/captionguard/api/app.py` is a **draft** with only `/health`. T3.1 replaces it; its docstring
-  lists what the image and the manifests expect.
 
 ### CI ([.github/workflows/ci.yml](.github/workflows/ci.yml))
 
@@ -289,7 +287,6 @@ On prod, use the workflow (it is logged and does not run alongside a deploy). No
   The MLflow login is `mlops-ci` from the cluster Secret, masked in the logs.
 - The GHCR login uses the job's `GITHUB_TOKEN` (`packages: read`) and a per-job `DOCKER_CONFIG`, so no token is
   left in the runner's home.
-- Until T3.1 replaces the draft API, the smoke test checks `/health` only and prints a `SMOKE WARN`.
 
 ### Retrain ([retrain.yml](.github/workflows/retrain.yml))
 

@@ -1,7 +1,7 @@
 # Single entry point for common commands.
 TF := terraform -chdir=terraform
 
-.PHONY: up down destroy tailnet backup restore install data train gate register retrain reproduce image deploy smoke rollback loadtest lint test
+.PHONY: up down destroy tailnet backup restore install data train gate register retrain reproduce image deploy smoke rollback loadtest lint test serve-local
 
 ## up: create the local kind cluster from zero (idempotent, safe to re-run)
 up:
@@ -101,3 +101,7 @@ lint:
 ## test: unit + data contract tests (fixture only, no DVC remote or cluster needed)
 test:
 	pytest
+
+## serve-local: run the API on :8008 with the DVC model (models/model), no cluster needed
+serve-local:
+	MODEL_URI=models/model uvicorn captionguard.api.app:app --port 8008
