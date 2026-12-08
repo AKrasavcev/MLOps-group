@@ -1,22 +1,27 @@
-"""CaptionGuard API (AGENTS.md §7). Run by docker/Dockerfile.api as `captionguard.api.app:app`.
+"""CaptionGuard API. Run by docker/Dockerfile.api as `captionguard.api.app:app`.
 
 The model is loaded once, at startup, from $MODEL_URI (a registry alias on the cluster, a folder locally).
 If loading fails the app stays up and /health answers 503, so the k8s probes keep the pod out of the Service.
-Input texts are never logged, only their length.
+Predictions are stored in Postgres ($DATABASE_URL). Input texts are never logged, only their length.
 """
 from __future__ import annotations
 
 import logging
+import math
 import os
 import time
 import uuid
 from contextlib import asynccontextmanager
 
 import pandas as pd
-from fastapi import FastAPI, HTTPException
+import psycopg
+from fastapi import FastAPI, HTTPException, Response
 from fastapi.responses import JSONResponse
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 
-from captionguard.api.schemas import BatchRequest, Prediction, PredictRequest
+from captionguard.api import metrics
+from captionguard.api.schemas import BatchRequest, FeedbackRequest, Prediction, PredictRequest
+from captionguard.api.store import PredictionStore
 from captionguard.text import MIN_WORDS, count_words
 
 log = logging.getLogger("captionguard.api")
@@ -24,6 +29,8 @@ logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
 
 MODEL_URI = os.getenv("MODEL_URI", "models:/captionguard@champion")
 state: dict = {"model": None, "model_version": None, "error": None}
+# None without DATABASE_URL (plain `make serve-local`): predictions work, /feedback answers 503.
+store = PredictionStore(os.environ["DATABASE_URL"]) if os.getenv("DATABASE_URL") else None
 
 
 class InsufficientText(Exception):
@@ -50,6 +57,7 @@ def load_model() -> None:
     try:
         uri, version = resolve_model(MODEL_URI)
         state.update(model=mlflow.pyfunc.load_model(uri), model_version=version, error=None)
+        metrics.MODEL_INFO.labels(version, os.getenv("IMAGE", "unknown")).set(1)
         log.info("model loaded: %s (version %s)", MODEL_URI, version)
     except Exception as e:
         state["error"] = f"{type(e).__name__}: {e}"
@@ -59,10 +67,15 @@ def load_model() -> None:
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     load_model()
+    if store:
+        store.open()
     yield
+    if store:
+        store.close()
 
 
 app = FastAPI(title="CaptionGuard", lifespan=lifespan)
+app.middleware("http")(metrics.measure)
 
 
 @app.exception_handler(InsufficientText)
@@ -84,11 +97,38 @@ def classify(texts: list[str]) -> list[Prediction]:
         for label, p_ai in zip(out["label"], out["p_ai"], strict=True)
     ]
     for r, n in zip(results, n_words, strict=True):
+        metrics.PREDICTIONS.labels(r.label).inc()
+        metrics.P_AI.observe(r.p_ai)
+        metrics.INPUT_WORDS.observe(n)
         log.info("request_id=%s n_words=%d label=%s model_ms=%.1f", r.request_id, n, r.label, ms)
+    save_predictions(texts, n_words, results)
     return results
 
 
-# Plain `def`: FastAPI runs these in a thread pool, so the CPU-bound model does not block /health.
+def save_predictions(texts: list[str], n_words: list[int], results: list[Prediction]) -> None:
+    """A broken database must not break predictions: errors are counted and logged (without the text)."""
+    if store is None:
+        return
+    try:
+        store.save([(r.request_id, t, n, r.p_ai, r.label, r.model_version)
+                    for r, t, n in zip(results, texts, n_words, strict=True)])
+    except psycopg.Error as e:
+        metrics.STORE_ERRORS.inc()
+        log.warning("%d predictions not stored: %s", len(results), type(e).__name__)
+
+
+def live_accuracy() -> float:
+    """NaN = unknown. NaN never matches an alert rule, while 0 would fire LowLiveAccuracy."""
+    if store is None or state["model_version"] is None:
+        return math.nan
+    try:
+        accuracy = store.live_accuracy(state["model_version"])
+    except psycopg.Error:
+        return math.nan
+    return math.nan if accuracy is None else accuracy
+
+
+# Plain `def`: FastAPI runs these in a thread pool, so the model and the database do not block /health.
 @app.post("/predict")
 def predict(body: PredictRequest) -> Prediction:
     return classify([body.text])[0]
@@ -100,8 +140,27 @@ def predict_batch(body: BatchRequest) -> list[Prediction]:
     return classify(body.texts)
 
 
+@app.post("/feedback", status_code=204)
+def feedback(body: FeedbackRequest) -> None:
+    if store is None:
+        raise HTTPException(503, "no prediction store")
+    try:
+        found = store.add_feedback(body.request_id, body.true_label)
+    except psycopg.Error as e:
+        raise HTTPException(503, "prediction store unavailable") from e
+    if not found:
+        raise HTTPException(404, "unknown request_id")
+
+
+@app.get("/metrics")
+def prometheus_metrics() -> Response:
+    metrics.LIVE_ACCURACY.set(live_accuracy())
+    return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
+
+
+# `async`: still answers when every pool thread is busy, so k8s does not restart a pod that is only under load.
 @app.get("/health")
-def health():
+async def health():
     ok = state["model"] is not None
     body = {
         "status": "ok" if ok else "degraded",

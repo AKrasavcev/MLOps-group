@@ -1,7 +1,8 @@
-"""Request and response bodies (AGENTS.md §7)."""
+"""Request and response bodies."""
 from __future__ import annotations
 
 from typing import Annotated, Literal
+from uuid import UUID
 
 from pydantic import BaseModel, Field
 
@@ -22,3 +23,8 @@ class Prediction(BaseModel):
     p_ai: float
     model_version: str
     request_id: str
+
+
+class FeedbackRequest(BaseModel):
+    request_id: UUID
+    true_label: Literal["human", "ai"]
