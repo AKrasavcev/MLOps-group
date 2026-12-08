@@ -11,7 +11,6 @@ Env:
     LT_RPS   target requests per second (default 50)
     LT_RAMP  seconds to reach LT_RPS (default 20)
     LT_HOLD  seconds to hold LT_RPS (default 120)
-    LT_PATH  /predict (default). /health = dry run of the tooling while the API has no /predict yet.
 
 Captions come from data/processed/test.parquet (after `dvc pull`), otherwise from the committed fixture,
 so every text passes the >= 15 words rule and the 422 path is not what we measure.
@@ -29,7 +28,6 @@ ROOT = Path(__file__).resolve().parents[1]
 RPS = int(os.getenv("LT_RPS", "50"))
 RAMP = int(os.getenv("LT_RAMP", "20"))
 HOLD = int(os.getenv("LT_HOLD", "120"))
-PATH = os.getenv("LT_PATH", "/predict")
 
 
 def load_texts() -> list[str]:
@@ -56,9 +54,6 @@ class ApiUser(HttpUser):
 
     @task
     def predict(self):
-        if PATH == "/health":
-            self.client.get("/health")
-            return
         with self.client.post("/predict", json={"text": random.choice(TEXTS)}, catch_response=True) as r:
             if r.status_code == 200 and "p_ai" not in r.json():
                 r.failure("200 without p_ai")

@@ -36,7 +36,7 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-*.txt
 
-      # Training + API deps together, so data, model and (from T3.1 on) API tests all run here.
+      # Training + API deps together, so data, model and API tests all run here.
       - name: Install
         run: pip install -r requirements-dev.txt -r requirements-api.txt -e .
 

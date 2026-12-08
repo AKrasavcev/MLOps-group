@@ -257,7 +257,7 @@ shared with the promote job of [retrain.yml](#retrain-retrainyml)). **CD** start
 | Quality gate | `python -m captionguard.gate` on the committed `metrics/metrics.json` | stop, nothing changed |
 | Register | `register --promote --if-new`: the run in `models/run.json` becomes a new version and `@champion` (old champion → `@previous`) **only if that run has no version yet**. A code-only push keeps the aliases, so it never undoes a retrain promotion or a manual rollback | stop |
 | Deploy | `scripts/deploy_api.sh`: `kind load`, `kubectl apply -k`, pods pinned to the `@champion` version, wait for the rollout | auto-rollback |
-| Smoke test | [scripts/smoke_test.sh](scripts/smoke_test.sh): `/health` ok with the expected model version **and** image; once `/predict` exists (T3.1), a 20-word text → 200 with `p_ai`/`label`, a short text → 422 | auto-rollback |
+| Smoke test | [scripts/smoke_test.sh](scripts/smoke_test.sh): `/health` ok with the expected model version **and** image; `/predict` with a 20-word text → 200 with `p_ai`/`label`, a short text → 422 | auto-rollback |
 
 Auto-rollback: if this run moved `@champion`, it goes back to the old version; if this run changed the
 Deployment, `kubectl rollout undo` goes back to the old revision. Then the smoke test runs again on the old state.
@@ -340,8 +340,7 @@ it records the HPA every 10 s:
 - Output in `loadtest/results/<UTC>/`: `summary.md` (PASS/FAIL per NFR, both runs, HPA timeline), Locust
   `*_report.html` + `*_stats.csv`, `hpa.csv`, `hpa-events.txt` (`kubectl describe hpa`). Commit the run you
   use as evidence. The script exits 1 if an NFR fails.
-- Knobs: `RPS_SCALE`, `RPS_NFR03`, `RAMP`, `HOLD`, `COOLDOWN`, `SAMPLE`, `HOST`. `LT_PATH=/health` is a dry run
-  of the tooling that does not need `/predict`; its summary is marked as not NFR evidence.
+- Knobs: `RPS_SCALE`, `RPS_NFR03`, `RAMP`, `HOLD`, `COOLDOWN`, `SAMPLE`, `HOST`.
 
 ## Data pipeline (T1)
 

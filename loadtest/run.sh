@@ -2,7 +2,6 @@
 # Load test of the deployed API (T2.9): Locust + HPA samples -> loadtest/results/<UTC>/summary.md
 #   bash loadtest/run.sh                      # make loadtest
 #   RPS_SCALE=150 HOLD=180 bash loadtest/run.sh
-#   LT_PATH=/health bash loadtest/run.sh      # dry run of the tooling (no /predict needed)
 # Run 1 "nfr03": 50 RPS for HOLD s  -> NFR-03 (p95 < 150 ms).
 # Run 2 "scale": RPS_SCALE for HOLD s -> NFR-05 (HPA scales out to >= 3 pods).
 # Then COOLDOWN s without load, still sampling the HPA, to show the scale-down.
@@ -13,7 +12,6 @@ cd "$(dirname "$0")/.."
 CTX=${KUBE_CONTEXT:-kind-captionguard}
 NS=captionguard
 HOST=${HOST:-http://localhost:8000}
-export LT_PATH=${LT_PATH:-/predict}
 RPS_NFR03=${RPS_NFR03:-50}
 RPS_SCALE=${RPS_SCALE:-150}
 RAMP=${RAMP:-20}
@@ -59,7 +57,7 @@ import json, subprocess, sys
 out, health = sys.argv[1], json.loads(sys.argv[2])
 hpa = subprocess.run("kubectl --context $CTX -n $NS get hpa captionguard-api -o jsonpath='{.spec.minReplicas}-{.spec.maxReplicas} pods, CPU target {.spec.metrics[0].resource.target.averageUtilization}%'",
                      shell=True, capture_output=True, text=True).stdout
-json.dump({"host": "$HOST", "path": "$LT_PATH", "image": health.get("image"), "model_version": health.get("model_version"),
+json.dump({"host": "$HOST", "image": health.get("image"), "model_version": health.get("model_version"),
            "git": health.get("git_commit", "")[:12], "hpa": hpa, "sample_s": $SAMPLE,
            "locust": subprocess.run(["$LOCUST", "--version"], capture_output=True, text=True).stdout.split()[1],
            "runs": [{"name": "nfr03", "rps": $RPS_NFR03, "hold": $HOLD}, {"name": "scale", "rps": $RPS_SCALE, "hold": $HOLD}]},
