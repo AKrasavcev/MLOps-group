@@ -1,0 +1,7 @@
+# Drift job (captionguard.monitoring.drift_job). Own environment in the API image, because Evidently 0.7 needs pandas < 3.
+evidently==0.7.23
+pandas==2.3.3
+numpy==2.5.5
+mlflow-skinny==3.18.0
+psycopg[binary]==3.3.9
+psycopg-pool==3.3.4

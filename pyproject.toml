@@ -11,6 +11,9 @@ requires-python = ">=3.12"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+captionguard = ["monitoring/reference.csv"]
+
 [tool.ruff]
 line-length = 120
 target-version = "py312"

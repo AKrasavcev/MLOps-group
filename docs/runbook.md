@@ -58,11 +58,11 @@ It is unknown (no alert) below 50 labels.
 **Symptom:** more than 50 % of the monitored features drifted away from the training data.
 
 **Diagnosis**
-1. Open the latest Evidently report: which features drifted?
+1. MLflow → experiment `captionguard-drift` → newest run → `drift_report.html`: which features drifted?
 2. Check live accuracy on the dashboard.
 
 **Action**
-- Accuracy holds (S2, a new topic): **do not retrain**. Drift is not degradation. Note it and keep watching.
+- Accuracy holds (S2, new music; S3, a new AI generator): **do not retrain**.
 - Accuracy drops too: follow [LowLiveAccuracy](#lowliveaccuracy).
 - No labels yet: ask the curators to label about 50 recent predictions, then decide.
 

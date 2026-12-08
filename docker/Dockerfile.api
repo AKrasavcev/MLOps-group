@@ -10,13 +10,18 @@ RUN apt-get update \
 
 FROM base AS builder
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+# Drift job environment (CronJob captionguard-drift). First, because it changes least.
+COPY requirements-drift.txt /tmp/
+RUN python -m venv /opt/drift \
+    && /opt/drift/bin/pip install -r /tmp/requirements-drift.txt
 COPY requirements-api.txt /tmp/
 RUN python -m venv /opt/venv \
     && /opt/venv/bin/pip install -r /tmp/requirements-api.txt
 # The captionguard package itself (api + shared rules such as text.MIN_WORDS), no extra deps.
 COPY pyproject.toml /src/
 COPY src /src/src
-RUN /opt/venv/bin/pip install --no-deps /src
+RUN /opt/venv/bin/pip install --no-deps /src \
+    && /opt/drift/bin/pip install --no-deps /src
 
 FROM base AS runtime
 ARG GIT_COMMIT=unknown
@@ -32,6 +37,7 @@ ENV PATH="/opt/venv/bin:$PATH" \
     TMPDIR=/tmp \
     MODEL_URI=models:/captionguard@champion \
     PORT=8000
+COPY --from=builder /opt/drift /opt/drift
 COPY --from=builder /opt/venv /opt/venv
 RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin app
 USER 10001

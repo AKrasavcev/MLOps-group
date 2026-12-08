@@ -17,6 +17,7 @@ INPUT_WORDS = Histogram("captionguard_input_words", "Words per input text",
                         buckets=(20, 30, 40, 50, 75, 100, 150, 200, 300))
 MODEL_INFO = Gauge("captionguard_model_info", "Always 1; the labels say what this pod serves", ["version", "image"])
 LIVE_ACCURACY = Gauge("captionguard_live_accuracy", "Accuracy on the last 200 labelled predictions; NaN = unknown")
+DRIFT_SHARE = Gauge("captionguard_drift_share", "Share of drifted features in the latest drift check; NaN = unknown")
 STORE_ERRORS = Counter("captionguard_store_errors_total", "Requests whose predictions could not be stored")
 
 
