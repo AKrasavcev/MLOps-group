@@ -1,7 +1,7 @@
 # Single entry point for common commands.
 TF := terraform -chdir=terraform
 
-.PHONY: up down destroy tailnet backup restore install data train gate register retrain reproduce image deploy smoke rollback loadtest lint test serve-local
+.PHONY: up down destroy tailnet backup restore install data train gate register retrain reproduce image deploy smoke rollback loadtest lint test serve-local replay drift
 
 ## up: create the local kind cluster from zero (idempotent, safe to re-run)
 up:
@@ -105,3 +105,14 @@ test:
 ## serve-local: run the API on :8008 with the DVC model (models/model), no cluster needed
 serve-local:
 	MODEL_URI=models/model uvicorn captionguard.api.app:app --port 8008
+
+## replay: send a drift scenario to the API with true labels, S=s1|s2|s3|s4 (URL=... for another host)
+replay:
+	python -m captionguard.monitoring.replay $(S) $(if $(URL),--url $(URL))
+
+## drift: run the drift check now instead of waiting for the CronJob
+drift:
+	kubectl --context kind-captionguard -n captionguard delete job drift-now --ignore-not-found
+	kubectl --context kind-captionguard -n captionguard create job --from=cronjob/captionguard-drift drift-now
+	kubectl --context kind-captionguard -n captionguard wait --for=condition=complete --timeout=180s job/drift-now
+	kubectl --context kind-captionguard -n captionguard logs job/drift-now
