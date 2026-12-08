@@ -80,5 +80,6 @@ class PredictionStore:
     def drift_share(self) -> float | None:
         """Result of the latest drift check (captionguard.monitoring.drift_job)."""
         with self.pool.connection() as conn:
-            row = conn.execute("SELECT drift_share FROM drift_checks ORDER BY ts DESC LIMIT 1").fetchone()
+            row = conn.execute(
+                "SELECT drift_share FROM drift_checks ORDER BY newest_prediction DESC LIMIT 1").fetchone()
         return row[0] if row else None
