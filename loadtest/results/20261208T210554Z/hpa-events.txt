@@ -1,0 +1,38 @@
+Name:                                                  captionguard-api
+Namespace:                                             captionguard
+Labels:                                                app.kubernetes.io/name=captionguard-api
+                                                       app.kubernetes.io/part-of=captionguard
+Annotations:                                           <none>
+CreationTimestamp:                                     Sun, 06 Dec 2026 16:54:52 +0200
+Reference:                                             Deployment/captionguard-api
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  0% (2m) / 70%
+Min replicas:                                          2
+Max replicas:                                          5
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 2  Period: 30 seconds
+  Scale Down:
+    Stabilization Window: 120 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 60 seconds
+Deployment pods:    3 current / 3 desired
+Conditions:
+  Type            Status  Reason            Message
+  ----            ------  ------            -------
+  AbleToScale     True    ReadyForNewScale  recommended size matches current size
+  ScaledToZero    False   NotScaledToZero   the HPA controller did not scale the workload to zero
+  ScalingActive   True    ValidMetricFound  the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  True    ScaleDownLimit    the desired replica count is decreasing faster than the maximum scale rate
+Events:
+  Type    Reason             Age                    From                       Message
+  ----    ------             ----                   ----                       -------
+  Normal  SuccessfulRescale  6m46s (x2 over 3h30m)  horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  5m22s (x2 over 3h30m)  horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  5m7s (x2 over 3h29m)   horizontal-pod-autoscaler  New size: 5; reason: cpu resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  95s (x2 over 3h27m)    horizontal-pod-autoscaler  New size: 4; reason: All metrics below target
+  Normal  SuccessfulRescale  39s (x2 over 3h26m)    horizontal-pod-autoscaler  New size: 3; reason: All metrics below target

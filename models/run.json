@@ -1,9 +1,9 @@
 {
-  "run_id": "d30baf73f8744870a9180796a0644962",
-  "baseline_run_id": "e996762c68a54e3e965ed86c78739733",
-  "model_uri": "models:/m-55c0b8a6a77c4ac6957528da1f3dfa94",
+  "run_id": "4a0f5344a35b4980ac948125723d295c",
+  "baseline_run_id": "99278a3be2254ae698acb87053f01b12",
+  "model_uri": "models:/m-df52868fe8f246d19a96e26fbaa95b4b",
   "model_type": "tfidf",
-  "threshold": 0.570719,
-  "baseline_threshold": 0.238555,
+  "threshold": 0.502501,
+  "baseline_threshold": 0.345066,
   "tracking_uri": "https://aigm-a.tail0d18c6.ts.net"
 }

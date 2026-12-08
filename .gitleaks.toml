@@ -1,0 +1,8 @@
+# Default gitleaks rules, plus allowlists for known false positives.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Container image tags like ghcr.io/<owner>/captionguard-api:sha-<git sha> are not secrets"
+regexTarget = "line"
+regexes = ['''ghcr\.io/[a-z0-9._/-]+:sha-[0-9a-f]{7,40}''']

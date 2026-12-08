@@ -17,9 +17,7 @@ drift:
   - caption_paraphrase
 train:
   val_fraction: 0.2                   # grouped by item_id, used to pick the threshold
-  extra_sets:                         # S4 retrain only: [s4_sdd_train]
-
-  - s4_sdd_train
+  extra_sets: []                      # S4 retrain only: [s4_sdd_train]
 threshold:
   max_val_fpr: 0.04                   # FPR(human) cap on validation; buffer below the 0.05 gate
 

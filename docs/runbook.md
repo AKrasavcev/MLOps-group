@@ -65,6 +65,9 @@ It is unknown (no alert) below 50 labels.
 - Accuracy holds (S2, new music; S3, a new AI generator): **do not retrain**.
 - Accuracy drops too: follow [LowLiveAccuracy](#lowliveaccuracy).
 - No labels yet: ask the curators to label about 50 recent predictions, then decide.
+- After an S4 retrain, DataDrift **keeps firing** while S4 traffic continues: the reference is the LP-MC training text,
+  and a retrain changes the model, not the reference. This is expected; LowLiveAccuracy is the alert the retrain fixes.
+  The alert clears once the last 500 texts look like LP-MC again.
 
 ## Rollback
 
