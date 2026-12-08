@@ -1,0 +1,54 @@
+# Evidently drift check every 2 minutes (captionguard.monitoring.drift_job). Skips itself when there is no new traffic.
+# Same image as the API, but its own Python environment (/opt/drift). Run it now: `make drift`.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: captionguard-drift
+spec:
+  schedule: "*/2 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 300
+      template:
+        metadata:
+          labels:
+            app: captionguard-drift
+            captionguard/db-access: "true"   # the Postgres NetworkPolicy lets this label in
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          enableServiceLinks: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
+            seccompProfile: {type: RuntimeDefault}
+          containers:
+            - name: drift
+              image: captionguard-api          # replaced by kustomize `images` (deploy_api.sh)
+              imagePullPolicy: IfNotPresent
+              command: ["/opt/drift/bin/python", "-m", "captionguard.monitoring.drift_job"]
+              envFrom:
+                - secretRef: {name: mlflow-client}
+              env:
+                - name: DATABASE_URL
+                  valueFrom:
+                    secretKeyRef: {name: captionguard-db, key: DATABASE_URL}
+                - {name: DO_NOT_TRACK, value: "1"}   # no Evidently telemetry
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: {drop: ["ALL"]}
+              volumeMounts:
+                - {name: tmp, mountPath: /tmp}
+              resources:
+                requests: {cpu: 100m, memory: 384Mi}
+                limits: {cpu: "1", memory: 1Gi}
+          volumes:
+            - name: tmp
+              emptyDir: {sizeLimit: 256Mi}

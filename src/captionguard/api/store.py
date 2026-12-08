@@ -25,6 +25,12 @@ CREATE TABLE IF NOT EXISTS predictions (
 );
 CREATE INDEX IF NOT EXISTS predictions_feedback ON predictions (model_version, feedback_ts DESC)
     WHERE true_label IS NOT NULL;
+CREATE TABLE IF NOT EXISTS drift_checks (
+    newest_prediction timestamptz PRIMARY KEY,
+    ts                timestamptz NOT NULL DEFAULT now(),
+    n                 int NOT NULL,
+    drift_share       real NOT NULL
+);
 """
 
 
@@ -70,3 +76,9 @@ class PredictionStore:
                 "  WHERE true_label IS NOT NULL AND model_version = %s"
                 "  ORDER BY feedback_ts DESC LIMIT %s) AS last", (model_version, WINDOW)).fetchone()
         return accuracy if n >= MIN_LABELLED else None
+
+    def drift_share(self) -> float | None:
+        """Result of the latest drift check (captionguard.monitoring.drift_job)."""
+        with self.pool.connection() as conn:
+            row = conn.execute("SELECT drift_share FROM drift_checks ORDER BY ts DESC LIMIT 1").fetchone()
+        return row[0] if row else None

@@ -117,15 +117,16 @@ def save_predictions(texts: list[str], n_words: list[int], results: list[Predict
         log.warning("%d predictions not stored: %s", len(results), type(e).__name__)
 
 
-def live_accuracy() -> float:
-    """NaN = unknown. NaN never matches an alert rule, while 0 would fire LowLiveAccuracy."""
-    if store is None or state["model_version"] is None:
+def from_store(read) -> float:
+    """A number from the prediction store for /metrics. NaN = unknown: it never matches an alert rule,
+    while 0 would fire LowLiveAccuracy."""
+    if store is None:
         return math.nan
     try:
-        accuracy = store.live_accuracy(state["model_version"])
+        value = read(store)
     except psycopg.Error:
         return math.nan
-    return math.nan if accuracy is None else accuracy
+    return math.nan if value is None else value
 
 
 # Plain `def`: FastAPI runs these in a thread pool, so the model and the database do not block /health.
@@ -154,7 +155,8 @@ def feedback(body: FeedbackRequest) -> None:
 
 @app.get("/metrics")
 def prometheus_metrics() -> Response:
-    metrics.LIVE_ACCURACY.set(live_accuracy())
+    metrics.LIVE_ACCURACY.set(from_store(lambda s: s.live_accuracy(state["model_version"])))
+    metrics.DRIFT_SHARE.set(from_store(lambda s: s.drift_share()))
     return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
 
 

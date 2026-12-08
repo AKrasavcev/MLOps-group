@@ -17,6 +17,7 @@ resources:
   - networkpolicy.yaml
   - servicemonitor.yaml
   - alerts.yaml
+  - drift-cronjob.yaml
 # Grafana loads every ConfigMap that has the label grafana_dashboard.
 configMapGenerator:
   - name: captionguard-dashboard
