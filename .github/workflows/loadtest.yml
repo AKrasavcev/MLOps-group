@@ -1,0 +1,60 @@
+name: Load test
+
+# Manual load test on prod (NFR-03 latency, NFR-05 HPA): runs loadtest/run.sh (`make loadtest`) on the prod runner,
+# about 9 minutes. The results are a run artifact; commit them to loadtest/results/ in a PR.
+# Self-hosted, so never on pull_request.
+on:
+  workflow_dispatch:
+
+# Not at the same time as a deploy, rollback, promotion or E2E run: they would change the numbers.
+concurrency:
+  group: prod
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  loadtest:
+    name: Load test on the prod cluster
+    if: github.ref == 'refs/heads/master'   # reviewed code only
+    runs-on: [self-hosted, prod]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: ./.github/actions/runner-env
+      - uses: ./.github/actions/train-env
+
+      - name: dvc pull (test captions)
+        run: dvc pull prepare
+
+      # Locust gets its own venv: its dependencies (flask, ...) must not change the training venv.
+      - name: Locust venv
+        run: |
+          hash=$(cat loadtest/requirements.txt requirements-train.txt | sha256sum | cut -c1-12)
+          venv="$HOME/.cache/captionguard/venv-locust-$hash"
+          if [ ! -x "$venv/bin/locust" ]; then
+            rm -rf "$venv.tmp"
+            python3 -m venv "$venv.tmp"
+            "$venv.tmp/bin/pip" install -q -r loadtest/requirements.txt \
+              $(grep -E '^(pandas|pyarrow)==' requirements-train.txt)
+            mv "$venv.tmp" "$venv"
+          fi
+          echo "LOCUST=$venv/bin/locust" >> "$GITHUB_ENV"
+
+      - name: Load test
+        run: |
+          # only this run's folder in loadtest/results/, so the summary and the artifact are not mixed with old runs
+          find loadtest/results -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} +
+          bash loadtest/run.sh
+
+      - name: Summary
+        if: always()
+        run: cat loadtest/results/*/summary.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: loadtest-results
+          path: loadtest/results/
