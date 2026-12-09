@@ -1,5 +1,5 @@
 """MLflow setup. MLFLOW_TRACKING_URI (+ USERNAME/PASSWORD) from the shell selects the team server;
-without it runs go to a local sqlite file (drafts only, PLAN §2.7)."""
+without it runs go to a local sqlite file (drafts only)."""
 from __future__ import annotations
 
 import os

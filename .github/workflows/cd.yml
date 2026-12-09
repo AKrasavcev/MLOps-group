@@ -1,12 +1,12 @@
 name: CD
 
-# T2.6, adapted from MLOps-BERT_Tiny cd.yml. Runs on the self-hosted prod runner after CI is green on a push to
+# Adapted from MLOps-BERT_Tiny cd.yml. Runs on the self-hosted prod runner after CI is green on a push to
 # master (CI already tested, scanned and pushed ghcr.io/<owner>/captionguard-api:sha-<12>), or by hand from master.
 #   quality gate (metrics/metrics.json) -> register models/run.json @champion (only if that run is new)
 #   -> deploy the CI image pinned to @champion -> smoke test -> on failure, automatic rollback.
 # A code-only push (models/run.json unchanged) keeps the aliases as they are, so it never undoes a
 # retrain promotion (retrain.yml) or a manual rollback (rollback.yml).
-# Self-hosted jobs never run on pull_request (PLAN §2.9).
+# Self-hosted jobs never run on pull_request, because the repo is public.
 on:
   workflow_run:
     workflows: [CI]

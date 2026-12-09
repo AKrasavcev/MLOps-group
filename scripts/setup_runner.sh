@@ -1,7 +1,7 @@
 #!/bin/bash
 # One-time setup of the self-hosted GitHub Actions runner on prod (label `prod`).
 # Adapted from MLOps-BERT_Tiny scripts/setup_runner.sh: kind instead of minikube, and a
-# dedicated user `ghrunner` without sudo (PLAN §2.9). Run from the repo root, as your own
+# dedicated user `ghrunner` without sudo. Run from the repo root, as your own
 # user (it needs gh) - the script calls sudo itself:
 #   bash scripts/setup_runner.sh
 # Re-running is safe: it re-registers the runner (--replace) and keeps the SSH key.

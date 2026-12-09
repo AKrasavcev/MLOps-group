@@ -1,4 +1,4 @@
-"""Locust load test for the CaptionGuard API (T2.9, NFR-03 latency, NFR-05 HPA scale-out).
+"""Locust load test for the CaptionGuard API (NFR-03 latency, NFR-05 HPA scale-out).
 
 Every simulated user sends one `POST /predict` per second (`constant_throughput(1)`), so users = RPS.
 The load shape (below) ramps to LT_RPS users over LT_RAMP s, holds them for LT_HOLD s, then stops.

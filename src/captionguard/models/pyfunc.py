@@ -1,4 +1,4 @@
-"""Model-agnostic MLflow pyfunc (PLAN §2.1, docs/contracts.md).
+"""Model-agnostic MLflow pyfunc.
 
 Input: DataFrame with a `text` column. Output: DataFrame with `p_ai` (float, P(ai)) and `label`
 ("human" / "ai"). The decision threshold lives inside the model, so the API never needs to know which

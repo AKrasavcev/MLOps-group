@@ -1,6 +1,6 @@
 name: Retrain
 
-# T2.8 (PLAN §2 #4). Retrain on the prod runner, then a human approves before anything changes in prod:
+# Retrain on the prod runner, then a human approves before anything changes in prod:
 #   train:   dvc pull -> retrain (LP-MC train + the chosen extra set) -> quality gate -> register as @candidate
 #            (a red gate stops here, nothing is registered)
 #   promote: waits for approval of the `production` environment (required reviewers = the 3 members)
@@ -10,7 +10,7 @@ name: Retrain
 # Triggers: by hand (Actions tab), or by an alert / script through the API:
 #   gh api repos/<owner>/MLOps-group/dispatches -f event_type=retrain \
 #     -F 'client_payload[reason]=LowLiveAccuracy' -F 'client_payload[extra_sets]=s4_sdd_train'
-# Both run the workflow from master only. Self-hosted jobs never run on pull_request (PLAN §2.9).
+# Both run the workflow from master only. Self-hosted jobs never run on pull_request, because the repo is public.
 # After a promotion, commit the uploaded `retrain-result` files (params.yaml, dvc.lock, metrics.json, run.json)
 # so git matches the champion; CD then sees that run.json already has a version and changes nothing.
 on:

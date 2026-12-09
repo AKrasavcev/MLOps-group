@@ -10,7 +10,7 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: captionguard-api
-  minReplicas: 2          # 2 so that a killed pod or a node-level hiccup never drops the API (chaos test T2.10)
+  minReplicas: 2          # 2 so that a killed pod or a node-level hiccup never drops the API (E2E pod-kill test, NFR-04)
   maxReplicas: 5          # 5 x 1 CPU limit fits the namespace ResourceQuota (limits.cpu 12) with MLflow + Postgres
   metrics:
     - type: Resource

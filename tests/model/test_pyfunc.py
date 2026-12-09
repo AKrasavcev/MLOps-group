@@ -1,4 +1,4 @@
-"""pyfunc contract (docs/contracts.md): DataFrame[text] -> DataFrame[p_ai, label]; survives save/load."""
+"""pyfunc contract: DataFrame[text] -> DataFrame[p_ai, label]; survives save/load."""
 import mlflow.pyfunc
 import pandas as pd
 import pytest

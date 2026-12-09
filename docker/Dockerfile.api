@@ -1,4 +1,4 @@
-# CaptionGuard API image (T2.4). Build context = repo root:
+# CaptionGuard API image. Build context = repo root:
 #   docker build -f docker/Dockerfile.api --build-arg GIT_COMMIT=$(git rev-parse HEAD) -t captionguard/api:sha-<sha> .
 # Multi-stage + non-root user from mlops-lab docker/Dockerfile.serve.
 # Runs with a read-only root FS in k8s: the only writable path is /tmp (emptyDir),

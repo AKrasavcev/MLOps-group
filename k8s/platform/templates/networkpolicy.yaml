@@ -1,4 +1,4 @@
-# Namespace-wide NetworkPolicies (T2.7). Enforced by kindnet (kind >= v0.24).
+# Namespace-wide NetworkPolicies. Enforced by kindnet (kind >= v0.24).
 # 1. default-deny-ingress: no pod in the namespace accepts traffic unless a policy below
 #    (or k8s/api/networkpolicy.yaml for the API) allows it. Egress stays open except for the API.
 # 2. MLflow :5000 is open to everyone who reaches it (host NodePort 30500 / tailscale serve,
