@@ -35,8 +35,8 @@ spec:
                   except Exception:
                       time.sleep(5)
               token = base64.b64encode(f"{os.environ['ADMIN_USER']}:{os.environ['ADMIN_PASSWORD']}".encode()).decode()
-              def call(method, path, body):
-                  req = urllib.request.Request(f"{base}/api/2.0/mlflow/users/{path}", method=method, data=body,
+              def call(method, path, body, api="2.0"):
+                  req = urllib.request.Request(f"{base}/api/{api}/mlflow/users/{path}", method=method, data=body,
                                                headers={"Authorization": "Basic " + token, "Content-Type": "application/json"})
                   urllib.request.urlopen(req, timeout=10)
               for user in sorted(f for f in os.listdir("/users") if not f.startswith(".")):
@@ -46,6 +46,17 @@ spec:
                   except urllib.error.HTTPError as e:
                       if e.code != 400: raise
                       call("PATCH", "update-password", body); print("updated password of MLflow user", user)
+              # default_permission = EDIT can set an alias but not delete one (MLflow wants MANAGE for that), and
+              # register.promote() deletes @candidate. Grant by name, so it holds even before the model exists.
+              grant = {"username": {{ .Values.mlflow.ciUser | quote }}, "resource_type": "registered_model",
+                       "resource_id": "captionguard"}
+              try:
+                  call("POST", "permissions/grant", json.dumps({**grant, "permission": "MANAGE"}).encode(), "3.0")
+              except urllib.error.HTTPError as e:
+                  if e.code != 400: raise
+                  call("POST", "permissions/revoke", json.dumps(grant).encode(), "3.0")   # exists: reset to MANAGE
+                  call("POST", "permissions/grant", json.dumps({**grant, "permission": "MANAGE"}).encode(), "3.0")
+              print("granted MANAGE on registered model captionguard to", grant["username"])
           volumeMounts:
             - {name: users, mountPath: /users, readOnly: true}
           securityContext:
