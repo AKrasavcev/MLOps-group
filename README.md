@@ -1,8 +1,29 @@
 # CaptionGuard (MLOps group project)
 
 Flags English music descriptions that are likely AI-written, so a curator reviews them before they enter a training
-set or a catalogue. Running from zero: [Local cluster](#local-cluster-kind) (`make up`), then
-[API image and deployment](#api-image-and-deployment-namespace-captionguard). Ports: [table below](#local-cluster-kind).
+set or a catalogue. Ports: [table below](#local-cluster-kind).
+
+## Running from zero
+
+Prerequisites: Docker, [kind](https://kind.sigs.k8s.io/), kubectl, Terraform ≥ 1.6, Python 3, and access to the
+DVC remote ([Connecting to the DVC remote](#connecting-to-the-dvc-remote)).
+
+```bash
+make up                                   # 1. kind cluster + MLflow + Postgres + Prometheus/Grafana (~3 min)
+python -m venv .venv && source .venv/bin/activate
+make install                              # 2. dev dependencies + the captionguard package
+dvc pull                                  # 3. data from the DVC remote
+eval "$(bash scripts/mlflow-env.sh)"      # 4. log to this cluster's MLflow (user mlops-ci)
+make train                                # 5. train + evaluate -> one MLflow run, metrics/metrics.json
+make gate                                 # 6. quality gate (exit 1 = red)
+python -m captionguard.register register --promote   # 7. first model version -> @champion
+make deploy                               # 8. build the API image, deploy it pinned to @champion
+make smoke                                # 9. /health and /predict on http://localhost:8000
+```
+
+`make deploy` fails while MLflow has no `@champion`, so steps 2–7 are needed on a fresh cluster. If a backup
+exists, `make restore` after step 1 brings back the runs and the registry instead
+([MLflow backup](#mlflow-backup-prod)). Each step is explained in the sections below.
 
 | Document | |
 |---|---|
@@ -265,7 +286,7 @@ curl -s localhost:8000/health
   Reports are in MLflow, experiment `captionguard-drift`. `make replay S=s1|s2|s3|s4` sends a scenario with true labels,
   `make drift` runs the check right away. The reference ([reference.csv](src/captionguard/monitoring/reference.csv))
   is the DVC stage `reference` (LP-MC train texts); it ships in the image, so a change reaches prod with the next CI build.
-- E2E tests: `make e2e` ([tests/e2e](tests/e2e/test_cluster.py), ~3 min) runs the smoke test, kills a pod (NFR-04) and
+- E2E tests: `make e2e` ([tests/e2e](tests/e2e/test_cluster.py)) runs the smoke test, kills a pod (NFR-04) and
   replays S4 until the alerts fire (NFR-06). On prod: Actions → **E2E** → Run workflow. Prod runs:
   [docs/evidence/runs.txt](docs/evidence/runs.txt).
 
@@ -399,6 +420,7 @@ make install   # requirements-dev.txt + the captionguard package (editable)
 dvc pull       # data from the DVC remote (needs the tailnet + your key, see below)
 make data      # dvc repro: rebuilds only what is out of date -> data/processed/, data/drift/
 make test      # unit + data contract tests on the committed fixture
+make serve-local   # the API on http://localhost:8008 with models/model, no cluster needed
 ```
 
 - Sources, pinned revisions and licenses of every dataset: [data/MANIFEST.yaml](data/MANIFEST.yaml).
@@ -412,7 +434,7 @@ make test      # unit + data contract tests on the committed fixture
   (5k LP-MusicCaps-MSD tracks, ai), `s3_cc_test` (ConceptCaps, ai), `s4_sdd_train` / `s4_sdd_test`
   (Song Describer human captions, split 80/20 by track). Only `s4_sdd_train` may ever be trained on (S4 retrain). LP-MusicCaps-MSD is gated: downloading it again
   needs `HF_TOKEN` from an account that accepted its terms; everyone else uses `dvc pull`.
-- The 15-word minimum lives in [src/captionguard/text.py](src/captionguard/text.py); the API should import it
+- The 15-word minimum lives in [src/captionguard/text.py](src/captionguard/text.py); the API imports it
   so the 422 rule matches training.
 
 ### Training
@@ -457,6 +479,7 @@ make reproduce   # re-train from DVC data, compare with the committed metrics.js
 |---|---|---|---|---|---|
 | v1 | 0.991 | 0.017 | 0.695 | 1.000 | 0.996 |
 | v1 + `s4_sdd_train` | 0.989 | 0.005 | 0.046 | 0.997 | 0.878 |
+
 Each version is tagged with `git_commit`, `dvc_data_md5`, `model_type`, `threshold` and the test metrics.
 
 ## Connecting to the DVC remote
@@ -500,7 +523,7 @@ ssh dvc@pain-dvc 'echo ok'
 git clone https://github.com/AKrasavcev/MLOps-group.git
 cd MLOps-group
 python -m venv .venv && source .venv/bin/activate
-pip install "dvc[ssh]"
+make install                     # includes dvc[ssh]
 
 # Machine-specific settings go to .dvc/config.local (git-ignored)
 dvc remote modify --local storage user dvc
