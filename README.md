@@ -265,9 +265,9 @@ curl -s localhost:8000/health
   Reports are in MLflow, experiment `captionguard-drift`. `make replay S=s1|s2|s3|s4` sends a scenario with true labels,
   `make drift` runs the check right away. The reference ([reference.csv](src/captionguard/monitoring/reference.csv))
   is the DVC stage `reference` (LP-MC train texts); it ships in the image, so a change reaches prod with the next CI build.
-- E2E tests: `make e2e` ([tests/e2e](tests/e2e/test_cluster.py), ~6 min) runs the smoke test, kills a pod (NFR-04) and
-  replays S4 until the alerts fire (NFR-06). On prod: Actions → **E2E** → Run workflow. Last local run:
-  [docs/evidence/e2e.txt](docs/evidence/e2e.txt).
+- E2E tests: `make e2e` ([tests/e2e](tests/e2e/test_cluster.py), ~3 min) runs the smoke test, kills a pod (NFR-04) and
+  replays S4 until the alerts fire (NFR-06). On prod: Actions → **E2E** → Run workflow. Prod runs:
+  [docs/evidence/runs.txt](docs/evidence/runs.txt).
 
 ### CI ([.github/workflows/ci.yml](.github/workflows/ci.yml))
 
@@ -370,6 +370,8 @@ gh api repos/AKrasavcev/MLOps-group/dispatches -f event_type=retrain \
 pip install -r loadtest/requirements.txt   # Locust, into the dev venv (pandas is already there)
 make loadtest                              # ~9 min; needs the API deployed (make deploy)
 ```
+
+On prod: Actions → **Load test** → Run workflow; the results are a run artifact (`loadtest-results`).
 
 [loadtest/run.sh](loadtest/run.sh) runs [Locust](loadtest/locustfile.py) twice against `http://localhost:8000/predict`
 (NodePort, so kube-proxy spreads the load over all pods), each time with a 20 s ramp and a 120 s hold. While it runs,
