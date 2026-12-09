@@ -26,8 +26,8 @@ grafana:
     nodePort: 30300      # host port 3000, see terraform/variables.tf
   # Dashboards: ConfigMaps labelled grafana_dashboard: "1" in any namespace (chart default).
   resources:
-    requests: {cpu: 50m, memory: 128Mi}
-    limits: {memory: 512Mi}
+    requests: {cpu: 50m, memory: 256Mi}
+    limits: {memory: 1Gi}
 
 # kind runs these control-plane components bound to 127.0.0.1, so Prometheus
 # cannot scrape them; without this their "target down" alerts fire forever.
