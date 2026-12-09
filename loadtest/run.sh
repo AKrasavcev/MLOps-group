@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Load test of the deployed API (T2.9): Locust + HPA samples -> loadtest/results/<UTC>/summary.md
+# Load test of the deployed API: Locust + HPA samples -> loadtest/results/<UTC>/summary.md
 #   bash loadtest/run.sh                      # make loadtest
 #   RPS_SCALE=150 HOLD=180 bash loadtest/run.sh
 # Run 1 "nfr03": 50 RPS for HOLD s  -> NFR-03 (p95 < 150 ms).

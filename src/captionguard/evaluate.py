@@ -2,7 +2,7 @@
 
   python -m captionguard.evaluate       # (dvc stage `evaluate`)
 
-metrics.json is flat (gate script and MLflow read the same keys, docs/contracts.md):
+metrics.json is flat (gate script and MLflow read the same keys):
 - f1_ai, precision_ai, recall_ai, fpr_human, accuracy, roc_auc, threshold, n_test
 - baseline_f1, baseline_roc_auc
 - ytid_overlap: item_ids in both training data and test (gate: must be 0)

@@ -41,7 +41,7 @@ spec:
             - configMapRef: {name: captionguard-api-config}
             - secretRef: {name: mlflow-client}       # MLFLOW_TRACKING_URI/USERNAME/PASSWORD
           env:
-            - name: DATABASE_URL                     # prediction store (used from T3.2 on)
+            - name: DATABASE_URL                     # prediction store
               valueFrom:
                 secretKeyRef: {name: captionguard-db, key: DATABASE_URL}
             - name: IMAGE                            # shown in /health; set by deploy_api.sh

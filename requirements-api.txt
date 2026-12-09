@@ -7,7 +7,7 @@ numpy==2.5.5
 # Web server
 fastapi==0.165.2
 uvicorn==0.55.0
-# Used by T3.2 (/metrics, prediction store). Installed now so the image does not change when T3.2 lands.
+# /metrics and the prediction store.
 prometheus-client==0.26.0
 psycopg[binary]==3.3.9
 psycopg-pool==3.3.4

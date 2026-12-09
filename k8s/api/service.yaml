@@ -9,7 +9,7 @@ spec:
   selector:
     app: captionguard-api
   ports:
-    - name: http          # ServiceMonitor (T3.3) scrapes this port name
+    - name: http          # ServiceMonitor scrapes this port name
       port: 8000
       targetPort: http
       nodePort: 30800

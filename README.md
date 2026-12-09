@@ -388,7 +388,7 @@ it records the HPA every 10 s:
   use as evidence. The script exits 1 if an NFR fails.
 - Knobs: `RPS_SCALE`, `RPS_NFR03`, `RAMP`, `HOLD`, `COOLDOWN`, `SAMPLE`, `HOST`.
 
-## Data pipeline (T1)
+## Data pipeline
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -428,7 +428,7 @@ make train     # dvc repro evaluate: baseline + v1 -> models/, metrics/metrics.j
 - Every model is an MLflow pyfunc: DataFrame with `text` → DataFrame with `p_ai`, `label` (`human`/`ai`).
   `models/model` is the same model as the one logged to the run (`models/run.json` has the ids).
 - Run tags: `git_commit`, `dvc_data_md5`, `dvc_drift_md5`, `seed`, `model_type`; inputs logged with `log_input`.
-- Without `MLFLOW_TRACKING_URI`, runs go to a local `mlflow.db` (git-ignored). Those are drafts (PLAN §2.7).
+- Without `MLFLOW_TRACKING_URI`, runs go to a local `mlflow.db` (git-ignored). Those are drafts.
 
 ### Quality gate and registry
 

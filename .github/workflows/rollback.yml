@@ -1,6 +1,6 @@
 name: Rollback
 
-# T2.6, adapted from MLOps-BERT_Tiny rollback.yml. Manual rollback on the prod runner, two ways:
+# Adapted from MLOps-BERT_Tiny rollback.yml. Manual rollback on the prod runner, two ways:
 #   alias: MLflow @champion -> @previous (or a given version), pods rolled onto it (same image)
 #   undo:  kubectl rollout undo -> previous image (or a given revision); pods still load the current @champion
 #   both:  alias + undo

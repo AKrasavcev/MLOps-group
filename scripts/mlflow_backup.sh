@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Backup / restore of the team MLflow (T2.3). Runs on the host, not in the cluster,
+# Backup / restore of the team MLflow. Runs on the host, not in the cluster,
 # so a backup survives `make down` / a lost kind node.
 #
 #   bash scripts/mlflow_backup.sh backup             # -> $BACKUP_DIR/<UTC timestamp>/

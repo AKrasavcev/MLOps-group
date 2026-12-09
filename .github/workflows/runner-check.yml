@@ -1,7 +1,7 @@
 name: Runner check
 
 # Manual health check of the self-hosted prod runner: cluster, MLflow, DVC remote.
-# Self-hosted jobs never run on pull_request (PLAN §2.9).
+# Self-hosted jobs never run on pull_request, because the repo is public.
 on:
   workflow_dispatch:
 
