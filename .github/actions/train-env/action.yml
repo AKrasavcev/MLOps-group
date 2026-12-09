@@ -12,13 +12,18 @@ runs:
       run: |
         hash=$(cat requirements-dev.txt requirements-train.txt | sha256sum | cut -c1-12)
         venv="$HOME/.cache/captionguard/venv-train-$hash"
-        if [ ! -x "$venv/bin/python" ]; then
-          # Build in a temp dir and move it in place, so a failed pip install never leaves a half-made venv.
-          rm -rf "$venv.tmp"
-          python3 -m venv "$venv.tmp"
-          "$venv.tmp/bin/pip" install -q -r requirements-dev.txt
-          mv "$venv.tmp" "$venv"
-        fi
+        # Built where it stays: a venv cannot be moved, because its scripts (bin/dvc, bin/pytest) hard-code its path.
+        # .complete is written last, so a failed pip install is rebuilt next time; flock: one job builds at a time.
+        mkdir -p "$(dirname "$venv")"
+        (
+          flock 9
+          if [ ! -f "$venv/.complete" ]; then
+            rm -rf "$venv" "$venv.tmp"
+            python3 -m venv "$venv"
+            "$venv/bin/pip" install -q -r requirements-dev.txt
+            touch "$venv/.complete"
+          fi
+        ) 9>"$venv.lock"
         echo "$venv/bin" >> "$GITHUB_PATH"
         echo "PYTHON=$venv/bin/python" >> "$GITHUB_ENV"
         echo "PYTHONPATH=$GITHUB_WORKSPACE/src" >> "$GITHUB_ENV"
