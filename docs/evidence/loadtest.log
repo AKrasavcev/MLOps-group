@@ -1,0 +1,375 @@
+Load test on the prod cluster	Set up job	﻿2026-12-09T15:48:59.5030040Z Current runner version: '2.338.2'
+Load test on the prod cluster	Set up job	2026-12-09T15:48:59.5034859Z Runner name: 'DESKTOP-65JLETA-prod'
+Load test on the prod cluster	Set up job	2026-12-09T15:48:59.5035546Z Runner group name: 'Default'
+Load test on the prod cluster	Set up job	2026-12-09T15:48:59.5036410Z Machine name: 'DESKTOP-65JLETA'
+Load test on the prod cluster	Set up job	2026-12-09T15:48:59.5038107Z ##[group]GITHUB_TOKEN Permissions
+Load test on the prod cluster	Set up job	2026-12-09T15:48:59.5039790Z Contents: read
+Load test on the prod cluster	Set up job	2026-12-09T15:48:59.5040208Z Metadata: read
+Load test on the prod cluster	Set up job	2026-12-09T15:48:59.5040678Z ##[endgroup]
+Load test on the prod cluster	Set up job	2026-12-09T15:48:59.5042668Z Secret source: Actions
+Load test on the prod cluster	Set up job	2026-12-09T15:48:59.5043255Z Cache mode: write
+Load test on the prod cluster	Set up job	2026-12-09T15:48:59.5043658Z Prepare workflow directory
+Load test on the prod cluster	Set up job	2026-12-09T15:48:59.5331433Z Prepare all required actions
+Load test on the prod cluster	Set up job	2026-12-09T15:48:59.5380465Z Getting action download info
+Load test on the prod cluster	Set up job	2026-12-09T15:49:00.1520242Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Load test on the prod cluster	Set up job	2026-12-09T15:49:00.7292273Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Load test on the prod cluster	Set up job	2026-12-09T15:49:01.3691815Z Complete job name: Load test on the prod cluster
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-09T15:49:01.4501041Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.4502102Z with:
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.4502668Z   repository: AKrasavcev/MLOps-group
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.4509027Z   token: ***
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.4509715Z   ssh-strict: true
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.4510506Z   ssh-user: git
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.4511232Z   persist-credentials: true
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.4511823Z   clean: true
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.4512395Z   sparse-checkout-cone-mode: true
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.4512982Z   fetch-depth: 1
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.4513458Z   fetch-tags: false
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.4513957Z   show-progress: true
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.4514458Z   lfs: false
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.4514923Z   submodules: false
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.4515449Z   set-safe-directory: true
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.4516200Z   allow-unsafe-pr-checkout: false
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.4517282Z ##[endgroup]
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5198302Z Syncing repository: AKrasavcev/MLOps-group
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5200264Z ##[group]Getting Git version info
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5201580Z Working directory is '/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group'
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5203091Z [command]/usr/bin/git version
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5203683Z git version 2.43.0
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5206682Z ##[endgroup]
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5219113Z Temporarily overriding HOME='/home/ghrunner/actions-runner/_work/_temp/c640922c-a3a4-4d6a-8f09-4fa4de59cde5' before making global git config changes
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5221390Z Adding repository directory to the temporary git global config as a safe directory
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5222914Z [command]/usr/bin/git config --global --add safe.directory /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5254006Z [command]/usr/bin/git config --local --get remote.origin.url
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5271258Z https://github.com/AKrasavcev/MLOps-group
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5280570Z ##[group]Removing previously created refs, to avoid conflicts
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5283261Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5301323Z refs/heads/master
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5307976Z [command]/usr/bin/git checkout --detach
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5343015Z HEAD is now at 7755b51 fix: manage alias in MLflow (#19)
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5376699Z [command]/usr/bin/git branch --delete --force master
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5398733Z Deleted branch master (was 7755b51).
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5429841Z ##[endgroup]
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5431047Z [command]/usr/bin/git submodule status
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5623187Z ##[group]Cleaning the repository
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5624247Z [command]/usr/bin/git clean -ffdx
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5649966Z Removing src/captionguard/__pycache__/
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5655185Z [command]/usr/bin/git reset --hard HEAD
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5684301Z HEAD is now at 7755b51 fix: manage alias in MLflow (#19)
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5687210Z ##[endgroup]
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5688283Z ##[group]Disabling automatic garbage collection
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5689794Z [command]/usr/bin/git config --local gc.auto 0
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5711028Z ##[endgroup]
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5712229Z ##[group]Setting up auth
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5713137Z Removing SSH command configuration
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5714401Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5736817Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5916590Z Removing HTTP extra header
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5919307Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.5944095Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.6133016Z Removing includeIf entries pointing to credentials config files
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.6135406Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.6158076Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.6346213Z [command]/usr/bin/git config --file /home/ghrunner/actions-runner/_work/_temp/git-credentials-d657cb06-888b-4698-a34f-7765ae846bda.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.6379459Z [command]/usr/bin/git config --local includeIf.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git.path /home/ghrunner/actions-runner/_work/_temp/git-credentials-d657cb06-888b-4698-a34f-7765ae846bda.config
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.6403236Z [command]/usr/bin/git config --local includeIf.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git/worktrees/*.path /home/ghrunner/actions-runner/_work/_temp/git-credentials-d657cb06-888b-4698-a34f-7765ae846bda.config
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.6424347Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-d657cb06-888b-4698-a34f-7765ae846bda.config
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.6446909Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-d657cb06-888b-4698-a34f-7765ae846bda.config
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.6466134Z ##[endgroup]
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.6467070Z ##[group]Fetching the repository
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:01.6471420Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7755b51d08f21155ec9c3724c3b621443ff9afb0:refs/remotes/origin/master
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:02.1802388Z [command]/usr/bin/git branch --list --remote origin/master
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:02.1821872Z   origin/master
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:02.1828250Z [command]/usr/bin/git rev-parse refs/remotes/origin/master
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:02.1848784Z 7755b51d08f21155ec9c3724c3b621443ff9afb0
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:02.1852287Z ##[endgroup]
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:02.1852714Z ##[group]Determining the checkout info
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:02.1853103Z ##[endgroup]
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:02.1856049Z [command]/usr/bin/git sparse-checkout disable
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:02.1890748Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:02.1912732Z ##[group]Checking out the ref
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:02.1915935Z [command]/usr/bin/git checkout --progress --force -B master refs/remotes/origin/master
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:02.1955638Z Switched to a new branch 'master'
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:02.1956110Z branch 'master' set up to track 'origin/master'.
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:02.1960499Z ##[endgroup]
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:02.1991240Z [command]/usr/bin/git log -1 --format=%H
+Load test on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:49:02.2011788Z 7755b51d08f21155ec9c3724c3b621443ff9afb0
+Load test on the prod cluster	Run ./.github/actions/runner-env	﻿2026-12-09T15:49:02.2205873Z Prepare all required actions
+Load test on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:49:02.2242570Z ##[group]Run ./.github/actions/runner-env
+Load test on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:49:02.2243143Z ##[endgroup]
+Load test on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:49:02.2291436Z ##[start-action display=kubeconfig + cluster;id=__self.__run]
+Load test on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:49:02.2412418Z ##[group]Run if ! kind get clusters 2>/dev/null | grep -qx captionguard; then
+Load test on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:49:02.2412939Z ^[[36;1mif ! kind get clusters 2>/dev/null | grep -qx captionguard; then^[[0m
+Load test on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:49:02.2413343Z ^[[36;1m  echo "::error::kind cluster 'captionguard' is not running on prod (run 'make up' there)"^[[0m
+Load test on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:49:02.2413653Z ^[[36;1m  exit 1^[[0m
+Load test on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:49:02.2413819Z ^[[36;1mfi^[[0m
+Load test on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:49:02.2413984Z ^[[36;1mkc="$RUNNER_TEMP/kubeconfig"^[[0m
+Load test on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:49:02.2414224Z ^[[36;1mkind get kubeconfig --name captionguard > "$kc"^[[0m
+Load test on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:49:02.2414477Z ^[[36;1mecho "KUBECONFIG=$kc" >> "$GITHUB_ENV"^[[0m
+Load test on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:49:02.2414740Z ^[[36;1mKUBECONFIG="$kc" kubectl -n captionguard get deploy^[[0m
+Load test on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:49:02.2432964Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Load test on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:49:02.2433277Z ##[endgroup]
+Load test on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:49:02.5751090Z NAME               READY   UP-TO-DATE   AVAILABLE   AGE
+Load test on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:49:02.5751701Z captionguard-api   2/2     2            2           3d1h
+Load test on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:49:02.5752176Z mlflow             1/1     1            1           3d2h
+Load test on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:49:02.5752571Z postgres           1/1     1            1           3d2h
+Load test on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:49:02.5775468Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=348]
+Load test on the prod cluster	Run ./.github/actions/train-env	﻿2026-12-09T15:49:02.5812302Z Prepare all required actions
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5841043Z ##[group]Run ./.github/actions/train-env
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5841756Z env:
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5842050Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5842333Z ##[endgroup]
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5845858Z ##[start-action display=Python venv for training;id=__self_2.__run]
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5860449Z ##[group]Run hash=$(cat requirements-dev.txt requirements-train.txt | sha256sum | cut -c1-12)
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5860941Z ^[[36;1mhash=$(cat requirements-dev.txt requirements-train.txt | sha256sum | cut -c1-12)^[[0m
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5861327Z ^[[36;1mvenv="$HOME/.cache/captionguard/venv-train-$hash"^[[0m
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5861739Z ^[[36;1m# Built where it stays: a venv cannot be moved, because its scripts (bin/dvc, bin/pytest) hard-code its path.^[[0m
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5862240Z ^[[36;1m# .complete is written last, so a failed pip install is rebuilt next time; flock: one job builds at a time.^[[0m
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5862632Z ^[[36;1mmkdir -p "$(dirname "$venv")"^[[0m
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5862866Z ^[[36;1m(^[[0m
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5863046Z ^[[36;1m  flock 9^[[0m
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5863256Z ^[[36;1m  if [ ! -f "$venv/.complete" ]; then^[[0m
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5863500Z ^[[36;1m    rm -rf "$venv" "$venv.tmp"^[[0m
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5863738Z ^[[36;1m    python3 -m venv "$venv"^[[0m
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5863997Z ^[[36;1m    "$venv/bin/pip" install -q -r requirements-dev.txt^[[0m
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5864269Z ^[[36;1m    touch "$venv/.complete"^[[0m
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5864484Z ^[[36;1m  fi^[[0m
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5864675Z ^[[36;1m) 9>"$venv.lock"^[[0m
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5864884Z ^[[36;1mecho "$venv/bin" >> "$GITHUB_PATH"^[[0m
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5865144Z ^[[36;1mecho "PYTHON=$venv/bin/python" >> "$GITHUB_ENV"^[[0m
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5865571Z ^[[36;1mecho "PYTHONPATH=$GITHUB_WORKSPACE/src" >> "$GITHUB_ENV"^[[0m
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5865912Z ^[[36;1mecho "MLFLOW_DISABLE_AGENT_HINT=1" >> "$GITHUB_ENV"^[[0m
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5879453Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5879734Z env:
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5879991Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5880268Z ##[endgroup]
+Load test on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:49:02.5971656Z ##[end-action id=__self_2.__run;outcome=success;conclusion=success;duration_ms=12]
+Load test on the prod cluster	dvc pull (test captions)	﻿2026-12-09T15:49:02.5993432Z ##[group]Run dvc pull prepare
+Load test on the prod cluster	dvc pull (test captions)	2026-12-09T15:49:02.5993712Z ^[[36;1mdvc pull prepare^[[0m
+Load test on the prod cluster	dvc pull (test captions)	2026-12-09T15:49:02.6011182Z shell: /usr/bin/bash -e {0}
+Load test on the prod cluster	dvc pull (test captions)	2026-12-09T15:49:02.6011438Z env:
+Load test on the prod cluster	dvc pull (test captions)	2026-12-09T15:49:02.6011693Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Load test on the prod cluster	dvc pull (test captions)	2026-12-09T15:49:02.6012440Z   PYTHON: /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/bin/python
+Load test on the prod cluster	dvc pull (test captions)	2026-12-09T15:49:02.6012832Z   PYTHONPATH: /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src
+Load test on the prod cluster	dvc pull (test captions)	2026-12-09T15:49:02.6013139Z   MLFLOW_DISABLE_AGENT_HINT: 1
+Load test on the prod cluster	dvc pull (test captions)	2026-12-09T15:49:02.6013347Z ##[endgroup]
+Load test on the prod cluster	dvc pull (test captions)	2026-12-09T15:49:03.4529746Z A       data/processed/
+Load test on the prod cluster	dvc pull (test captions)	2026-12-09T15:49:03.4536640Z 3 files fetched and 2 files added
+Load test on the prod cluster	Locust venv	﻿2026-12-09T15:49:03.5772556Z ##[group]Run hash=$(cat loadtest/requirements.txt requirements-train.txt | sha256sum | cut -c1-12)
+Load test on the prod cluster	Locust venv	2026-12-09T15:49:03.5773016Z ^[[36;1mhash=$(cat loadtest/requirements.txt requirements-train.txt | sha256sum | cut -c1-12)^[[0m
+Load test on the prod cluster	Locust venv	2026-12-09T15:49:03.5773330Z ^[[36;1mvenv="$HOME/.cache/captionguard/venv-locust-$hash"^[[0m
+Load test on the prod cluster	Locust venv	2026-12-09T15:49:03.5773634Z ^[[36;1m# Built where it stays (a moved venv's bin/locust points to the old path); see train-env.^[[0m
+Load test on the prod cluster	Locust venv	2026-12-09T15:49:03.5773913Z ^[[36;1mmkdir -p "$(dirname "$venv")"^[[0m
+Load test on the prod cluster	Locust venv	2026-12-09T15:49:03.5774102Z ^[[36;1m(^[[0m
+Load test on the prod cluster	Locust venv	2026-12-09T15:49:03.5774249Z ^[[36;1m  flock 9^[[0m
+Load test on the prod cluster	Locust venv	2026-12-09T15:49:03.5774427Z ^[[36;1m  if [ ! -f "$venv/.complete" ]; then^[[0m
+Load test on the prod cluster	Locust venv	2026-12-09T15:49:03.5774627Z ^[[36;1m    rm -rf "$venv" "$venv.tmp"^[[0m
+Load test on the prod cluster	Locust venv	2026-12-09T15:49:03.5774821Z ^[[36;1m    python3 -m venv "$venv"^[[0m
+Load test on the prod cluster	Locust venv	2026-12-09T15:49:03.5775125Z ^[[36;1m    "$venv/bin/pip" install -q -r loadtest/requirements.txt \^[[0m
+Load test on the prod cluster	Locust venv	2026-12-09T15:49:03.5775446Z ^[[36;1m      $(grep -E '^(pandas|pyarrow)==' requirements-train.txt)^[[0m
+Load test on the prod cluster	Locust venv	2026-12-09T15:49:03.5775712Z ^[[36;1m    touch "$venv/.complete"^[[0m
+Load test on the prod cluster	Locust venv	2026-12-09T15:49:03.5776116Z ^[[36;1m  fi^[[0m
+Load test on the prod cluster	Locust venv	2026-12-09T15:49:03.5776283Z ^[[36;1m) 9>"$venv.lock"^[[0m
+Load test on the prod cluster	Locust venv	2026-12-09T15:49:03.5776481Z ^[[36;1mecho "LOCUST=$venv/bin/locust" >> "$GITHUB_ENV"^[[0m
+Load test on the prod cluster	Locust venv	2026-12-09T15:49:03.5791180Z shell: /usr/bin/bash -e {0}
+Load test on the prod cluster	Locust venv	2026-12-09T15:49:03.5791375Z env:
+Load test on the prod cluster	Locust venv	2026-12-09T15:49:03.5791578Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Load test on the prod cluster	Locust venv	2026-12-09T15:49:03.5792031Z   PYTHON: /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/bin/python
+Load test on the prod cluster	Locust venv	2026-12-09T15:49:03.5792428Z   PYTHONPATH: /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src
+Load test on the prod cluster	Locust venv	2026-12-09T15:49:03.5792712Z   MLFLOW_DISABLE_AGENT_HINT: 1
+Load test on the prod cluster	Locust venv	2026-12-09T15:49:03.5792885Z ##[endgroup]
+Load test on the prod cluster	Load test	﻿2026-12-09T15:49:18.2110179Z ##[group]Run # only this run's folder in loadtest/results/, so the summary and the artifact are not mixed with old runs
+Load test on the prod cluster	Load test	2026-12-09T15:49:18.2110643Z ^[[36;1m# only this run's folder in loadtest/results/, so the summary and the artifact are not mixed with old runs^[[0m
+Load test on the prod cluster	Load test	2026-12-09T15:49:18.2110996Z ^[[36;1mfind loadtest/results -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} +^[[0m
+Load test on the prod cluster	Load test	2026-12-09T15:49:18.2111230Z ^[[36;1mbash loadtest/run.sh^[[0m
+Load test on the prod cluster	Load test	2026-12-09T15:49:18.2125765Z shell: /usr/bin/bash -e {0}
+Load test on the prod cluster	Load test	2026-12-09T15:49:18.2126033Z env:
+Load test on the prod cluster	Load test	2026-12-09T15:49:18.2126287Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Load test on the prod cluster	Load test	2026-12-09T15:49:18.2126703Z   PYTHON: /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/bin/python
+Load test on the prod cluster	Load test	2026-12-09T15:49:18.2127114Z   PYTHONPATH: /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src
+Load test on the prod cluster	Load test	2026-12-09T15:49:18.2127364Z   MLFLOW_DISABLE_AGENT_HINT: 1
+Load test on the prod cluster	Load test	2026-12-09T15:49:18.2127593Z   LOCUST: /home/ghrunner/.cache/captionguard/venv-locust-e1ed027a84dc/bin/locust
+Load test on the prod cluster	Load test	2026-12-09T15:49:18.2127859Z ##[endgroup]
+Load test on the prod cluster	Load test	2026-12-09T15:49:18.2321111Z results -> loadtest/results/20261209T154918Z
+Load test on the prod cluster	Load test	2026-12-09T15:49:18.2323982Z == nfr03: 50 RPS, ramp 20 s, hold 120 s
+Load test on the prod cluster	Load test	2026-12-09T15:51:33.2341719Z [2026-12-09 17:51:32,934] DESKTOP-65JLETA/INFO/locust.main: Shape test completed, shutting down
+Load test on the prod cluster	Load test	2026-12-09T15:51:33.2343283Z [2026-12-09 17:51:32,984] DESKTOP-65JLETA/INFO/locust.main: Shutting down (exit code 0)
+Load test on the prod cluster	Load test	2026-12-09T15:51:33.2347915Z Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+Load test on the prod cluster	Load test	2026-12-09T15:51:33.2348683Z --------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+Load test on the prod cluster	Load test	2026-12-09T15:51:33.2351927Z POST     /predict                                                                        6522     0(0.00%) |     65       4     202     68 |   48.57        0.00
+Load test on the prod cluster	Load test	2026-12-09T15:51:33.2353004Z --------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+Load test on the prod cluster	Load test	2026-12-09T15:51:33.2356977Z          Aggregated                                                                      6522     0(0.00%) |     65       4     202     68 |   48.57        0.00
+Load test on the prod cluster	Load test	2026-12-09T15:51:33.2357753Z 
+Load test on the prod cluster	Load test	2026-12-09T15:51:33.2357912Z Response time percentiles (approximated)
+Load test on the prod cluster	Load test	2026-12-09T15:51:33.2358534Z Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+Load test on the prod cluster	Load test	2026-12-09T15:51:33.2359384Z --------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+Load test on the prod cluster	Load test	2026-12-09T15:51:33.2360259Z POST     /predict                                                                               68     80     87     93    110    130    150    170    200    200    200   6522
+Load test on the prod cluster	Load test	2026-12-09T15:51:33.2362127Z --------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+Load test on the prod cluster	Load test	2026-12-09T15:51:33.2363690Z          Aggregated                                                                             68     80     87     93    110    130    150    170    200    200    200   6522
+Load test on the prod cluster	Load test	2026-12-09T15:51:33.2363998Z 
+Load test on the prod cluster	Load test	2026-12-09T15:51:33.2364713Z == scale: 150 RPS, ramp 20 s, hold 120 s
+Load test on the prod cluster	Load test	2026-12-09T15:53:46.9195515Z [2026-12-09 17:53:46,762] DESKTOP-65JLETA/INFO/locust.main: Shape test completed, shutting down
+Load test on the prod cluster	Load test	2026-12-09T15:53:46.9196020Z [2026-12-09 17:53:46,795] DESKTOP-65JLETA/INFO/locust.main: Shutting down (exit code 0)
+Load test on the prod cluster	Load test	2026-12-09T15:53:46.9196482Z Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+Load test on the prod cluster	Load test	2026-12-09T15:53:46.9197937Z --------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+Load test on the prod cluster	Load test	2026-12-09T15:53:46.9199117Z POST     /predict                                                                       19572     0(0.00%) |    186       5     692    160 |  145.70        0.00
+Load test on the prod cluster	Load test	2026-12-09T15:53:46.9199868Z --------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+Load test on the prod cluster	Load test	2026-12-09T15:53:46.9200677Z          Aggregated                                                                     19572     0(0.00%) |    186       5     692    160 |  145.70        0.00
+Load test on the prod cluster	Load test	2026-12-09T15:53:46.9201135Z 
+Load test on the prod cluster	Load test	2026-12-09T15:53:46.9201277Z Response time percentiles (approximated)
+Load test on the prod cluster	Load test	2026-12-09T15:53:46.9201853Z Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+Load test on the prod cluster	Load test	2026-12-09T15:53:46.9202659Z --------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+Load test on the prod cluster	Load test	2026-12-09T15:53:46.9203510Z POST     /predict                                                                              160    210    250    290    370    440    500    530    650    690    690  19572
+Load test on the prod cluster	Load test	2026-12-09T15:53:46.9204323Z --------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+Load test on the prod cluster	Load test	2026-12-09T15:53:46.9204930Z          Aggregated                                                                            160    210    250    290    370    440    500    530    650    690    690  19572
+Load test on the prod cluster	Load test	2026-12-09T15:53:46.9205442Z 
+Load test on the prod cluster	Load test	2026-12-09T15:53:46.9205529Z == cooldown 240 s (HPA scale-down)
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1372572Z # Load test 20261209T154918Z
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1391406Z 
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1392210Z - Target: `http://localhost:8000/predict` (NodePort → kube-proxy → API pods), one TCP connection per request
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1392693Z - Image `ghcr.io/akrasavcev/captionguard-api:sha-7755b51d08f2`, model version `4`, git `7755b51d08f2`
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1392976Z - HPA: 2-5 pods, CPU target 70%
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1393229Z - Locust 2.48.0; full reports: `*_report.html`, raw stats: `*_stats.csv`, HPA events: `hpa-events.txt`
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1393438Z 
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1393489Z ## Result
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1393562Z 
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1393620Z | NFR | Requirement | Measured | |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1393780Z |---|---|---|---|
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1394033Z | NFR-03 | p95 < 150 ms at 50 RPS, errors ≤ 1 % | p95 130 ms, errors 0.00% | PASS |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1394334Z | NFR-05 | HPA scales out to ≥ 3 pods | 2 → 5 pods | PASS |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1394495Z 
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1394553Z ## Runs
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1394618Z 
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1394752Z | Run | Load | Requests | Errors | RPS (incl. ramp) | p50 / p95 / p99 ms | max ms |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1394981Z |---|---|---|---|---|---|---|
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1395206Z | nfr03 | 50 RPS × 120 s | 6522 | 0.00% | 48.6 | 68 / **130** / 170 | 203 |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1395483Z | scale | 150 RPS × 120 s | 19572 | 0.00% | 145.7 | 160 / **440** / 530 | 693 |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1395645Z 
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1395712Z ## HPA timeline (every 10 s)
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1395805Z 
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1395897Z | Time (UTC) | Phase | Pods | Desired | CPU (of request) |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1396079Z |---|---|---|---|---|
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1396209Z | 15:49:18 | nfr03 | 2 | 2 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1396358Z | 15:49:28 | nfr03 | 2 | 2 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1396498Z | 15:49:37 | nfr03 | 2 | 2 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1396649Z | 15:49:47 | nfr03 | 2 | 2 | 29% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1396793Z | 15:49:57 | nfr03 | 2 | 2 | 62% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1396939Z | 15:50:06 | nfr03 | 2 | 2 | 62% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1397078Z | 15:50:16 | nfr03 | 2 | 2 | 63% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1397494Z | 15:50:26 | nfr03 | 2 | 2 | 57% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1397634Z | 15:50:34 | nfr03 | 2 | 2 | 57% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1397773Z | 15:50:44 | nfr03 | 2 | 2 | 57% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1397907Z | 15:50:55 | nfr03 | 2 | 2 | 62% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1398046Z | 15:51:03 | nfr03 | 2 | 2 | 62% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1398179Z | 15:51:13 | nfr03 | 2 | 2 | 57% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1398315Z | 15:51:23 | nfr03 | 2 | 2 | 66% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1398453Z | 15:51:32 | scale | 2 | 2 | 66% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1398625Z | 15:51:42 | scale | 2 | 2 | 61% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1398795Z | 15:51:52 | scale | 2 | 2 | 52% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1398947Z | 15:52:02 | scale | 2 | 2 | 52% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1399102Z | 15:52:11 | scale | 2 | 4 | 123% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1399273Z | 15:52:21 | scale | 4 | 4 | 212% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1399420Z | 15:52:31 | scale | 4 | 4 | 212% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1399579Z | 15:52:40 | scale | 4 | 5 | 169% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1399753Z | 15:52:50 | scale | 5 | 5 | 116% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1399900Z | 15:53:00 | scale | 5 | 5 | 116% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1400041Z | 15:53:09 | scale | 5 | 5 | 91% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1400179Z | 15:53:19 | scale | 5 | 5 | 95% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1400317Z | 15:53:29 | scale | 5 | 5 | 95% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1400461Z | 15:53:38 | scale | 5 | 5 | 90% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1400616Z | 15:53:48 | cooldown | 5 | 5 | 86% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1400769Z | 15:53:58 | cooldown | 5 | 5 | 86% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1400923Z | 15:54:07 | cooldown | 5 | 5 | 80% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1401071Z | 15:54:17 | cooldown | 5 | 5 | 5% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1401220Z | 15:54:27 | cooldown | 5 | 5 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1401369Z | 15:54:36 | cooldown | 5 | 5 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1402414Z | 15:54:46 | cooldown | 5 | 5 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1402634Z | 15:54:56 | cooldown | 5 | 5 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1402852Z | 15:55:07 | cooldown | 5 | 5 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1403049Z | 15:55:15 | cooldown | 5 | 5 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1403243Z | 15:55:26 | cooldown | 5 | 5 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1403462Z | 15:55:36 | cooldown | 5 | 5 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1403671Z | 15:55:44 | cooldown | 5 | 5 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1403858Z | 15:55:55 | cooldown | 5 | 4 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1404051Z | 15:56:05 | cooldown | 5 | 4 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1404258Z | 15:56:14 | cooldown | 4 | 4 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1404421Z | 15:56:24 | cooldown | 4 | 4 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1404566Z | 15:56:34 | cooldown | 4 | 4 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1404705Z | 15:56:42 | cooldown | 4 | 4 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1404920Z | 15:56:53 | cooldown | 4 | 3 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1405088Z | 15:57:03 | cooldown | 4 | 3 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1405253Z | 15:57:11 | cooldown | 3 | 3 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1405541Z | 15:57:22 | cooldown | 3 | 3 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1405818Z | 15:57:32 | cooldown | 3 | 3 | 1% |
+Load test on the prod cluster	Load test	2026-12-09T15:57:37.1406002Z 
+Load test on the prod cluster	Summary	﻿2026-12-09T15:57:42.1532423Z ##[group]Run cat loadtest/results/*/summary.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+Load test on the prod cluster	Summary	2026-12-09T15:57:42.1533118Z ^[[36;1mcat loadtest/results/*/summary.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true^[[0m
+Load test on the prod cluster	Summary	2026-12-09T15:57:42.1553566Z shell: /usr/bin/bash -e {0}
+Load test on the prod cluster	Summary	2026-12-09T15:57:42.1553841Z env:
+Load test on the prod cluster	Summary	2026-12-09T15:57:42.1554144Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Load test on the prod cluster	Summary	2026-12-09T15:57:42.1554605Z   PYTHON: /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/bin/python
+Load test on the prod cluster	Summary	2026-12-09T15:57:42.1555060Z   PYTHONPATH: /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src
+Load test on the prod cluster	Summary	2026-12-09T15:57:42.1555475Z   MLFLOW_DISABLE_AGENT_HINT: 1
+Load test on the prod cluster	Summary	2026-12-09T15:57:42.1555844Z   LOCUST: /home/ghrunner/.cache/captionguard/venv-locust-e1ed027a84dc/bin/locust
+Load test on the prod cluster	Summary	2026-12-09T15:57:42.1556283Z ##[endgroup]
+Load test on the prod cluster	Upload results	﻿2026-12-09T15:57:42.1717259Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+Load test on the prod cluster	Upload results	2026-12-09T15:57:42.1717701Z with:
+Load test on the prod cluster	Upload results	2026-12-09T15:57:42.1717942Z   name: loadtest-results
+Load test on the prod cluster	Upload results	2026-12-09T15:57:42.1718166Z   path: loadtest/results/
+Load test on the prod cluster	Upload results	2026-12-09T15:57:42.1718419Z   if-no-files-found: warn
+Load test on the prod cluster	Upload results	2026-12-09T15:57:42.1718647Z   compression-level: 6
+Load test on the prod cluster	Upload results	2026-12-09T15:57:42.1718846Z   overwrite: false
+Load test on the prod cluster	Upload results	2026-12-09T15:57:42.1719079Z   include-hidden-files: false
+Load test on the prod cluster	Upload results	2026-12-09T15:57:42.1719333Z   archive: true
+Load test on the prod cluster	Upload results	2026-12-09T15:57:42.1719529Z env:
+Load test on the prod cluster	Upload results	2026-12-09T15:57:42.1719818Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Load test on the prod cluster	Upload results	2026-12-09T15:57:42.1720310Z   PYTHON: /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/bin/python
+Load test on the prod cluster	Upload results	2026-12-09T15:57:42.1720823Z   PYTHONPATH: /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src
+Load test on the prod cluster	Upload results	2026-12-09T15:57:42.1721204Z   MLFLOW_DISABLE_AGENT_HINT: 1
+Load test on the prod cluster	Upload results	2026-12-09T15:57:42.1721591Z   LOCUST: /home/ghrunner/.cache/captionguard/venv-locust-e1ed027a84dc/bin/locust
+Load test on the prod cluster	Upload results	2026-12-09T15:57:42.1722048Z ##[endgroup]
+Load test on the prod cluster	Upload results	2026-12-09T15:57:40.8779569Z With the provided path, there will be 14 files uploaded
+Load test on the prod cluster	Upload results	2026-12-09T15:57:40.8785347Z Artifact name is valid!
+Load test on the prod cluster	Upload results	2026-12-09T15:57:40.8785993Z Root directory input is valid!
+Load test on the prod cluster	Upload results	2026-12-09T15:57:41.4754395Z Uploading artifact: loadtest-results.zip
+Load test on the prod cluster	Upload results	2026-12-09T15:57:41.4814807Z Beginning upload of artifact content to blob storage
+Load test on the prod cluster	Upload results	2026-12-09T15:57:42.7602168Z Uploaded bytes 638974
+Load test on the prod cluster	Upload results	2026-12-09T15:57:42.8962525Z Finished uploading artifact content to blob storage!
+Load test on the prod cluster	Upload results	2026-12-09T15:57:42.8977946Z SHA256 digest of uploaded artifact is 07e79dc54b55b9d3601a8850783eaf7162c20dc212dc6f5c380af8d140788b10
+Load test on the prod cluster	Upload results	2026-12-09T15:57:42.8985564Z Finalizing artifact upload
+Load test on the prod cluster	Upload results	2026-12-09T15:57:43.6333260Z Artifact loadtest-results successfully finalized. Artifact ID 16304306438
+Load test on the prod cluster	Upload results	2026-12-09T15:57:43.6333914Z Artifact loadtest-results has been successfully uploaded! Final size is 638974 bytes. Artifact ID is 16304306438
+Load test on the prod cluster	Upload results	2026-12-09T15:57:43.6337125Z Artifact download URL: https://github.com/AKrasavcev/MLOps-group/actions/runs/48341059401/artifacts/16304306438
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-09T15:57:43.6627105Z Post job cleanup.
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.7745629Z [command]/usr/bin/git version
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.7863320Z git version 2.43.0
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.7898516Z Temporarily overriding HOME='/home/ghrunner/actions-runner/_work/_temp/e2ff364b-f362-46e8-a3d7-e4a12f8fb21e' before making global git config changes
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.7900198Z Adding repository directory to the temporary git global config as a safe directory
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.7901600Z [command]/usr/bin/git config --global --add safe.directory /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.7944299Z Removing SSH command configuration
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.7949046Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.8018175Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.8365906Z Removing HTTP extra header
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.8380557Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.8441158Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.8749644Z Removing includeIf entries pointing to credentials config files
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.8762085Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.8794404Z includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git.path
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.8795093Z includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git/worktrees/*.path
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.8795546Z includeif.gitdir:/github/workspace/.git.path
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.8795928Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.8814417Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git.path
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.8848040Z /home/ghrunner/actions-runner/_work/_temp/git-credentials-d657cb06-888b-4698-a34f-7765ae846bda.config
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.8856695Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git.path \/home\/ghrunner\/actions\-runner\/_work\/_temp\/git\-credentials\-d657cb06\-888b\-4698\-a34f\-7765ae846bda\.config
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.8898784Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git/worktrees/*.path
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.8933256Z /home/ghrunner/actions-runner/_work/_temp/git-credentials-d657cb06-888b-4698-a34f-7765ae846bda.config
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.8984021Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git/worktrees/*.path \/home\/ghrunner\/actions\-runner\/_work\/_temp\/git\-credentials\-d657cb06\-888b\-4698\-a34f\-7765ae846bda\.config
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.9063676Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.9100389Z /github/runner_temp/git-credentials-d657cb06-888b-4698-a34f-7765ae846bda.config
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.9111718Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-d657cb06\-888b\-4698\-a34f\-7765ae846bda\.config
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.9167395Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.9215339Z /github/runner_temp/git-credentials-d657cb06-888b-4698-a34f-7765ae846bda.config
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.9226198Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-d657cb06\-888b\-4698\-a34f\-7765ae846bda\.config
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.9279938Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Load test on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:57:43.9859313Z Removing credentials config '/home/ghrunner/actions-runner/_work/_temp/git-credentials-d657cb06-888b-4698-a34f-7765ae846bda.config'
+Load test on the prod cluster	Complete job	﻿2026-12-09T15:57:44.0056746Z Cleaning up orphan processes

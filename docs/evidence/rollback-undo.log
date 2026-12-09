@@ -1,0 +1,239 @@
+rollback	Set up job	﻿2026-12-09T15:02:04.6734415Z Current runner version: '2.338.2'
+rollback	Set up job	2026-12-09T15:02:04.6738862Z Runner name: 'DESKTOP-65JLETA-prod'
+rollback	Set up job	2026-12-09T15:02:04.6739347Z Runner group name: 'Default'
+rollback	Set up job	2026-12-09T15:02:04.6739947Z Machine name: 'DESKTOP-65JLETA'
+rollback	Set up job	2026-12-09T15:02:04.6741511Z ##[group]GITHUB_TOKEN Permissions
+rollback	Set up job	2026-12-09T15:02:04.6742879Z Contents: read
+rollback	Set up job	2026-12-09T15:02:04.6743302Z Metadata: read
+rollback	Set up job	2026-12-09T15:02:04.6743870Z ##[endgroup]
+rollback	Set up job	2026-12-09T15:02:04.6745250Z Secret source: Actions
+rollback	Set up job	2026-12-09T15:02:04.6745854Z Cache mode: write
+rollback	Set up job	2026-12-09T15:02:04.6746277Z Prepare workflow directory
+rollback	Set up job	2026-12-09T15:02:04.7012731Z Prepare all required actions
+rollback	Set up job	2026-12-09T15:02:04.7051785Z Getting action download info
+rollback	Set up job	2026-12-09T15:02:05.3304195Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+rollback	Set up job	2026-12-09T15:02:05.9581685Z Complete job name: rollback
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-09T15:02:06.0313710Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0314383Z with:
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0314645Z   repository: AKrasavcev/MLOps-group
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0317067Z   token: ***
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0317356Z   ssh-strict: true
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0317622Z   ssh-user: git
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0317994Z   persist-credentials: true
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0318295Z   clean: true
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0318558Z   sparse-checkout-cone-mode: true
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0318854Z   fetch-depth: 1
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0319096Z   fetch-tags: false
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0319351Z   show-progress: true
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0319604Z   lfs: false
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0319835Z   submodules: false
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0320108Z   set-safe-directory: true
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0320386Z   allow-unsafe-pr-checkout: false
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0320896Z ##[endgroup]
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0937717Z Syncing repository: AKrasavcev/MLOps-group
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0938870Z ##[group]Getting Git version info
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0939442Z Working directory is '/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group'
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0940139Z [command]/usr/bin/git version
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0940429Z git version 2.43.0
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0945932Z ##[endgroup]
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0957711Z Temporarily overriding HOME='/home/ghrunner/actions-runner/_work/_temp/8873af4d-b825-4c07-96f2-cee6a9c83d9f' before making global git config changes
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0959147Z Adding repository directory to the temporary git global config as a safe directory
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0961318Z [command]/usr/bin/git config --global --add safe.directory /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.0988624Z [command]/usr/bin/git config --local --get remote.origin.url
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1004124Z https://github.com/AKrasavcev/MLOps-group
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1012852Z ##[group]Removing previously created refs, to avoid conflicts
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1015073Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1030112Z refs/heads/master
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1034822Z [command]/usr/bin/git checkout --detach
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1062392Z HEAD is now at b843e33 Build runner venvs in place: a moved venv breaks bin/dvc (#18)
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1089030Z [command]/usr/bin/git branch --delete --force master
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1110587Z Deleted branch master (was b843e33).
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1134333Z ##[endgroup]
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1135376Z [command]/usr/bin/git submodule status
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1313381Z ##[group]Cleaning the repository
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1315666Z [command]/usr/bin/git clean -ffdx
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1354067Z Removing .dvc/cache/
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1354515Z Removing .dvc/tmp/
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1354970Z Removing .pytest_cache/
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1355316Z Removing data/drift/
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1355657Z Removing src/captionguard/__pycache__/
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1356077Z Removing src/captionguard/data/__pycache__/
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1356701Z Removing src/captionguard/monitoring/__pycache__/
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1357333Z Removing tests/__pycache__/
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1357976Z Removing tests/e2e/__pycache__/
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1358872Z [command]/usr/bin/git reset --hard HEAD
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1387072Z HEAD is now at b843e33 Build runner venvs in place: a moved venv breaks bin/dvc (#18)
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1389863Z ##[endgroup]
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1390328Z ##[group]Disabling automatic garbage collection
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1394156Z [command]/usr/bin/git config --local gc.auto 0
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1413535Z ##[endgroup]
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1414054Z ##[group]Setting up auth
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1414420Z Removing SSH command configuration
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1417664Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1438087Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1616511Z Removing HTTP extra header
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1618983Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1643879Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1818054Z Removing includeIf entries pointing to credentials config files
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1820582Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.1843651Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.2024498Z [command]/usr/bin/git config --file /home/ghrunner/actions-runner/_work/_temp/git-credentials-6d59803c-1d7b-46ad-b030-20fde081a04b.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.2051334Z [command]/usr/bin/git config --local includeIf.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git.path /home/ghrunner/actions-runner/_work/_temp/git-credentials-6d59803c-1d7b-46ad-b030-20fde081a04b.config
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.2073396Z [command]/usr/bin/git config --local includeIf.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git/worktrees/*.path /home/ghrunner/actions-runner/_work/_temp/git-credentials-6d59803c-1d7b-46ad-b030-20fde081a04b.config
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.2092533Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-6d59803c-1d7b-46ad-b030-20fde081a04b.config
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.2112231Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-6d59803c-1d7b-46ad-b030-20fde081a04b.config
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.2130995Z ##[endgroup]
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.2131722Z ##[group]Fetching the repository
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.2134803Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b843e338898635e788ef29a3402bbefda1a2342f:refs/remotes/origin/master
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.7235757Z [command]/usr/bin/git branch --list --remote origin/master
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.7257232Z   origin/master
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.7262357Z [command]/usr/bin/git rev-parse refs/remotes/origin/master
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.7277976Z b843e338898635e788ef29a3402bbefda1a2342f
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.7282152Z ##[endgroup]
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.7283127Z ##[group]Determining the checkout info
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.7284424Z ##[endgroup]
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.7285608Z [command]/usr/bin/git sparse-checkout disable
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.7311843Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.7332890Z ##[group]Checking out the ref
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.7334397Z [command]/usr/bin/git checkout --progress --force -B master refs/remotes/origin/master
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.7366842Z Switched to a new branch 'master'
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.7367906Z branch 'master' set up to track 'origin/master'.
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.7371004Z ##[endgroup]
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.7398604Z [command]/usr/bin/git log -1 --format=%H
+rollback	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:06.7416858Z b843e338898635e788ef29a3402bbefda1a2342f
+rollback	Run ./.github/actions/runner-env	﻿2026-12-09T15:02:06.7608437Z Prepare all required actions
+rollback	Run ./.github/actions/runner-env	2026-12-09T15:02:06.7661184Z ##[group]Run ./.github/actions/runner-env
+rollback	Run ./.github/actions/runner-env	2026-12-09T15:02:06.7661935Z ##[endgroup]
+rollback	Run ./.github/actions/runner-env	2026-12-09T15:02:06.7696907Z ##[start-action display=kubeconfig + cluster;id=__self.__run]
+rollback	Run ./.github/actions/runner-env	2026-12-09T15:02:06.7739894Z ##[group]Run if ! kind get clusters 2>/dev/null | grep -qx captionguard; then
+rollback	Run ./.github/actions/runner-env	2026-12-09T15:02:06.7741169Z ^[[36;1mif ! kind get clusters 2>/dev/null | grep -qx captionguard; then^[[0m
+rollback	Run ./.github/actions/runner-env	2026-12-09T15:02:06.7742628Z ^[[36;1m  echo "::error::kind cluster 'captionguard' is not running on prod (run 'make up' there)"^[[0m
+rollback	Run ./.github/actions/runner-env	2026-12-09T15:02:06.7743934Z ^[[36;1m  exit 1^[[0m
+rollback	Run ./.github/actions/runner-env	2026-12-09T15:02:06.7744495Z ^[[36;1mfi^[[0m
+rollback	Run ./.github/actions/runner-env	2026-12-09T15:02:06.7745044Z ^[[36;1mkc="$RUNNER_TEMP/kubeconfig"^[[0m
+rollback	Run ./.github/actions/runner-env	2026-12-09T15:02:06.7745829Z ^[[36;1mkind get kubeconfig --name captionguard > "$kc"^[[0m
+rollback	Run ./.github/actions/runner-env	2026-12-09T15:02:06.7746683Z ^[[36;1mecho "KUBECONFIG=$kc" >> "$GITHUB_ENV"^[[0m
+rollback	Run ./.github/actions/runner-env	2026-12-09T15:02:06.7747551Z ^[[36;1mKUBECONFIG="$kc" kubectl -n captionguard get deploy^[[0m
+rollback	Run ./.github/actions/runner-env	2026-12-09T15:02:06.7764549Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+rollback	Run ./.github/actions/runner-env	2026-12-09T15:02:06.7765405Z ##[endgroup]
+rollback	Run ./.github/actions/runner-env	2026-12-09T15:02:07.0820023Z NAME               READY   UP-TO-DATE   AVAILABLE   AGE
+rollback	Run ./.github/actions/runner-env	2026-12-09T15:02:07.0821106Z captionguard-api   2/2     2            2           3d1h
+rollback	Run ./.github/actions/runner-env	2026-12-09T15:02:07.0822286Z mlflow             1/1     1            1           3d2h
+rollback	Run ./.github/actions/runner-env	2026-12-09T15:02:07.0823376Z postgres           1/1     1            1           3d2h
+rollback	Run ./.github/actions/runner-env	2026-12-09T15:02:07.0842899Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=314]
+rollback	Run ./.github/actions/registry-env	﻿2026-12-09T15:02:07.0911561Z Prepare all required actions
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1034081Z ##[group]Run ./.github/actions/registry-env
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1034784Z env:
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1035419Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1036220Z ##[endgroup]
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1045278Z ##[start-action display=Python venv for the registry;id=__self_2.__run]
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1076088Z ##[group]Run pins=$(grep -hE '^(mlflow-skinny|pyyaml)==' requirements-api.txt requirements-train.txt | sort -u)
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1077714Z ^[[36;1mpins=$(grep -hE '^(mlflow-skinny|pyyaml)==' requirements-api.txt requirements-train.txt | sort -u)^[[0m
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1079120Z ^[[36;1mvenv="$HOME/.cache/captionguard/venv-registry-$(echo "$pins" | sha256sum | cut -c1-12)"^[[0m
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1080199Z ^[[36;1mif [ ! -x "$venv/bin/python" ]; then^[[0m
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1081231Z ^[[36;1m  # Build in a temp dir and move it in place, so a failed pip install never leaves a half-made venv.^[[0m
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1082378Z ^[[36;1m  rm -rf "$venv.tmp"^[[0m
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1083018Z ^[[36;1m  python3 -m venv "$venv.tmp"^[[0m
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1083707Z ^[[36;1m  "$venv.tmp/bin/pip" install -q $pins^[[0m
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1084730Z ^[[36;1m  mv "$venv.tmp" "$venv"^[[0m
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1085445Z ^[[36;1mfi^[[0m
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1086052Z ^[[36;1mecho "PYTHON=$venv/bin/python" >> "$GITHUB_ENV"^[[0m
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1086995Z ^[[36;1mecho "PYTHONPATH=$GITHUB_WORKSPACE/src" >> "$GITHUB_ENV"^[[0m
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1087911Z ^[[36;1mecho "MLFLOW_DISABLE_AGENT_HINT=1" >> "$GITHUB_ENV"^[[0m
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1102524Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1103299Z env:
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1104153Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1105145Z ##[endgroup]
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1180687Z ##[end-action id=__self_2.__run;outcome=success;conclusion=success;duration_ms=13]
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1184950Z ##[start-action display=MLflow login (mlops-ci);id=__self_2.__run_2]
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1208095Z ##[group]Run eval "$(bash scripts/mlflow-env.sh)"
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1208862Z ^[[36;1meval "$(bash scripts/mlflow-env.sh)"^[[0m
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1209752Z ^[[36;1mecho "::add-mask::$MLFLOW_TRACKING_PASSWORD"^[[0m
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1210612Z ^[[36;1m{^[[0m
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1211193Z ^[[36;1m  echo "MLFLOW_TRACKING_URI=$MLFLOW_TRACKING_URI"^[[0m
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1212116Z ^[[36;1m  echo "MLFLOW_TRACKING_USERNAME=$MLFLOW_TRACKING_USERNAME"^[[0m
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1213089Z ^[[36;1m  echo "MLFLOW_TRACKING_PASSWORD=$MLFLOW_TRACKING_PASSWORD"^[[0m
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1213895Z ^[[36;1m} >> "$GITHUB_ENV"^[[0m
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1227901Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1228666Z env:
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1229323Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1230797Z   PYTHON: /home/ghrunner/.cache/captionguard/venv-registry-72b28c590654/bin/python
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1232013Z   PYTHONPATH: /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1233207Z   MLFLOW_DISABLE_AGENT_HINT: 1
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.1233819Z ##[endgroup]
+rollback	Run ./.github/actions/registry-env	2026-12-09T15:02:07.3325055Z ##[end-action id=__self_2.__run_2;outcome=success;conclusion=success;duration_ms=213]
+rollback	Roll back	﻿2026-12-09T15:02:07.3373918Z ##[group]Run args=()
+rollback	Roll back	2026-12-09T15:02:07.3374513Z ^[[36;1margs=()^[[0m
+rollback	Roll back	2026-12-09T15:02:07.3375345Z ^[[36;1mcase "$METHOD" in alias|both) args+=(--alias ${VERSION:+--to-version "$VERSION"}) ;; esac^[[0m
+rollback	Roll back	2026-12-09T15:02:07.3376755Z ^[[36;1mcase "$METHOD" in undo|both) args+=(--undo ${REVISION:+--to-revision "$REVISION"}) ;; esac^[[0m
+rollback	Roll back	2026-12-09T15:02:07.3378014Z ^[[36;1mkubectl -n captionguard rollout history deployment/captionguard-api | tail -6^[[0m
+rollback	Roll back	2026-12-09T15:02:07.3378940Z ^[[36;1mset -o pipefail^[[0m
+rollback	Roll back	2026-12-09T15:02:07.3379730Z ^[[36;1mbash scripts/rollback.sh "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/rollback.log"^[[0m
+rollback	Roll back	2026-12-09T15:02:07.3380586Z ^[[36;1m{^[[0m
+rollback	Roll back	2026-12-09T15:02:07.3381136Z ^[[36;1m  echo "### Rollback (\`rollback.sh ${args[*]}\`)"^[[0m
+rollback	Roll back	2026-12-09T15:02:07.3381964Z ^[[36;1m  echo '```'; tail -20 "$RUNNER_TEMP/rollback.log"; echo '```'^[[0m
+rollback	Roll back	2026-12-09T15:02:07.3382737Z ^[[36;1m} >> "$GITHUB_STEP_SUMMARY"^[[0m
+rollback	Roll back	2026-12-09T15:02:07.3398411Z shell: /usr/bin/bash -e {0}
+rollback	Roll back	2026-12-09T15:02:07.3398988Z env:
+rollback	Roll back	2026-12-09T15:02:07.3399673Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+rollback	Roll back	2026-12-09T15:02:07.3400731Z   PYTHON: /home/ghrunner/.cache/captionguard/venv-registry-72b28c590654/bin/python
+rollback	Roll back	2026-12-09T15:02:07.3401853Z   PYTHONPATH: /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src
+rollback	Roll back	2026-12-09T15:02:07.3402729Z   MLFLOW_DISABLE_AGENT_HINT: 1
+rollback	Roll back	2026-12-09T15:02:07.3403393Z   MLFLOW_TRACKING_URI: http://localhost:5000
+rollback	Roll back	2026-12-09T15:02:07.3404066Z   MLFLOW_TRACKING_USERNAME: mlops-ci
+rollback	Roll back	2026-12-09T15:02:07.3405059Z   MLFLOW_TRACKING_PASSWORD: ***
+rollback	Roll back	2026-12-09T15:02:07.3405626Z   METHOD: undo
+rollback	Roll back	2026-12-09T15:02:07.3406105Z   VERSION: 
+rollback	Roll back	2026-12-09T15:02:07.3406555Z   REVISION: 
+rollback	Roll back	2026-12-09T15:02:07.3407021Z ##[endgroup]
+rollback	Roll back	2026-12-09T15:02:07.4742086Z 13        <none>
+rollback	Roll back	2026-12-09T15:02:07.4743100Z 14        <none>
+rollback	Roll back	2026-12-09T15:02:07.4743688Z 15        <none>
+rollback	Roll back	2026-12-09T15:02:07.4744289Z 16        <none>
+rollback	Roll back	2026-12-09T15:02:07.4744837Z 17        <none>
+rollback	Roll back	2026-12-09T15:02:07.4745122Z 
+rollback	Roll back	2026-12-09T15:02:07.5871705Z deployment.apps/captionguard-api rolled back
+rollback	Roll back	2026-12-09T15:02:07.6994117Z Waiting for deployment "captionguard-api" rollout to finish: 1 out of 2 new replicas have been updated...
+rollback	Roll back	2026-12-09T15:02:14.6393954Z Waiting for deployment "captionguard-api" rollout to finish: 1 out of 2 new replicas have been updated...
+rollback	Roll back	2026-12-09T15:02:14.6511282Z Waiting for deployment "captionguard-api" rollout to finish: 1 out of 2 new replicas have been updated...
+rollback	Roll back	2026-12-09T15:02:14.6624933Z Waiting for deployment "captionguard-api" rollout to finish: 1 old replicas are pending termination...
+rollback	Roll back	2026-12-09T15:02:20.4037657Z Waiting for deployment "captionguard-api" rollout to finish: 1 old replicas are pending termination...
+rollback	Roll back	2026-12-09T15:02:22.9972439Z Waiting for deployment "captionguard-api" rollout to finish: 1 old replicas are pending termination...
+rollback	Roll back	2026-12-09T15:02:23.0082462Z deployment "captionguard-api" successfully rolled out
+rollback	Roll back	2026-12-09T15:02:23.1093265Z image: ghcr.io/akrasavcev/captionguard-api:sha-8e3c35f839ec, model-version annotation: 4
+rollback	Roll back	2026-12-09T15:02:23.1590954Z /health: {"status":"ok","model_loaded":true,"model_uri":"models:/captionguard@champion","model_version":"4","image":"ghcr.io/akrasavcev/captionguard-api:sha-b843e3388986","git_commit":"b843e338898635e788ef29a3402bbefda1a2342f"}
+rollback	Roll back	2026-12-09T15:02:23.1862001Z /predict: {"label":"ai","p_ai":0.9360543089546713,"model_version":"4","request_id":"162da8fd-57e4-48ce-bd98-e5f597bff4e2"}
+rollback	Roll back	2026-12-09T15:02:23.1925914Z SMOKE OK: model_version=4 image=ghcr.io/akrasavcev/captionguard-api:sha-b843e3388986
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-09T15:02:23.2024308Z Post job cleanup.
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.2561287Z [command]/usr/bin/git version
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.2586172Z git version 2.43.0
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.2612416Z Temporarily overriding HOME='/home/ghrunner/actions-runner/_work/_temp/32765dbd-cb26-4738-8407-dae6bc1bdd05' before making global git config changes
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.2613134Z Adding repository directory to the temporary git global config as a safe directory
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.2615939Z [command]/usr/bin/git config --global --add safe.directory /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.2637404Z Removing SSH command configuration
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.2640991Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.2664691Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.2845769Z Removing HTTP extra header
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.2848825Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.2872206Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.3049531Z Removing includeIf entries pointing to credentials config files
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.3053718Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.3073784Z includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git.path
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.3074201Z includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git/worktrees/*.path
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.3074501Z includeif.gitdir:/github/workspace/.git.path
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.3074723Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.3079267Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git.path
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.3094211Z /home/ghrunner/actions-runner/_work/_temp/git-credentials-6d59803c-1d7b-46ad-b030-20fde081a04b.config
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.3099667Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git.path \/home\/ghrunner\/actions\-runner\/_work\/_temp\/git\-credentials\-6d59803c\-1d7b\-46ad\-b030\-20fde081a04b\.config
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.3121497Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git/worktrees/*.path
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.3137540Z /home/ghrunner/actions-runner/_work/_temp/git-credentials-6d59803c-1d7b-46ad-b030-20fde081a04b.config
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.3143407Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git/worktrees/*.path \/home\/ghrunner\/actions\-runner\/_work\/_temp\/git\-credentials\-6d59803c\-1d7b\-46ad\-b030\-20fde081a04b\.config
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.3163340Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.3178547Z /github/runner_temp/git-credentials-6d59803c-1d7b-46ad-b030-20fde081a04b.config
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.3182871Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-6d59803c\-1d7b\-46ad\-b030\-20fde081a04b\.config
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.3208950Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.3224525Z /github/runner_temp/git-credentials-6d59803c-1d7b-46ad-b030-20fde081a04b.config
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.3228188Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-6d59803c\-1d7b\-46ad\-b030\-20fde081a04b\.config
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.3250212Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+rollback	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:02:23.3428710Z Removing credentials config '/home/ghrunner/actions-runner/_work/_temp/git-credentials-6d59803c-1d7b-46ad-b030-20fde081a04b.config'
+rollback	Complete job	﻿2026-12-09T15:02:23.3526143Z Cleaning up orphan processes

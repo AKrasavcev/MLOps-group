@@ -1,0 +1,7 @@
+e2e-v1 https://github.com/AKrasavcev/MLOps-group/actions/runs/48327689630
+rollback-undo https://github.com/AKrasavcev/MLOps-group/actions/runs/48331158769
+rollback-undo-back https://github.com/AKrasavcev/MLOps-group/actions/runs/48331287873
+retrain https://github.com/AKrasavcev/MLOps-group/actions/runs/48332503798
+e2e-retrained https://github.com/AKrasavcev/MLOps-group/actions/runs/48339956403
+rollback-alias https://github.com/AKrasavcev/MLOps-group/actions/runs/48340824309
+loadtest https://github.com/AKrasavcev/MLOps-group/actions/runs/48341059401
