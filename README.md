@@ -25,6 +25,39 @@ make smoke                                # 9. /health and /predict on http://lo
 exists, `make restore` after step 1 brings back the runs and the registry instead
 ([MLflow backup](#mlflow-backup-prod)). Each step is explained in the sections below.
 
+### Without access to our DVC remote
+
+The DVC remote (`pain-dvc`) and the prod tailnet are for the team only. Anyone else rebuilds the data from the
+public sources instead: every dataset is pinned to a Hugging Face revision in [data/MANIFEST.yaml](data/MANIFEST.yaml)
+and every split and sample is seeded, so `dvc repro` produces the same files.
+
+1. Make a free Hugging Face account and accept the terms of the gated
+   [LP-MusicCaps-MSD](https://huggingface.co/datasets/seungheondoh/LP-MusicCaps-MSD) dataset (drift set S2).
+   Create a read token (a fine-grained one also needs *Read access to contents of all public gated repos you can
+   access*). The other datasets need no login.
+2. Point DVC at a local folder instead of `pain-dvc`, so `dvc push` and `dvc pull` stay on your machine:
+   ```bash
+   mkdir -p ~/dvc-store
+   dvc remote add --local mine ~/dvc-store && dvc remote default --local mine   # .dvc/config.local, git-ignored
+   ```
+3. In [Running from zero](#running-from-zero), replace step 3 (`dvc pull`) with:
+   ```bash
+   export HF_TOKEN=hf_...          # your token, never in the repo
+   make data                       # download from Hugging Face + build data/processed/ and data/drift/
+   git status dvc.lock             # unchanged = your files have the same hashes as ours
+   ```
+   All other steps are the same. `make up` gives you your own MLflow at http://localhost:5000, and step 4 logs to it.
+   `make reproduce` checks that your trained model matches the committed `metrics/metrics.json` (±0.01).
+
+What does not work without the team setup:
+
+| Part | Why | What you can do |
+|---|---|---|
+| `dvc pull` / `dvc push` to `pain-dvc` | team key + tailnet | `make data` (above) |
+| Prod MLflow and Grafana URLs (`*.ts.net`) | team tailnet | your own at localhost:5000 / :3000 after `make up` |
+| CD, Rollback, Retrain, E2E, Load test workflows | need a self-hosted runner labelled `prod` with the cluster and DVC data | the same steps by hand: `make deploy`, `make rollback`, `make retrain`, `make e2e`, `make loadtest` |
+| CI | works in a fork (GitHub-hosted runners, committed fixture data, no DVC) | push to your fork; the GHCR push goes to your own account |
+
 | Document | |
 |---|---|
 | Report (≤ 4 pages) | [docs/report.pdf](docs/report.pdf) (source: [docs/report.html](docs/report.html)) |
