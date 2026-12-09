@@ -13,24 +13,25 @@ set or a catalogue. Running from zero: [Local cluster](#local-cluster-kind) (`ma
 | Model card + EU AI Act | [docs/model_card.md](docs/model_card.md) |
 | Evidence from prod (runs, logs, screenshots) | [docs/evidence/](docs/evidence/) ([runs.txt](docs/evidence/runs.txt)) |
 
-## Demo: who demos what
+## Demo: where each part is shown
 
-Live on the prod cluster (15 min + 5 min questions). Commands run on prod; workflows from GitHub Actions.
-Fallback if prod is down: the screenshots, logs and Evidently report in [docs/evidence/](docs/evidence/).
+Live on the prod machine (15 min + 5 min questions). Fallback if prod is down: the screenshots, logs and Evidently
+report in [docs/evidence/](docs/evidence/). MLflow and Grafana are reachable on the team tailnet; the API and
+Prometheus only on the prod host.
 
-| # | Step | What runs | How | Presenter |
-|---|---|---|---|---|
-| 1 | Problem and NFRs (2 min) | — | [requirements.md](docs/requirements.md) | Aidas (T3) |
-| 2 | Architecture (2 min) | the diagram matches the running cluster | [architecture.md](docs/architecture.md), `kubectl -n captionguard get pods,hpa` | Aleksej (T2) |
-| 3 | Data and training | DVC pipeline, MLflow runs and registry aliases | `dvc dag`, MLflow → Models → `captionguard` | Nikita (T1) |
-| 4 | Quality gate, green and red | `captionguard.gate`; weak model on `demo/red-gate` | `python -m captionguard.gate` (green); `git show origin/demo/red-gate:metrics/metrics.json > /tmp/weak.json && python -m captionguard.gate --metrics /tmp/weak.json` (red) | Nikita (T1) |
-| 5 | Live `/predict` | API, 2–5 pods, model `@champion` | `curl` a human and an AI caption to `localhost:8000/predict` | Aidas (T3) |
-| 6 | Monitoring | Prometheus, Grafana dashboard *CaptionGuard* | Grafana (tailnet :8443) | Aidas (T3) |
-| 7 | Drift: S2, S3, S4 | replay + Evidently CronJob → DataDrift, LowLiveAccuracy | `make replay S=s2`, `s3`, `s4`; `make drift`; runbook | Aidas (T3) |
-| 8 | Retrain with approval | `retrain.yml` → gate → `@candidate` → approve → promote | Actions → Retrain (`s4_sdd_train`); `make replay S=s4` again | Nikita (T1) |
-| 9 | Rollback | `rollback.yml` (alias back to v4) | Actions → Rollback, `method=alias` | Aleksej (T2) |
-| 10 | CI/CD, security, scaling | CI (Trivy, gitleaks), CD, HPA load test | last CI run; [loadtest results](loadtest/results/) | Aleksej (T2) |
-| 11 | Governance | model card, one traceability row | [model_card.md](docs/model_card.md) | Aidas (T3) |
+| # | Step | Where | What to show |
+|---|---|---|---|
+| 1 | Problem and NFRs (2 min) | [docs/requirements.md](docs/requirements.md) | problem, stakeholders, NFR table with KPIs |
+| 2 | Architecture (2 min) | [docs/architecture.md](docs/architecture.md); prod terminal | diagram, then `kubectl -n captionguard get pods,hpa` to show it is what runs |
+| 3 | Data and training | prod terminal; MLflow https://aigm-a.tail0d18c6.ts.net | `dvc dag`; experiment runs with params, metrics and lineage tags; Models → `captionguard` with aliases |
+| 4 | Quality gate, green and red | prod terminal | `python -m captionguard.gate` (green); `git show origin/demo/red-gate:metrics/metrics.json > /tmp/weak.json && python -m captionguard.gate --metrics /tmp/weak.json` (red) |
+| 5 | Live `/predict` | API http://localhost:8000 on prod (namespace `captionguard`) | `curl` a human and an AI caption; `/health` shows the model version and image |
+| 6 | Monitoring | Grafana https://aigm-a.tail0d18c6.ts.net:8443, dashboard *CaptionGuard* | latency, errors, throughput, live accuracy, drift share, model version |
+| 7 | Drift: S2, S3, S4 | prod terminal; Grafana; MLflow experiment `captionguard-drift` | `make replay S=s2`, `s3`, `s4` and `make drift`; alerts on the dashboard; Evidently report; [runbook](docs/runbook.md) |
+| 8 | Retrain with approval | GitHub Actions → **Retrain**; MLflow Models | run with `s4_sdd_train`, approve the `production` environment, aliases move; `make replay S=s4` again |
+| 9 | Rollback | GitHub Actions → **Rollback** | `method=alias`: back to the previous model, smoke test in the log |
+| 10 | CI/CD, security, scaling | GitHub Actions → **CI**, **CD**, **Load test**; [loadtest/results/](loadtest/results/) | Trivy and gitleaks steps, CD with gate and smoke test, HPA 2 → 5 pods |
+| 11 | Governance | [docs/model_card.md](docs/model_card.md); [traceability matrix](docs/requirements.md#4-traceability-matrix) | EU AI Act section, one NFR row from requirement to evidence |
 
 
 ## Local cluster (kind)
