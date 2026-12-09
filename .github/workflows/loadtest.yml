@@ -33,13 +33,18 @@ jobs:
         run: |
           hash=$(cat loadtest/requirements.txt requirements-train.txt | sha256sum | cut -c1-12)
           venv="$HOME/.cache/captionguard/venv-locust-$hash"
-          if [ ! -x "$venv/bin/locust" ]; then
-            rm -rf "$venv.tmp"
-            python3 -m venv "$venv.tmp"
-            "$venv.tmp/bin/pip" install -q -r loadtest/requirements.txt \
-              $(grep -E '^(pandas|pyarrow)==' requirements-train.txt)
-            mv "$venv.tmp" "$venv"
-          fi
+          # Built where it stays (a moved venv's bin/locust points to the old path); see train-env.
+          mkdir -p "$(dirname "$venv")"
+          (
+            flock 9
+            if [ ! -f "$venv/.complete" ]; then
+              rm -rf "$venv" "$venv.tmp"
+              python3 -m venv "$venv"
+              "$venv/bin/pip" install -q -r loadtest/requirements.txt \
+                $(grep -E '^(pandas|pyarrow)==' requirements-train.txt)
+              touch "$venv/.complete"
+            fi
+          ) 9>"$venv.lock"
           echo "LOCUST=$venv/bin/locust" >> "$GITHUB_ENV"
 
       - name: Load test
