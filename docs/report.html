@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CaptionGuard — MLOps project report</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 14mm 15mm;
+          @bottom-right { content: counter(page) " / " counter(pages); font: 8pt sans-serif; color: #666; } }
+  body { font: 9.6pt/1.36 "DejaVu Sans", "Liberation Sans", Arial, sans-serif; color: #111; margin: 0; }
+  h1 { font-size: 15pt; margin: 0 0 1mm; }
+  h2 { font-size: 11pt; margin: 3.2mm 0 1.2mm; border-bottom: 0.4pt solid #999; padding-bottom: 0.6mm; }
+  h3 { font-size: 9.8pt; margin: 2.2mm 0 0.8mm; }
+  p { margin: 0 0 1.6mm; }
+  ul { margin: 0 0 1.6mm; padding-left: 4.5mm; }
+  li { margin: 0 0 0.5mm; }
+  .meta { color: #444; font-size: 8.6pt; margin-bottom: 2mm; }
+  table { border-collapse: collapse; width: 100%; margin: 1mm 0 2mm; font-size: 8.4pt; line-height: 1.25; }
+  th, td { border: 0.4pt solid #aaa; padding: 0.7mm 1.3mm; vertical-align: top; text-align: left; }
+  th { background: #eef1f4; }
+  td.n { text-align: right; white-space: nowrap; }
+  .ok { color: #176b2c; font-weight: bold; }
+  .part { color: #8a5a00; font-weight: bold; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.2pt; }
+  figure { margin: 1mm 0 2mm; }
+  figcaption { font-size: 8.2pt; color: #444; }
+  svg { width: 100%; height: auto; }
+  svg text { font-family: "DejaVu Sans", Arial, sans-serif; }
+  .small { font-size: 8.4pt; }
+</style>
+</head>
+<body>
+
+<h1>CaptionGuard: a production system that flags AI-written music descriptions</h1>
+<p class="meta">MLOps course, team project · Aleksej Krasavcev, Nikita Motiejatis, Aidas Jurelevičius ·
+repository <code>github.com/AKrasavcev/MLOps-group</code>, tag <code>team-final</code> · 2026-12-09</p>
+
+<h2>1. Problem and requirements</h2>
+<p>Text-to-music models are trained on (music, caption) pairs, and LLM-written captions are leaking into these datasets
+and into music catalogues. <b>CaptionGuard</b> flags English music descriptions that are likely AI-written, so that a
+curator reviews them before they enter a training set or a catalogue. It only flags for review; it never deletes or
+penalises anything. The main harm is a <b>false accusation of a human writer</b>, so the false-positive rate on human
+text (FPR) is a release gate and is monitored live.</p>
+<p>The requirements (<code>docs/requirements.md</code>) define 10 functional requirements and 10 non-functional ones
+with KPIs; each has a test or a measurement in the traceability matrix. The KPIs that drive the design: F1(ai)
+&ge; 0.90 and &ge; a length-only baseline + 0.10 (NFR-01), FPR(human) &le; 0.05 (NFR-02), p95 latency &lt; 150 ms at 50
+requests/s (NFR-03), recovery from a killed pod in &lt; 30 s (NFR-04), autoscaling to &ge; 3 pods (NFR-05), detecting
+new human writers (scenario S4) within 500 requests (NFR-06), reproducible metrics within &plusmn; 0.01 (NFR-07),
+0 fixable HIGH/CRITICAL CVEs and no secrets in git (NFR-08), licensed data (NFR-09) and rollback in &lt; 2 min (NFR-10).</p>
+
+<h2>2. Methodology</h2>
+<h3>Data</h3>
+<p>All data is public text, pinned to a Hugging Face revision and versioned with DVC (remote over SSH on the team
+tailnet); sources and licenses are listed in <code>data/MANIFEST.yaml</code> and checked by a test.</p>
+<ul>
+<li><b>LP-MusicCaps-MC</b> (MIT) for training and testing: human = the original MusicCaps caption; AI = one of three
+LLM rewrites per clip, chosen with a fixed seed, so the classes stay balanced. Texts under 15 words are dropped (the API
+uses the same rule). The split is <b>by clip</b>: a clip has both a human and an AI caption, so a row split would leak.
+Train 5,303 texts, test 5,712, no clip overlap (checked by the gate and the data contract tests).</li>
+<li><b>Drift scenarios</b>, never trained on: S1 normal LP-MC traffic; S2 the same generator on new music
+(LP-MusicCaps-MSD, 5,000 texts); S3 a new generator (ConceptCaps, 3,215); S4 new human writers (Song Describer,
+131 held-out captions). Only the Song Describer <i>train</i> tracks may be used, and only in the S4 retrain.</li>
+</ul>
+<h3>Model and quality gate</h3>
+<p>v1 is a character 2–5-gram plus word 1–2-gram TF-IDF (200k features) with logistic regression (C = 4). The decision
+threshold is chosen on a validation split (20 %, grouped by clip) so that validation FPR(human) &le; 0.04, a buffer
+under the 0.05 gate, and it is stored inside the MLflow pyfunc, so the API never needs to know the model family. A
+length-only logistic regression is trained with every run as the baseline. The <b>quality gate</b>
+(<code>captionguard.gate</code>) stops CD and retraining unless F1(ai) &ge; 0.90, FPR(human) &le; 0.05,
+F1 &ge; baseline + 0.10 and the clip overlap is 0. A deliberately weak model (v3, 20 character features on 5 % of the
+clips, branch <code>demo/red-gate</code>) gets F1 0.28 and shows a red gate.</p>
+<h3>Engineering process</h3>
+<p>Three tracks (data + model, platform + delivery, service + observability), trunk-based development with short
+branches, one review per pull request and squash merges. Every component is code in the repository: Terraform for the
+cluster, Helm and kustomize for Kubernetes, GitHub Actions for CI/CD, DVC for the pipeline. Evidence is committed in
+<code>docs/evidence/</code> and <code>loadtest/results/</code>, or linked as CI runs.</p>
+
+<h2>3. Architecture</h2>
+<figure>
+<svg viewBox="0 0 1000 470" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+  </defs>
+  <style>
+    .grp { fill: #f6f8fa; stroke: #8a9099; stroke-width: 1.2; }
+    .ns  { fill: #ffffff; stroke: #a8b0ba; stroke-width: 1; stroke-dasharray: 4 3; }
+    .box { fill: #e8f0fb; stroke: #4a6fa5; stroke-width: 1.2; }
+    .box2 { fill: #eaf6ec; stroke: #4c8a57; stroke-width: 1.2; }
+    .box3 { fill: #fbf1e4; stroke: #b07a2f; stroke-width: 1.2; }
+    .t { font-size: 13px; fill: #111; }
+    .tb { font-size: 13px; font-weight: bold; fill: #111; }
+    .g { font-size: 13px; font-weight: bold; fill: #333; }
+    .l { font-size: 11.5px; fill: #333; }
+    .ln { stroke: #333; stroke-width: 1.3; fill: none; marker-end: url(#a); }
+    .ln2 { stroke: #333; stroke-width: 1.3; fill: none; marker-end: url(#a); marker-start: url(#a); }
+  </style>
+
+  <!-- data + training -->
+  <rect class="grp" x="8" y="50" width="235" height="250" rx="6"/>
+  <text class="g" x="18" y="70">Data + training</text>
+  <rect class="box3" x="25" y="82" width="200" height="42" rx="4"/>
+  <text class="tb" x="35" y="100">Hugging Face datasets</text>
+  <text class="t" x="35" y="117">pinned revisions</text>
+  <rect class="box3" x="25" y="146" width="200" height="72" rx="4"/>
+  <text class="tb" x="35" y="164">DVC pipeline</text>
+  <text class="t" x="35" y="181">download → prepare →</text>
+  <text class="t" x="35" y="197">reference → train →</text>
+  <text class="t" x="35" y="212">evaluate</text>
+  <rect class="box3" x="25" y="244" width="200" height="42" rx="4"/>
+  <text class="tb" x="35" y="262">DVC remote</text>
+  <text class="t" x="35" y="279">SSH, tailnet only</text>
+  <path class="ln" d="M125,124 L125,144"/>
+  <path class="ln2" d="M125,220 L125,242"/>
+
+  <!-- github -->
+  <rect class="grp" x="262" y="50" width="305" height="250" rx="6"/>
+  <text class="g" x="272" y="70">GitHub Actions</text>
+  <rect class="box" x="278" y="82" width="273" height="44" rx="4"/>
+  <text class="tb" x="288" y="100">CI (GitHub-hosted)</text>
+  <text class="t" x="288" y="117">ruff, pytest, gitleaks, Trivy, build</text>
+  <rect class="box" x="278" y="142" width="273" height="26" rx="4"/>
+  <text class="t" x="288" y="160">GHCR image  sha-&lt;git sha&gt;</text>
+  <rect class="box" x="278" y="184" width="273" height="104" rx="4"/>
+  <text class="tb" x="288" y="202">Prod runner (master only)</text>
+  <text class="t" x="288" y="219">CD: gate → register → deploy</text>
+  <text class="t" x="288" y="235">      → smoke → auto-rollback</text>
+  <text class="t" x="288" y="251">Retrain: gate → @candidate →</text>
+  <text class="t" x="288" y="267">      human approval → promote</text>
+  <text class="t" x="288" y="283">Rollback · E2E · Load test</text>
+  <path class="ln" d="M414,126 L414,140"/>
+  <path class="ln" d="M414,168 L414,182"/>
+
+  <!-- cluster -->
+  <rect class="grp" x="586" y="50" width="406" height="412" rx="6"/>
+  <text class="g" x="596" y="70">kind cluster on prod</text>
+  <rect class="ns" x="600" y="80" width="378" height="232" rx="4"/>
+  <text class="l" x="608" y="96">namespace captionguard</text>
+  <rect class="box2" x="640" y="108" width="140" height="56" rx="4"/>
+  <text class="tb" x="650" y="127">API (FastAPI)</text>
+  <text class="t" x="650" y="143">/predict /feedback</text>
+  <text class="t" x="650" y="158">HPA 2–5 pods</text>
+  <rect class="box2" x="822" y="108" width="146" height="56" rx="4"/>
+  <text class="tb" x="832" y="127">MLflow</text>
+  <text class="t" x="832" y="143">runs + registry</text>
+  <text class="t" x="832" y="158">model aliases</text>
+  <rect class="box2" x="640" y="232" width="140" height="62" rx="4"/>
+  <text class="tb" x="650" y="251">Postgres</text>
+  <text class="t" x="650" y="267">predictions, labels,</text>
+  <text class="t" x="650" y="283">drift results</text>
+  <rect class="box2" x="822" y="232" width="146" height="62" rx="4"/>
+  <text class="tb" x="832" y="251">Drift CronJob</text>
+  <text class="t" x="832" y="267">Evidently, K-S,</text>
+  <text class="t" x="832" y="283">every 2 min</text>
+  <path class="ln" d="M820,128 L782,128"/>
+  <text class="l" x="786" y="122">loads</text>
+  <path class="ln" d="M700,166 L700,230"/>
+  <text class="l" x="706" y="203">writes</text>
+  <path class="ln2" d="M782,263 L820,263"/>
+  <path class="ln" d="M895,230 L895,166"/>
+  <text class="l" x="900" y="203">report</text>
+
+  <rect class="ns" x="600" y="326" width="378" height="124" rx="4"/>
+  <text class="l" x="840" y="342">namespace monitoring</text>
+  <rect class="box" x="640" y="356" width="112" height="44" rx="4"/>
+  <text class="tb" x="650" y="374">Prometheus</text>
+  <text class="t" x="650" y="391">4 alert rules</text>
+  <rect class="box" x="768" y="356" width="104" height="44" rx="4"/>
+  <text class="tb" x="776" y="374">Grafana</text>
+  <text class="t" x="776" y="391">dashboard</text>
+  <rect class="box" x="640" y="412" width="300" height="28" rx="4"/>
+  <text class="t" x="650" y="431">Alertmanager → runbook → person</text>
+  <path class="ln" d="M752,378 L766,378"/>
+  <path class="ln" d="M696,400 L696,410"/>
+  <path class="ln" d="M620,378 L620,136 L638,136"/>
+  <text class="l" x="604" y="318" transform="rotate(-90 616 300)">scrape</text>
+
+  <!-- cross links -->
+  <path class="ln" d="M125,50 L125,30 L895,30 L895,106"/>
+  <text class="l" x="300" y="24">runs, metrics, model (team MLflow over the tailnet)</text>
+  <path class="ln" d="M553,215 L638,146"/>
+  <path class="ln" d="M553,250 L575,250 L575,40 L860,40 L860,106"/>
+  <rect class="box3" x="25" y="326" width="218" height="44" rx="4"/>
+  <text class="tb" x="35" y="344">Curator / client</text>
+  <text class="t" x="35" y="361">texts + true labels</text>
+  <path class="ln" d="M134,370 L134,452 L594,452 L594,156 L638,156"/>
+  <rect class="box3" x="290" y="326" width="250" height="44" rx="4"/>
+  <text class="tb" x="300" y="344">Team member</text>
+  <text class="t" x="300" y="361">approves a promotion</text>
+  <path class="ln" d="M415,326 L415,290"/>
+</svg>
+<figcaption>Figure 1. What runs in the demo (same as <code>docs/architecture.md</code>). The cluster is built by Terraform and Helm. Prod is one machine on the team
+tailnet; MLflow and Grafana are published only on the tailnet. Self-hosted jobs never run on pull requests.</figcaption>
+</figure>
+<p>The API loads the model by the MLflow alias <code>@champion</code> and pins that version at startup, so a promotion or
+a rollback is an alias move plus a rolling restart. Every prediction is stored in Postgres by a background writer, so
+<code>/predict</code> does not wait for the database. Curators send the true label to <code>/feedback</code>, which gives
+<b>live accuracy</b> over the last 200 labelled predictions of the served version. The drift job compares six style
+features of the last 500 texts with the training data (Kolmogorov–Smirnov, p &lt; 0.05) and stores the share of drifted
+features. Four alerts have runbook sections: HighLatency, HighErrorRate, LowLiveAccuracy (&lt; 0.85) and DataDrift
+(&gt; 50 %). Security: non-root, read-only containers, default-deny NetworkPolicies, passwords generated by Terraform
+and kept only in Kubernetes and GitHub secrets, gitleaks and Trivy in CI.</p>
+
+<h2>4. Results</h2>
+<h3>Model quality (LP-MC test split, 5,712 texts)</h3>
+<table>
+<tr><th></th><th>F1(ai)</th><th>FPR(human)</th><th>ROC-AUC</th><th>FPR 15–29 words</th><th>S2 recall</th><th>S3 recall</th><th>S4 FPR</th></tr>
+<tr><td>Length-only baseline</td><td class="n">0.659</td><td class="n">—</td><td class="n">0.690</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td>v1 (champion, MLflow v4)</td><td class="n">0.991</td><td class="n">0.017</td><td class="n">0.9997</td><td class="n">0.112</td><td class="n">0.996</td><td class="n">1.000</td><td class="n">0.695</td></tr>
+<tr><td>v1 + S4 retrain (MLflow v5)</td><td class="n">0.989</td><td class="n">0.005</td><td class="n">0.9997</td><td class="n">0.027</td><td class="n">0.878</td><td class="n">0.997</td><td class="n">0.046</td></tr>
+</table>
+<p>v1 passes every gate. It also catches a generator it never saw (S3) and new music (S2), but it flags
+<b>69.5 % of the new human writers (S4) as AI</b>: it learned the style of the LP-MC human captions rather than
+“human”. Retraining with the Song Describer train captions fixes S4 at the cost of S2 recall.</p>
+
+<h3>Operations on prod (2026-12-09, all runs linked in <code>docs/evidence/runs.txt</code>)</h3>
+<table>
+<tr><th>Requirement</th><th>How it was tested</th><th>Result</th><th></th></tr>
+<tr><td>NFR-03 latency</td><td>Load test workflow (Locust), 50 req/s for 120 s, 6,522 requests</td><td>p95 <b>130 ms</b>, p50 68 ms, 0 errors (190 ms before the background writer)</td><td class="ok">met</td></tr>
+<tr><td>NFR-05 scaling</td><td>Same run, 150 req/s for 120 s</td><td>HPA 2 → <b>5 pods</b>, 0 errors, p95 440 ms</td><td class="ok">met</td></tr>
+<tr><td>NFR-04 recovery</td><td>E2E: force-delete a pod under traffic</td><td>back to 2 ready pods in <b>9 s</b> and 11 s, 0 failed requests</td><td class="ok">met</td></tr>
+<tr><td>NFR-06 drift</td><td>E2E: replay S1, then S4 (262 labelled requests) and the drift check</td><td>v1: accuracy 0.649, <b>DataDrift + LowLiveAccuracy</b> fire 96 s after the check</td><td class="ok">met</td></tr>
+<tr><td>FR-08 retrain</td><td>Retrain workflow: train, gate, <code>@candidate</code>, approval, promote, deploy, smoke</td><td>train job 52 s, promotion 46 s after approval; then S4 accuracy <b>0.954</b>, only DataDrift fires</td><td class="ok">met</td></tr>
+<tr><td>NFR-10 rollback</td><td>Rollback workflow: image (<code>rollout undo</code>, twice) and model alias</td><td>whole job 28 s (undo), 48 s (alias); CD's automatic rollback after a failed smoke test: 72 s</td><td class="ok">met</td></tr>
+<tr><td>NFR-07 reproducibility</td><td>New training runs from the same DVC data and seed</td><td>identical metrics: v1 run (#3) = v4, and the S4 model v3 = v5</td><td class="ok">met</td></tr>
+<tr><td>NFR-08 security</td><td>CI on every PR and on master</td><td>gitleaks and Trivy green; UID 10001, read-only root FS</td><td class="ok">met</td></tr>
+<tr><td>NFR-02 per slice</td><td>FPR by text length, logged with every run</td><td>15–29-word human texts: FPR 0.112 for v1</td><td class="part">partly</td></tr>
+</table>
+<p>The demo path ends where it started: after the retrain, the alias rollback put plain v1 (MLflow v4) back as
+<code>@champion</code>, with the retrained model as <code>@previous</code>.</p>
+
+<h3>What the first real runs on prod found</h3>
+<ul>
+<li><b>Latency regression.</b> Storing every prediction synchronously raised p95 from 110 to 190 ms and broke NFR-03.
+Moving the inserts to a background thread with batched transactions brought it to 130 ms. Feedback that arrives before
+its prediction is saved is retried for up to 1 s.</li>
+<li><b>Runner environment bug.</b> The runner built Python environments in a temporary folder and renamed them, which
+breaks the absolute paths inside command scripts such as <code>dvc</code>; the first E2E run failed. Fixed by building
+in place with a completion marker and a lock.</li>
+<li><b>Missing permission.</b> The first promotion stopped with HTTP 403: the CI user could move an MLflow alias but not
+delete one. The human approval step had already happened, the old version kept serving, and granting MANAGE on the
+model (now part of the Helm setup) fixed it. A retry promoted the same trained version.</li>
+<li><b>Drift false alarms.</b> On 500 random captions from the normal test split, DataDrift fires about 26 % of the time
+(0.3 % on training captions): the test split already differs slightly in caption length. The S1–S4 replays use fixed
+samples, so the demo is repeatable, but the alert is too sensitive for real traffic.</li>
+</ul>
+
+<h2>5. Risks, governance and conclusions</h2>
+<p><b>EU AI Act.</b> Detecting AI-written music descriptions for curation is not a prohibited practice and not in Annex
+III, so the system is <b>minimal risk</b> (our reading; we are not lawyers). It would become high-risk if used for
+decisions about people, such as grading student writing, which the model card lists as out of scope. Mitigations: a
+human reviews every flag, FPR(human) is a release gate and a live alert, per-slice FPR is reported, every model version
+is traceable to code, data and metrics, and a rollback takes under 2 minutes (measured 28–72 s). The model card (11 sections) covers intended
+use, data, metrics by slice, limitations and harms.</p>
+<p><b>Conclusions.</b> The system meets its core requirements on the production cluster, and every important NFR has a
+test or a measurement with stored evidence. The scenarios show why monitoring needs both signals: drift alone (S2, S3)
+does not mean the model is wrong, while S4 is caught by live accuracy and fixed by a human-approved retrain. Running the
+whole path on prod also found four real problems that unit tests and the dev clusters could not show.</p>
+<p><b>Known gaps and next steps.</b> (1) Short human texts are still flagged too often (FPR 0.112 for 15–29 words); add a
+per-slice gate. (2) Build the drift reference from held-out data that looks like real traffic, or raise the threshold,
+to cut false DataDrift alarms. (3) After an S4 retrain, DataDrift keeps firing because the reference is not updated with
+the new training data. (4) Lineage: MLflow v4 was trained from a working copy with uncommitted changes
+(<code>git_commit</code> ends in <code>-dirty</code>); training should refuse a dirty tree. (5) Alertmanager was
+restarting on prod during the runs; alerts still fired in Prometheus and Grafana.</p>
+
+</body>
+</html>

@@ -20,6 +20,7 @@ flowchart LR
     CD["CD (prod runner): gate → register<br/>→ deploy → smoke → auto-rollback"]
     RT["Retrain (prod runner): train → gate<br/>→ @candidate → approval → promote"]
     RB[Rollback: alias / undo]
+    TST["E2E, Load test (manual, prod runner)"]
   end
   CI -->|image sha-&lt;12&gt;| GHCR[(GHCR)]
   CI -->|green on master| CD
@@ -72,7 +73,7 @@ The retrain is started by a person (or `repository_dispatch`) after an alert, no
 | Data pipeline | `dvc.yaml`, `src/captionguard/data/` | Download at pinned revisions; split by clip; one AI caption per clip; ≥ 15 words; drift sets S1–S4; data contract checks |
 | Training | `src/captionguard/train.py`, `models/`, `evaluate.py` | Baseline + TF-IDF model as MLflow pyfunc; threshold on validation; sliced metrics → `metrics/metrics.json` |
 | Gate and registry | `gate.py`, `register.py` | Four gates; register version; aliases `@candidate`, `@champion`, `@previous` |
-| API | `src/captionguard/api/`, `docker/Dockerfile.api`, `k8s/api/` | FastAPI; loads `@champion` at startup and pins that version; stores predictions and feedback in Postgres; Prometheus metrics. Non-root, read-only root FS, HPA on CPU (2–5 pods), RollingUpdate with `maxUnavailable: 0` |
+| API | `src/captionguard/api/`, `docker/Dockerfile.api`, `k8s/api/` | FastAPI; loads `@champion` at startup and pins that version; stores predictions (in the background) and feedback in Postgres; Prometheus metrics. Non-root, read-only root FS, HPA on CPU (2–5 pods), RollingUpdate with `maxUnavailable: 0` |
 | Monitoring | `k8s/api/servicemonitor.yaml`, `alerts.yaml`, `dashboard.json` | Scrape `/metrics`; 4 alerts (HighLatency, HighErrorRate, LowLiveAccuracy, DataDrift); Grafana dashboard *CaptionGuard* |
 | Drift | `src/captionguard/monitoring/`, `k8s/api/drift-cronjob.yaml` | 6 style features of the last 500 texts vs `reference.csv` (LP-MC train); drift share to Postgres (shown on `/metrics`), report to MLflow. `make replay S=s1…s4` sends scenarios with true labels |
 | Load test | `loadtest/` | Locust: 50 RPS for NFR-03, 150 RPS for HPA; results in `loadtest/results/` |
@@ -91,8 +92,8 @@ The retrain is started by a person (or `repository_dispatch`) after an alert, no
    alias back and `rollout undo`.
 
 **Serve.** `POST /predict` → model → response with `request_id` and `model_version`; the text, label and `p_ai` go to
-the `predictions` table. Curators send `POST /feedback`; live accuracy = last 200 labelled predictions of the served
-version.
+the `predictions` table, saved in batches by a background thread so `/predict` never waits for Postgres. Curators
+send `POST /feedback`; live accuracy = last 200 labelled predictions of the served version.
 
 **Monitor.** Prometheus scrapes the API every 15 s; the drift CronJob runs every 2 minutes. Alerts → runbook.
 

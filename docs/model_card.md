@@ -73,7 +73,8 @@ Primary metrics: F1 of the `ai` class, **false-positive rate on human text** (FP
 Quality gate (CD and retrain stop if any fails): F1(ai) ≥ 0.90, FPR(human) ≤ 0.05, F1 ≥ baseline + 0.10, no clip
 overlap. v1 passes. The v1 metrics were reproduced exactly by a fresh training run (NFR-07).
 
-MLflow runs: v1 `4a0f5344…` (same metrics as `b2e6f1a2…`), v1 + S4 `d30baf73…`.
+MLflow runs: v1 `4a0f5344…` (registered v4, same metrics as `b2e6f1a2…`), v1 + S4 `d30baf73…` (v3) and `1e351cf7…`
+(v5, the prod retrain of 2026-12-09, same metrics as v3).
 
 ## 7. Limitations
 
@@ -119,7 +120,7 @@ MLflow runs: v1 `4a0f5344…` (same metrics as `b2e6f1a2…`), v1 + S4 `d30baf73
 |---|---|---|---|
 | baseline | #3 | Logistic regression on word count only | Trained with every run, reference for the gate |
 | v1 | #3, re-run in #15 | TF-IDF + logistic regression on LP-MC | Champion; the re-run gave identical metrics |
-| v1 + S4 | #7 | v1 + Song Describer train tracks | Passes the gate; the model the S4 retrain promotes |
+| v1 + S4 | #7 | v1 + Song Describer train tracks | Passes the gate. Promoted on prod by the retrain workflow on 2026-12-09 (MLflow v5), then rolled back to v4 so the demo starts from v1 |
 | v3 (weak) | branch `demo/red-gate` | 20 character features, 5 % of the clips | Shows a red gate; never registered |
 | v2 (transformer) | — | DistilBERT / MiniLM | Not built (optional) |
 

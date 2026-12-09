@@ -1,0 +1,9 @@
+### Quality gate: FAILED
+
+| result | gate | value | limit |
+|---|---|---|---|
+| FAIL | `f1_ai` | 0.2756 | >= 0.9 |
+| PASS | `fpr_human` | 0.0312 | <= 0.05 |
+| FAIL | `f1_ai - baseline_f1` | -0.3834 | >= 0.1 |
+| PASS | `ytid_overlap` | 0.0000 | <= 0 |
+

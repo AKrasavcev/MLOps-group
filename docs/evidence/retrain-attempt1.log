@@ -1,0 +1,768 @@
+Retrain, gate, register @candidate	Set up job	﻿2026-12-09T15:08:27.2028727Z Current runner version: '2.338.2'
+Retrain, gate, register @candidate	Set up job	2026-12-09T15:08:27.2033387Z Runner name: 'DESKTOP-65JLETA-prod'
+Retrain, gate, register @candidate	Set up job	2026-12-09T15:08:27.2033878Z Runner group name: 'Default'
+Retrain, gate, register @candidate	Set up job	2026-12-09T15:08:27.2034494Z Machine name: 'DESKTOP-65JLETA'
+Retrain, gate, register @candidate	Set up job	2026-12-09T15:08:27.2036086Z ##[group]GITHUB_TOKEN Permissions
+Retrain, gate, register @candidate	Set up job	2026-12-09T15:08:27.2037692Z Contents: read
+Retrain, gate, register @candidate	Set up job	2026-12-09T15:08:27.2038128Z Metadata: read
+Retrain, gate, register @candidate	Set up job	2026-12-09T15:08:27.2038469Z ##[endgroup]
+Retrain, gate, register @candidate	Set up job	2026-12-09T15:08:27.2039778Z Secret source: Actions
+Retrain, gate, register @candidate	Set up job	2026-12-09T15:08:27.2040360Z Cache mode: write
+Retrain, gate, register @candidate	Set up job	2026-12-09T15:08:27.2040790Z Prepare workflow directory
+Retrain, gate, register @candidate	Set up job	2026-12-09T15:08:27.2416882Z Prepare all required actions
+Retrain, gate, register @candidate	Set up job	2026-12-09T15:08:27.2457225Z Getting action download info
+Retrain, gate, register @candidate	Set up job	2026-12-09T15:08:27.8669808Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Retrain, gate, register @candidate	Set up job	2026-12-09T15:08:28.7255946Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Retrain, gate, register @candidate	Set up job	2026-12-09T15:08:29.4075555Z Complete job name: Retrain, gate, register @candidate
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-09T15:08:29.4694041Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.4694490Z with:
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.4694661Z   repository: AKrasavcev/MLOps-group
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.4696233Z   token: ***
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.4696390Z   ssh-strict: true
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.4696542Z   ssh-user: git
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.4696703Z   persist-credentials: true
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.4696872Z   clean: true
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.4697033Z   sparse-checkout-cone-mode: true
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.4697247Z   fetch-depth: 1
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.4697400Z   fetch-tags: false
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.4697555Z   show-progress: true
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.4697720Z   lfs: false
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.4697874Z   submodules: false
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.4698037Z   set-safe-directory: true
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.4698238Z   allow-unsafe-pr-checkout: false
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.4698499Z env:
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.4698643Z   EXTRA_SETS: s4_sdd_train
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.4698830Z   REASON: LowLiveAccuracy
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.4698984Z ##[endgroup]
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5298061Z Syncing repository: AKrasavcev/MLOps-group
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5299230Z ##[group]Getting Git version info
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5299576Z Working directory is '/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group'
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5300067Z [command]/usr/bin/git version
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5301950Z git version 2.43.0
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5316456Z ##[endgroup]
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5328002Z Temporarily overriding HOME='/home/ghrunner/actions-runner/_work/_temp/8465d28e-16b5-4252-bf00-c93f92146875' before making global git config changes
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5328570Z Adding repository directory to the temporary git global config as a safe directory
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5330863Z [command]/usr/bin/git config --global --add safe.directory /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5354705Z [command]/usr/bin/git config --local --get remote.origin.url
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5370057Z https://github.com/AKrasavcev/MLOps-group
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5378539Z ##[group]Removing previously created refs, to avoid conflicts
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5380880Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5397027Z refs/heads/master
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5401899Z [command]/usr/bin/git checkout --detach
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5430223Z HEAD is now at b843e33 Build runner venvs in place: a moved venv breaks bin/dvc (#18)
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5459325Z [command]/usr/bin/git branch --delete --force master
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5482565Z Deleted branch master (was b843e33).
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5505176Z ##[endgroup]
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5507363Z [command]/usr/bin/git submodule status
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5690694Z ##[group]Cleaning the repository
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5693607Z [command]/usr/bin/git clean -ffdx
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5718875Z [command]/usr/bin/git reset --hard HEAD
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5748465Z HEAD is now at b843e33 Build runner venvs in place: a moved venv breaks bin/dvc (#18)
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5752444Z ##[endgroup]
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5752966Z ##[group]Disabling automatic garbage collection
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5755441Z [command]/usr/bin/git config --local gc.auto 0
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5774627Z ##[endgroup]
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5775009Z ##[group]Setting up auth
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5775256Z Removing SSH command configuration
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5777919Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5798768Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5973066Z Removing HTTP extra header
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5976058Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.5998617Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.6167522Z Removing includeIf entries pointing to credentials config files
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.6169975Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.6194552Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.6371929Z [command]/usr/bin/git config --file /home/ghrunner/actions-runner/_work/_temp/git-credentials-c798d97c-a535-4635-b126-d775204602ed.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.6400075Z [command]/usr/bin/git config --local includeIf.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git.path /home/ghrunner/actions-runner/_work/_temp/git-credentials-c798d97c-a535-4635-b126-d775204602ed.config
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.6421302Z [command]/usr/bin/git config --local includeIf.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git/worktrees/*.path /home/ghrunner/actions-runner/_work/_temp/git-credentials-c798d97c-a535-4635-b126-d775204602ed.config
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.6441145Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-c798d97c-a535-4635-b126-d775204602ed.config
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.6461365Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-c798d97c-a535-4635-b126-d775204602ed.config
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.6481070Z ##[endgroup]
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.6481387Z ##[group]Fetching the repository
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:29.6484517Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b843e338898635e788ef29a3402bbefda1a2342f:refs/remotes/origin/master
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:30.1482863Z [command]/usr/bin/git branch --list --remote origin/master
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:30.1501542Z   origin/master
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:30.1506702Z [command]/usr/bin/git rev-parse refs/remotes/origin/master
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:30.1522889Z b843e338898635e788ef29a3402bbefda1a2342f
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:30.1526553Z ##[endgroup]
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:30.1526926Z ##[group]Determining the checkout info
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:30.1527274Z ##[endgroup]
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:30.1528666Z [command]/usr/bin/git sparse-checkout disable
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:30.1555559Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:30.1575315Z ##[group]Checking out the ref
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:30.1576647Z [command]/usr/bin/git checkout --progress --force -B master refs/remotes/origin/master
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:30.1611126Z Switched to a new branch 'master'
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:30.1611459Z branch 'master' set up to track 'origin/master'.
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:30.1615369Z ##[endgroup]
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:30.1642858Z [command]/usr/bin/git log -1 --format=%H
+Retrain, gate, register @candidate	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:08:30.1661459Z b843e338898635e788ef29a3402bbefda1a2342f
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	﻿2026-12-09T15:08:30.1823694Z Prepare all required actions
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.1846856Z ##[group]Run ./.github/actions/runner-env
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.1847071Z env:
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.1847217Z   EXTRA_SETS: s4_sdd_train
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.1847508Z   REASON: LowLiveAccuracy
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.1847681Z ##[endgroup]
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.1930691Z ##[start-action display=kubeconfig + cluster;id=__self.__run]
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.1956006Z ##[group]Run if ! kind get clusters 2>/dev/null | grep -qx captionguard; then
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.1956422Z ^[[36;1mif ! kind get clusters 2>/dev/null | grep -qx captionguard; then^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.1956779Z ^[[36;1m  echo "::error::kind cluster 'captionguard' is not running on prod (run 'make up' there)"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.1957069Z ^[[36;1m  exit 1^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.1957210Z ^[[36;1mfi^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.1957359Z ^[[36;1mkc="$RUNNER_TEMP/kubeconfig"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.1957570Z ^[[36;1mkind get kubeconfig --name captionguard > "$kc"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.1957797Z ^[[36;1mecho "KUBECONFIG=$kc" >> "$GITHUB_ENV"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.1958083Z ^[[36;1mKUBECONFIG="$kc" kubectl -n captionguard get deploy^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.1974437Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.1974681Z env:
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.1974823Z   EXTRA_SETS: s4_sdd_train
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.1974992Z   REASON: LowLiveAccuracy
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.1975156Z ##[endgroup]
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.5014593Z NAME               READY   UP-TO-DATE   AVAILABLE   AGE
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.5015095Z captionguard-api   2/2     2            2           3d1h
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.5015331Z mlflow             1/1     1            1           3d2h
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.5015546Z postgres           1/1     1            1           3d2h
+Retrain, gate, register @candidate	Run ./.github/actions/runner-env	2026-12-09T15:08:30.5032672Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=310]
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	﻿2026-12-09T15:08:30.5062790Z Prepare all required actions
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5089876Z ##[group]Run ./.github/actions/registry-env
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5090109Z env:
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5090257Z   EXTRA_SETS: s4_sdd_train
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5090422Z   REASON: LowLiveAccuracy
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5090728Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5091006Z ##[endgroup]
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5093765Z ##[start-action display=Python venv for the registry;id=__self_2.__run]
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5104787Z ##[group]Run pins=$(grep -hE '^(mlflow-skinny|pyyaml)==' requirements-api.txt requirements-train.txt | sort -u)
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5105254Z ^[[36;1mpins=$(grep -hE '^(mlflow-skinny|pyyaml)==' requirements-api.txt requirements-train.txt | sort -u)^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5105664Z ^[[36;1mvenv="$HOME/.cache/captionguard/venv-registry-$(echo "$pins" | sha256sum | cut -c1-12)"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5105957Z ^[[36;1mif [ ! -x "$venv/bin/python" ]; then^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5106249Z ^[[36;1m  # Build in a temp dir and move it in place, so a failed pip install never leaves a half-made venv.^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5106570Z ^[[36;1m  rm -rf "$venv.tmp"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5106751Z ^[[36;1m  python3 -m venv "$venv.tmp"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5106950Z ^[[36;1m  "$venv.tmp/bin/pip" install -q $pins^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5107145Z ^[[36;1m  mv "$venv.tmp" "$venv"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5107307Z ^[[36;1mfi^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5107475Z ^[[36;1mecho "PYTHON=$venv/bin/python" >> "$GITHUB_ENV"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5107734Z ^[[36;1mecho "PYTHONPATH=$GITHUB_WORKSPACE/src" >> "$GITHUB_ENV"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5107983Z ^[[36;1mecho "MLFLOW_DISABLE_AGENT_HINT=1" >> "$GITHUB_ENV"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5121824Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5122170Z env:
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5122333Z   EXTRA_SETS: s4_sdd_train
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5122508Z   REASON: LowLiveAccuracy
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5122730Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5122966Z ##[endgroup]
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5194017Z ##[end-action id=__self_2.__run;outcome=success;conclusion=success;duration_ms=9]
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5196181Z ##[start-action display=MLflow login (mlops-ci);id=__self_2.__run_2]
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5208520Z ##[group]Run eval "$(bash scripts/mlflow-env.sh)"
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5208782Z ^[[36;1meval "$(bash scripts/mlflow-env.sh)"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5208999Z ^[[36;1mecho "::add-mask::$MLFLOW_TRACKING_PASSWORD"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5209205Z ^[[36;1m{^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5209385Z ^[[36;1m  echo "MLFLOW_TRACKING_URI=$MLFLOW_TRACKING_URI"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5209637Z ^[[36;1m  echo "MLFLOW_TRACKING_USERNAME=$MLFLOW_TRACKING_USERNAME"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5209907Z ^[[36;1m  echo "MLFLOW_TRACKING_PASSWORD=$MLFLOW_TRACKING_PASSWORD"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5210132Z ^[[36;1m} >> "$GITHUB_ENV"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5223349Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5223583Z env:
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5223732Z   EXTRA_SETS: s4_sdd_train
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5223917Z   REASON: LowLiveAccuracy
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5224135Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5224450Z   PYTHON: /home/ghrunner/.cache/captionguard/venv-registry-72b28c590654/bin/python
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5224771Z   PYTHONPATH: /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5225034Z   MLFLOW_DISABLE_AGENT_HINT: 1
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.5225204Z ##[endgroup]
+Retrain, gate, register @candidate	Run ./.github/actions/registry-env	2026-12-09T15:08:30.7291480Z ##[end-action id=__self_2.__run_2;outcome=success;conclusion=success;duration_ms=209]
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	﻿2026-12-09T15:08:30.7316146Z Prepare all required actions
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7339717Z ##[group]Run ./.github/actions/train-env
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7339927Z env:
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7340072Z   EXTRA_SETS: s4_sdd_train
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7340240Z   REASON: LowLiveAccuracy
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7340453Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7340767Z   PYTHON: /home/ghrunner/.cache/captionguard/venv-registry-72b28c590654/bin/python
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7341111Z   PYTHONPATH: /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7341376Z   MLFLOW_DISABLE_AGENT_HINT: 1
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7341600Z   MLFLOW_TRACKING_URI: http://localhost:5000
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7341815Z   MLFLOW_TRACKING_USERNAME: mlops-ci
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7342153Z   MLFLOW_TRACKING_PASSWORD: ***
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7342324Z ##[endgroup]
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7344828Z ##[start-action display=Python venv for training;id=__self_3.__run]
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7357311Z ##[group]Run hash=$(cat requirements-dev.txt requirements-train.txt | sha256sum | cut -c1-12)
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7357765Z ^[[36;1mhash=$(cat requirements-dev.txt requirements-train.txt | sha256sum | cut -c1-12)^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7358088Z ^[[36;1mvenv="$HOME/.cache/captionguard/venv-train-$hash"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7358447Z ^[[36;1m# Built where it stays: a venv cannot be moved, because its scripts (bin/dvc, bin/pytest) hard-code its path.^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7358899Z ^[[36;1m# .complete is written last, so a failed pip install is rebuilt next time; flock: one job builds at a time.^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7359218Z ^[[36;1mmkdir -p "$(dirname "$venv")"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7359402Z ^[[36;1m(^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7359552Z ^[[36;1m  flock 9^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7359720Z ^[[36;1m  if [ ! -f "$venv/.complete" ]; then^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7359929Z ^[[36;1m    rm -rf "$venv" "$venv.tmp"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7360117Z ^[[36;1m    python3 -m venv "$venv"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7360335Z ^[[36;1m    "$venv/bin/pip" install -q -r requirements-dev.txt^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7360561Z ^[[36;1m    touch "$venv/.complete"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7360746Z ^[[36;1m  fi^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7360896Z ^[[36;1m) 9>"$venv.lock"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7361076Z ^[[36;1mecho "$venv/bin" >> "$GITHUB_PATH"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7361296Z ^[[36;1mecho "PYTHON=$venv/bin/python" >> "$GITHUB_ENV"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7361547Z ^[[36;1mecho "PYTHONPATH=$GITHUB_WORKSPACE/src" >> "$GITHUB_ENV"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7361812Z ^[[36;1mecho "MLFLOW_DISABLE_AGENT_HINT=1" >> "$GITHUB_ENV"^[[0m
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7374727Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7374964Z env:
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7375113Z   EXTRA_SETS: s4_sdd_train
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7375349Z   REASON: LowLiveAccuracy
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7375574Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7376002Z   PYTHON: /home/ghrunner/.cache/captionguard/venv-registry-72b28c590654/bin/python
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7376622Z   PYTHONPATH: /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7376916Z   MLFLOW_DISABLE_AGENT_HINT: 1
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7377136Z   MLFLOW_TRACKING_URI: http://localhost:5000
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7377367Z   MLFLOW_TRACKING_USERNAME: mlops-ci
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7377657Z   MLFLOW_TRACKING_PASSWORD: ***
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7377824Z ##[endgroup]
+Retrain, gate, register @candidate	Run ./.github/actions/train-env	2026-12-09T15:08:30.7460734Z ##[end-action id=__self_3.__run;outcome=success;conclusion=success;duration_ms=11]
+Retrain, gate, register @candidate	Validate inputs	﻿2026-12-09T15:08:30.7481009Z ##[group]Run case "$EXTRA_SETS" in
+Retrain, gate, register @candidate	Validate inputs	2026-12-09T15:08:30.7481259Z ^[[36;1mcase "$EXTRA_SETS" in^[[0m
+Retrain, gate, register @candidate	Validate inputs	2026-12-09T15:08:30.7481483Z ^[[36;1m  s4_sdd_train) echo "SETS=s4_sdd_train" >> "$GITHUB_ENV" ;;^[[0m
+Retrain, gate, register @candidate	Validate inputs	2026-12-09T15:08:30.7481738Z ^[[36;1m  none)         echo "SETS=" >> "$GITHUB_ENV" ;;^[[0m
+Retrain, gate, register @candidate	Validate inputs	2026-12-09T15:08:30.7482088Z ^[[36;1m  *) echo "::error::extra_sets must be s4_sdd_train or none (only s4_sdd_train may be trained on)"; exit 1 ;;^[[0m
+Retrain, gate, register @candidate	Validate inputs	2026-12-09T15:08:30.7482388Z ^[[36;1mesac^[[0m
+Retrain, gate, register @candidate	Validate inputs	2026-12-09T15:08:30.7497611Z shell: /usr/bin/bash -e {0}
+Retrain, gate, register @candidate	Validate inputs	2026-12-09T15:08:30.7497811Z env:
+Retrain, gate, register @candidate	Validate inputs	2026-12-09T15:08:30.7497963Z   EXTRA_SETS: s4_sdd_train
+Retrain, gate, register @candidate	Validate inputs	2026-12-09T15:08:30.7498155Z   REASON: LowLiveAccuracy
+Retrain, gate, register @candidate	Validate inputs	2026-12-09T15:08:30.7498392Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Retrain, gate, register @candidate	Validate inputs	2026-12-09T15:08:30.7498703Z   PYTHON: /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/bin/python
+Retrain, gate, register @candidate	Validate inputs	2026-12-09T15:08:30.7499021Z   PYTHONPATH: /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src
+Retrain, gate, register @candidate	Validate inputs	2026-12-09T15:08:30.7499310Z   MLFLOW_DISABLE_AGENT_HINT: 1
+Retrain, gate, register @candidate	Validate inputs	2026-12-09T15:08:30.7499533Z   MLFLOW_TRACKING_URI: http://localhost:5000
+Retrain, gate, register @candidate	Validate inputs	2026-12-09T15:08:30.7499737Z   MLFLOW_TRACKING_USERNAME: mlops-ci
+Retrain, gate, register @candidate	Validate inputs	2026-12-09T15:08:30.7500057Z   MLFLOW_TRACKING_PASSWORD: ***
+Retrain, gate, register @candidate	Validate inputs	2026-12-09T15:08:30.7500232Z ##[endgroup]
+Retrain, gate, register @candidate	dvc pull (processed + drift data)	﻿2026-12-09T15:08:30.7550066Z ##[group]Run dvc pull prepare prepare_drift
+Retrain, gate, register @candidate	dvc pull (processed + drift data)	2026-12-09T15:08:30.7550317Z ^[[36;1mdvc pull prepare prepare_drift^[[0m
+Retrain, gate, register @candidate	dvc pull (processed + drift data)	2026-12-09T15:08:30.7562775Z shell: /usr/bin/bash -e {0}
+Retrain, gate, register @candidate	dvc pull (processed + drift data)	2026-12-09T15:08:30.7562978Z env:
+Retrain, gate, register @candidate	dvc pull (processed + drift data)	2026-12-09T15:08:30.7563128Z   EXTRA_SETS: s4_sdd_train
+Retrain, gate, register @candidate	dvc pull (processed + drift data)	2026-12-09T15:08:30.7563397Z   REASON: LowLiveAccuracy
+Retrain, gate, register @candidate	dvc pull (processed + drift data)	2026-12-09T15:08:30.7563668Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Retrain, gate, register @candidate	dvc pull (processed + drift data)	2026-12-09T15:08:30.7563999Z   PYTHON: /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/bin/python
+Retrain, gate, register @candidate	dvc pull (processed + drift data)	2026-12-09T15:08:30.7564348Z   PYTHONPATH: /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src
+Retrain, gate, register @candidate	dvc pull (processed + drift data)	2026-12-09T15:08:30.7564609Z   MLFLOW_DISABLE_AGENT_HINT: 1
+Retrain, gate, register @candidate	dvc pull (processed + drift data)	2026-12-09T15:08:30.7564820Z   MLFLOW_TRACKING_URI: http://localhost:5000
+Retrain, gate, register @candidate	dvc pull (processed + drift data)	2026-12-09T15:08:30.7565035Z   MLFLOW_TRACKING_USERNAME: mlops-ci
+Retrain, gate, register @candidate	dvc pull (processed + drift data)	2026-12-09T15:08:30.7565348Z   MLFLOW_TRACKING_PASSWORD: ***
+Retrain, gate, register @candidate	dvc pull (processed + drift data)	2026-12-09T15:08:30.7565517Z   SETS: s4_sdd_train
+Retrain, gate, register @candidate	dvc pull (processed + drift data)	2026-12-09T15:08:30.7565669Z ##[endgroup]
+Retrain, gate, register @candidate	dvc pull (processed + drift data)	2026-12-09T15:08:31.8831293Z A       data/drift/
+Retrain, gate, register @candidate	dvc pull (processed + drift data)	2026-12-09T15:08:31.8832511Z A       data/processed/
+Retrain, gate, register @candidate	dvc pull (processed + drift data)	2026-12-09T15:08:31.8839927Z 8 files fetched and 7 files added
+Retrain, gate, register @candidate	Train + evaluate	﻿2026-12-09T15:08:32.0000007Z ##[group]Run python -m captionguard.params_edit $SETS
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:32.0000334Z ^[[36;1mpython -m captionguard.params_edit $SETS^[[0m
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:32.0000564Z ^[[36;1mdvc repro -f -s train^[[0m
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:32.0000720Z ^[[36;1mdvc repro -f -s evaluate^[[0m
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:32.0013855Z shell: /usr/bin/bash -e {0}
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:32.0014043Z env:
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:32.0014174Z   EXTRA_SETS: s4_sdd_train
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:32.0014327Z   REASON: LowLiveAccuracy
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:32.0014530Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:32.0014978Z   PYTHON: /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/bin/python
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:32.0015273Z   PYTHONPATH: /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:32.0015511Z   MLFLOW_DISABLE_AGENT_HINT: 1
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:32.0015731Z   MLFLOW_TRACKING_URI: http://localhost:5000
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:32.0015924Z   MLFLOW_TRACKING_USERNAME: mlops-ci
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:32.0016327Z   MLFLOW_TRACKING_PASSWORD: ***
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:32.0016519Z   SETS: s4_sdd_train
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:32.0016653Z ##[endgroup]
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:32.0291478Z train.extra_sets = ['s4_sdd_train']
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:32.2580678Z Running stage 'train':
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:32.2581033Z > python -m captionguard.train
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:33.4750348Z /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/lib/python3.12/site-packages/mlflow/pyfunc/utils/data_validation.py:187: UserWarning: ^[[33mAdd type hints to the `predict` method to enable data validation and automatic signature inference during model logging. Check https://mlflow.org/docs/latest/model/python_model.html#type-hint-usage-in-pythonmodel for more details.^[[0m
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:33.4751492Z   color_warning(
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:34.2249947Z /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/lib/python3.12/site-packages/mlflow/data/dataset_source_registry.py:148: UserWarning: The specified dataset source can be interpreted in multiple ways: LocalArtifactDatasetSource, LocalArtifactDatasetSource. MLflow will assume that this is a LocalArtifactDatasetSource source.
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:34.2251403Z   return _dataset_source_registry.resolve(
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:34.2543307Z /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/lib/python3.12/site-packages/mlflow/types/utils.py:440: UserWarning: Hint: Inferred schema contains integer column(s). Integer columns in Python cannot represent missing values. If your input data contains missing values at inference time, it will be encoded as floats and will cause a schema enforcement error. The best way to avoid this problem is to infer the model schema based on a realistic data sample (training dataset) that includes missing values. Alternatively, you can declare integer columns as doubles (float64) whenever these columns may have missing values. See `Handling Integers With Missing Values <https://www.mlflow.org/docs/latest/models.html#handling-integers-with-missing-values>`_ for more details.
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:34.2546466Z   warnings.warn(
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:34.4655424Z /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/lib/python3.12/site-packages/mlflow/data/dataset_source_registry.py:148: UserWarning: The specified dataset source can be interpreted in multiple ways: LocalArtifactDatasetSource, LocalArtifactDatasetSource. MLflow will assume that this is a LocalArtifactDatasetSource source.
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:34.4657077Z   return _dataset_source_registry.resolve(
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:34.4732586Z /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/lib/python3.12/site-packages/mlflow/types/utils.py:440: UserWarning: Hint: Inferred schema contains integer column(s). Integer columns in Python cannot represent missing values. If your input data contains missing values at inference time, it will be encoded as floats and will cause a schema enforcement error. The best way to avoid this problem is to infer the model schema based on a realistic data sample (training dataset) that includes missing values. Alternatively, you can declare integer columns as doubles (float64) whenever these columns may have missing values. See `Handling Integers With Missing Values <https://www.mlflow.org/docs/latest/models.html#handling-integers-with-missing-values>`_ for more details.
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:34.4735288Z   warnings.warn(
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:34.7278761Z /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/lib/python3.12/site-packages/mlflow/data/dataset_source_registry.py:148: UserWarning: The specified dataset source can be interpreted in multiple ways: LocalArtifactDatasetSource, LocalArtifactDatasetSource. MLflow will assume that this is a LocalArtifactDatasetSource source.
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:34.7279999Z   return _dataset_source_registry.resolve(
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:34.7611375Z /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/lib/python3.12/site-packages/mlflow/types/utils.py:440: UserWarning: Hint: Inferred schema contains integer column(s). Integer columns in Python cannot represent missing values. If your input data contains missing values at inference time, it will be encoded as floats and will cause a schema enforcement error. The best way to avoid this problem is to infer the model schema based on a realistic data sample (training dataset) that includes missing values. Alternatively, you can declare integer columns as doubles (float64) whenever these columns may have missing values. See `Handling Integers With Missing Values <https://www.mlflow.org/docs/latest/models.html#handling-integers-with-missing-values>`_ for more details.
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:34.7612950Z   warnings.warn(
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:36.0738995Z 2026/12/09 17:08:36 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:36.0761644Z 2026/12/09 17:08:36 INFO mlflow.pyfunc: Validating input example against model signature
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:40.9838431Z 2026/12/09 17:08:40 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:40.9859106Z 2026/12/09 17:08:40 INFO mlflow.pyfunc: Validating input example against model signature
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:45.0717640Z 2026/12/09 17:08:45 WARNING mlflow.pyfunc: Passing a Python object as `python_model` causes it to be serialized using CloudPickle, it requires exercising caution as Python object serialization mechanisms may execute arbitrary code during deserialization.Consider using a file path (str or Path) instead. See https://mlflow.org/docs/latest/ml/model/models-from-code/ for details.
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:45.0734807Z 2026/12/09 17:08:45 INFO mlflow.pyfunc: Validating input example against model signature
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.3179491Z training rows: fit=4677 val=1171 (extra_sets=['s4_sdd_train'])
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.3180438Z 🏃 View run baseline-length at: http://localhost:5000/#/experiments/1/runs/c9c2ac5571ec4f559f2ead7fc726a0ca
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.3180962Z 🧪 View experiment at: http://localhost:5000/#/experiments/1
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.3181433Z 🏃 View run tfidf at: http://localhost:5000/#/experiments/1/runs/1e351cf77d0d48c39909743d0b725621
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.3181835Z 🧪 View experiment at: http://localhost:5000/#/experiments/1
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.3182117Z {
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.3182299Z   "run_id": "1e351cf77d0d48c39909743d0b725621",
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.3182562Z   "baseline_run_id": "c9c2ac5571ec4f559f2ead7fc726a0ca",
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.3182844Z   "model_uri": "models:/m-aed49e7bed604b69939a462f5a122381",
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.3183087Z   "model_type": "tfidf",
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.3183268Z   "threshold": 0.570719,
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.3183467Z   "baseline_threshold": 0.238555,
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.3184098Z   "tracking_uri": "http://localhost:5000"
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.3184306Z }
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.6705517Z Updating lock file 'dvc.lock'
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.6813295Z 
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.6813543Z To track the changes with git, run:
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.6813733Z 
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.6813814Z 	git add dvc.lock
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.6813919Z 
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.6813992Z To enable auto staging, run:
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.6814112Z 
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.6814190Z 	dvc config core.autostage true
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.6856810Z Use `dvc push` to send your updates to remote storage.
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.9987076Z Running stage 'evaluate':
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:49.9987341Z > python -m captionguard.evaluate
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:51.2019468Z /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/lib/python3.12/site-packages/mlflow/pyfunc/utils/data_validation.py:187: UserWarning: ^[[33mAdd type hints to the `predict` method to enable data validation and automatic signature inference during model logging. Check https://mlflow.org/docs/latest/model/python_model.html#type-hint-usage-in-pythonmodel for more details.^[[0m
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:51.2021043Z   color_warning(
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:55.7120485Z {"f1_ai": 0.988558, "fpr_human": 0.005256, "roc_auc": 0.999658, "baseline_f1": 0.666667, "ytid_overlap": 0}
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:55.7121501Z 🏃 View run tfidf at: http://localhost:5000/#/experiments/1/runs/1e351cf77d0d48c39909743d0b725621
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:55.7122010Z 🧪 View experiment at: http://localhost:5000/#/experiments/1
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:56.0385246Z Updating lock file 'dvc.lock'
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:56.0499978Z 
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:56.0500541Z To track the changes with git, run:
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:56.0500691Z 
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:56.0500750Z 	git add dvc.lock
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:56.0500840Z 
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:56.0500898Z To enable auto staging, run:
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:56.0500996Z 
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:56.0501055Z 	dvc config core.autostage true
+Retrain, gate, register @candidate	Train + evaluate	2026-12-09T15:08:56.0560403Z Use `dvc push` to send your updates to remote storage.
+Retrain, gate, register @candidate	Quality gate	﻿2026-12-09T15:08:56.1330149Z ##[group]Run python -m captionguard.gate
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1330384Z ^[[36;1mpython -m captionguard.gate^[[0m
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1344098Z shell: /usr/bin/bash -e {0}
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1344267Z env:
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1344387Z   EXTRA_SETS: s4_sdd_train
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1344534Z   REASON: LowLiveAccuracy
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1344728Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1345026Z   PYTHON: /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/bin/python
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1345332Z   PYTHONPATH: /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1345554Z   MLFLOW_DISABLE_AGENT_HINT: 1
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1345721Z   MLFLOW_TRACKING_URI: http://localhost:5000
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1345893Z   MLFLOW_TRACKING_USERNAME: mlops-ci
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1346177Z   MLFLOW_TRACKING_PASSWORD: ***
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1346328Z   SETS: s4_sdd_train
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1346453Z ##[endgroup]
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1694793Z ### Quality gate: passed
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1695061Z 
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1695130Z | result | gate | value | limit |
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1695283Z |---|---|---|---|
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1695411Z | PASS | `f1_ai` | 0.9886 | >= 0.9 |
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1695561Z | PASS | `fpr_human` | 0.0053 | <= 0.05 |
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1695778Z | PASS | `f1_ai - baseline_f1` | 0.3219 | >= 0.1 |
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1695964Z | PASS | `ytid_overlap` | 0.0000 | <= 0 |
+Retrain, gate, register @candidate	Quality gate	2026-12-09T15:08:56.1696066Z 
+Retrain, gate, register @candidate	Register @candidate	﻿2026-12-09T15:08:56.1767735Z ##[group]Run python -m captionguard.register --output "$RUNNER_TEMP/register.json" register
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:08:56.1768152Z ^[[36;1mpython -m captionguard.register --output "$RUNNER_TEMP/register.json" register^[[0m
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:08:56.1768469Z ^[[36;1mpython - "$RUNNER_TEMP/register.json" >> "$GITHUB_OUTPUT" <<'PY'^[[0m
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:08:56.1768687Z ^[[36;1mimport json, sys^[[0m
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:08:56.1768882Z ^[[36;1mprint(f"version={json.load(open(sys.argv[1]))['version']}")^[[0m
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:08:56.1769080Z ^[[36;1mPY^[[0m
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:08:56.1781485Z shell: /usr/bin/bash -e {0}
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:08:56.1781724Z env:
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:08:56.1781878Z   EXTRA_SETS: s4_sdd_train
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:08:56.1782030Z   REASON: LowLiveAccuracy
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:08:56.1782234Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:08:56.1782526Z   PYTHON: /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/bin/python
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:08:56.1782822Z   PYTHONPATH: /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:08:56.1783077Z   MLFLOW_DISABLE_AGENT_HINT: 1
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:08:56.1783417Z   MLFLOW_TRACKING_URI: http://localhost:5000
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:08:56.1783590Z   MLFLOW_TRACKING_USERNAME: mlops-ci
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:08:56.1783874Z   MLFLOW_TRACKING_PASSWORD: ***
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:08:56.1784021Z   SETS: s4_sdd_train
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:08:56.1784142Z ##[endgroup]
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:08:57.9436333Z Registered model 'captionguard' already exists. Creating a new version of this model...
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:08:58.4999404Z 2026/12/09 17:08:58 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: captionguard, version 5
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:08:58.5000013Z Created version '5' of model 'captionguard'.
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:09:10.9532019Z {
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:09:10.9532259Z   "model_name": "captionguard",
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:09:10.9532491Z   "version": "5",
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:09:10.9532642Z   "run_id": "1e351cf77d0d48c39909743d0b725621",
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:09:10.9532813Z   "registered": true,
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:09:10.9532966Z   "champion_before": "4",
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:09:10.9533112Z   "champion": "4",
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:09:10.9533239Z   "previous": "2",
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:09:10.9533365Z   "candidate": "5"
+Retrain, gate, register @candidate	Register @candidate	2026-12-09T15:09:10.9533479Z }
+Retrain, gate, register @candidate	Summary for the approver	﻿2026-12-09T15:09:11.1212376Z ##[group]Run python - >> "$GITHUB_STEP_SUMMARY" <<'PY'
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1212642Z ^[[36;1mpython - >> "$GITHUB_STEP_SUMMARY" <<'PY'^[[0m
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1212816Z ^[[36;1mimport os^[[0m
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1212956Z ^[[36;1mfrom mlflow import MlflowClient^[[0m
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1213195Z ^[[36;1mfrom captionguard.register import MODEL_NAME, CHAMPION, get_alias_version^[[0m
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1213476Z ^[[36;1mc, v = MlflowClient(), os.environ["VERSION"]^[[0m
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1213730Z ^[[36;1mc.set_model_version_tag(MODEL_NAME, v, "retrain_reason", os.environ["REASON"])^[[0m
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1214011Z ^[[36;1mchamp = get_alias_version(c, MODEL_NAME, CHAMPION)^[[0m
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1214266Z ^[[36;1mtags = lambda ver: c.get_model_version(MODEL_NAME, ver).tags if ver else {}^[[0m
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1214505Z ^[[36;1mnew, old = tags(v), tags(champ)^[[0m
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1214722Z ^[[36;1mprint(f"### Candidate v{v} is waiting for approval\n")^[[0m
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1215148Z ^[[36;1mprint(f"Reason: **{os.environ['REASON']}**. Approve the `production` environment to make it @champion.\n")^[[0m
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1215547Z ^[[36;1mprint(f"| | candidate v{v} | champion v{champ or '-'} |\n|---|---|---|")^[[0m
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1215872Z ^[[36;1mfor k in ("f1_ai", "fpr_human", "roc_auc", "baseline_f1", "extra_sets", "model_type", "git_commit"):^[[0m
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1216159Z ^[[36;1m    print(f"| `{k}` | {new.get(k, '-')} | {old.get(k, '-')} |")^[[0m
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1216351Z ^[[36;1mPY^[[0m
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1228871Z shell: /usr/bin/bash -e {0}
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1229026Z env:
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1229146Z   EXTRA_SETS: s4_sdd_train
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1229297Z   REASON: LowLiveAccuracy
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1229489Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1229769Z   PYTHON: /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/bin/python
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1230070Z   PYTHONPATH: /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1230294Z   MLFLOW_DISABLE_AGENT_HINT: 1
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1230475Z   MLFLOW_TRACKING_URI: http://localhost:5000
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1230644Z   MLFLOW_TRACKING_USERNAME: mlops-ci
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1230926Z   MLFLOW_TRACKING_PASSWORD: ***
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1231069Z   SETS: s4_sdd_train
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1231192Z   VERSION: 5
+Retrain, gate, register @candidate	Summary for the approver	2026-12-09T15:09:11.1231306Z ##[endgroup]
+Retrain, gate, register @candidate	Upload retrain result	﻿2026-12-09T15:09:13.6603459Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.6603704Z with:
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.6603830Z   name: retrain-result
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.6604013Z   path: params.yaml
+Retrain, gate, register @candidate	Upload retrain result	dvc.lock
+Retrain, gate, register @candidate	Upload retrain result	metrics/metrics.json
+Retrain, gate, register @candidate	Upload retrain result	models/run.json
+Retrain, gate, register @candidate	Upload retrain result	
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.6604222Z   if-no-files-found: warn
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.6604367Z   compression-level: 6
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.6604494Z   overwrite: false
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.6604779Z   include-hidden-files: false
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.6604920Z   archive: true
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.6605034Z env:
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.6605150Z   EXTRA_SETS: s4_sdd_train
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.6605289Z   REASON: LowLiveAccuracy
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.6605481Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.6605759Z   PYTHON: /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/bin/python
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.6606055Z   PYTHONPATH: /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.6606443Z   MLFLOW_DISABLE_AGENT_HINT: 1
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.6606650Z   MLFLOW_TRACKING_URI: http://localhost:5000
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.6606828Z   MLFLOW_TRACKING_USERNAME: mlops-ci
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.6607119Z   MLFLOW_TRACKING_PASSWORD: ***
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.6607271Z   SETS: s4_sdd_train
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.6607397Z ##[endgroup]
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.7528629Z Multiple search paths detected. Calculating the least common ancestor of all paths
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.7529706Z The least common ancestor is /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group. This will be the root directory of the artifact
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.7530151Z With the provided path, there will be 4 files uploaded
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.7531033Z Artifact name is valid!
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:13.7531226Z Root directory input is valid!
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:14.3131764Z Uploading artifact: retrain-result.zip
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:14.3155141Z Beginning upload of artifact content to blob storage
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:14.9963598Z Uploaded bytes 3670
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:15.1292287Z Finished uploading artifact content to blob storage!
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:15.1292758Z SHA256 digest of uploaded artifact is e124b8a223f62a9a893db3b57ca83e01a12db3ee9b3a98c8ac67e942cbe1605d
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:15.1293106Z Finalizing artifact upload
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:15.8444447Z Artifact retrain-result successfully finalized. Artifact ID 16299446973
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:15.8445069Z Artifact retrain-result has been successfully uploaded! Final size is 3670 bytes. Artifact ID is 16299446973
+Retrain, gate, register @candidate	Upload retrain result	2026-12-09T15:09:15.8448084Z Artifact download URL: https://github.com/AKrasavcev/MLOps-group/actions/runs/48332503798/artifacts/16299446973
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-09T15:09:15.8576953Z Post job cleanup.
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9109657Z [command]/usr/bin/git version
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9135175Z git version 2.43.0
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9163359Z Temporarily overriding HOME='/home/ghrunner/actions-runner/_work/_temp/0d301021-e704-498f-97c2-55abf6e0b1f5' before making global git config changes
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9163967Z Adding repository directory to the temporary git global config as a safe directory
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9166179Z [command]/usr/bin/git config --global --add safe.directory /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9186922Z Removing SSH command configuration
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9189927Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9216380Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9395653Z Removing HTTP extra header
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9399153Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9425056Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9599684Z Removing includeIf entries pointing to credentials config files
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9603318Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9622391Z includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git.path
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9622895Z includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git/worktrees/*.path
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9623597Z includeif.gitdir:/github/workspace/.git.path
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9623856Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9629211Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git.path
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9645097Z /home/ghrunner/actions-runner/_work/_temp/git-credentials-c798d97c-a535-4635-b126-d775204602ed.config
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9651784Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git.path \/home\/ghrunner\/actions\-runner\/_work\/_temp\/git\-credentials\-c798d97c\-a535\-4635\-b126\-d775204602ed\.config
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9673787Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git/worktrees/*.path
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9688479Z /home/ghrunner/actions-runner/_work/_temp/git-credentials-c798d97c-a535-4635-b126-d775204602ed.config
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9693924Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git/worktrees/*.path \/home\/ghrunner\/actions\-runner\/_work\/_temp\/git\-credentials\-c798d97c\-a535\-4635\-b126\-d775204602ed\.config
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9715291Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9729707Z /github/runner_temp/git-credentials-c798d97c-a535-4635-b126-d775204602ed.config
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9734254Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-c798d97c\-a535\-4635\-b126\-d775204602ed\.config
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9756693Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9770882Z /github/runner_temp/git-credentials-c798d97c-a535-4635-b126-d775204602ed.config
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9775310Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-c798d97c\-a535\-4635\-b126\-d775204602ed\.config
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9801321Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Retrain, gate, register @candidate	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:09:15.9979862Z Removing credentials config '/home/ghrunner/actions-runner/_work/_temp/git-credentials-c798d97c-a535-4635-b126-d775204602ed.config'
+Retrain, gate, register @candidate	Complete job	﻿2026-12-09T15:09:16.0075358Z Evaluate and set job outputs
+Retrain, gate, register @candidate	Complete job	2026-12-09T15:09:16.0078680Z Set output 'version'
+Retrain, gate, register @candidate	Complete job	2026-12-09T15:09:16.0079864Z Cleaning up orphan processes
+Promote @candidate (needs approval), roll out, smoke	Set up job	﻿2026-12-09T15:13:27.4788212Z Current runner version: '2.338.2'
+Promote @candidate (needs approval), roll out, smoke	Set up job	2026-12-09T15:13:27.4795980Z Runner name: 'DESKTOP-65JLETA-prod'
+Promote @candidate (needs approval), roll out, smoke	Set up job	2026-12-09T15:13:27.4796594Z Runner group name: 'Default'
+Promote @candidate (needs approval), roll out, smoke	Set up job	2026-12-09T15:13:27.4797343Z Machine name: 'DESKTOP-65JLETA'
+Promote @candidate (needs approval), roll out, smoke	Set up job	2026-12-09T15:13:27.4799323Z ##[group]GITHUB_TOKEN Permissions
+Promote @candidate (needs approval), roll out, smoke	Set up job	2026-12-09T15:13:27.4801335Z Contents: read
+Promote @candidate (needs approval), roll out, smoke	Set up job	2026-12-09T15:13:27.4801798Z Metadata: read
+Promote @candidate (needs approval), roll out, smoke	Set up job	2026-12-09T15:13:27.4802153Z Packages: read
+Promote @candidate (needs approval), roll out, smoke	Set up job	2026-12-09T15:13:27.4802480Z ##[endgroup]
+Promote @candidate (needs approval), roll out, smoke	Set up job	2026-12-09T15:13:27.4803886Z Secret source: Actions
+Promote @candidate (needs approval), roll out, smoke	Set up job	2026-12-09T15:13:27.4804490Z Cache mode: write
+Promote @candidate (needs approval), roll out, smoke	Set up job	2026-12-09T15:13:27.4804948Z Prepare workflow directory
+Promote @candidate (needs approval), roll out, smoke	Set up job	2026-12-09T15:13:27.5219781Z Prepare all required actions
+Promote @candidate (needs approval), roll out, smoke	Set up job	2026-12-09T15:13:27.5264143Z Getting action download info
+Promote @candidate (needs approval), roll out, smoke	Set up job	2026-12-09T15:13:28.2123839Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Promote @candidate (needs approval), roll out, smoke	Set up job	2026-12-09T15:13:28.8383115Z Complete job name: Promote @candidate (needs approval), roll out, smoke
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-09T15:13:28.9180746Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9181407Z with:
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9181672Z   repository: AKrasavcev/MLOps-group
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9184160Z   token: ***
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9184434Z   ssh-strict: true
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9184696Z   ssh-user: git
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9184948Z   persist-credentials: true
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9185220Z   clean: true
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9185474Z   sparse-checkout-cone-mode: true
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9185772Z   fetch-depth: 1
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9186023Z   fetch-tags: false
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9186274Z   show-progress: true
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9186530Z   lfs: false
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9186765Z   submodules: false
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9187022Z   set-safe-directory: true
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9187310Z   allow-unsafe-pr-checkout: false
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9187815Z env:
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9188053Z   EXTRA_SETS: s4_sdd_train
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9188321Z   REASON: LowLiveAccuracy
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9188579Z   VERSION: 5
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9188839Z ##[endgroup]
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9840592Z Syncing repository: AKrasavcev/MLOps-group
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9841975Z ##[group]Getting Git version info
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9842691Z Working directory is '/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group'
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9843698Z [command]/usr/bin/git version
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9846188Z git version 2.43.0
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9859035Z ##[endgroup]
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9871984Z Temporarily overriding HOME='/home/ghrunner/actions-runner/_work/_temp/4725e6a0-b527-48ab-97ea-6f2a01cab705' before making global git config changes
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9872853Z Adding repository directory to the temporary git global config as a safe directory
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9875495Z [command]/usr/bin/git config --global --add safe.directory /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9905942Z [command]/usr/bin/git config --local --get remote.origin.url
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9928334Z https://github.com/AKrasavcev/MLOps-group
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9940671Z ##[group]Removing previously created refs, to avoid conflicts
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9942560Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9965982Z refs/heads/master
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:28.9973370Z [command]/usr/bin/git checkout --detach
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0007134Z HEAD is now at b843e33 Build runner venvs in place: a moved venv breaks bin/dvc (#18)
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0007736Z M	dvc.lock
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0008052Z M	metrics/metrics.json
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0008423Z M	models/run.json
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0008680Z M	params.yaml
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0039784Z [command]/usr/bin/git branch --delete --force master
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0062081Z Deleted branch master (was b843e33).
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0086323Z ##[endgroup]
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0088854Z [command]/usr/bin/git submodule status
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0269675Z ##[group]Cleaning the repository
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0272975Z [command]/usr/bin/git clean -ffdx
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0353505Z Removing .dvc/cache/
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0354975Z Removing .dvc/tmp/
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0355460Z Removing data/drift/
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0355909Z Removing data/processed/
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0356373Z Removing models/baseline/
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0356840Z Removing models/model/
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0357300Z Removing src/captionguard/__pycache__/
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0358129Z Removing src/captionguard/data/__pycache__/
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0358723Z Removing src/captionguard/models/__pycache__/
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0361546Z [command]/usr/bin/git reset --hard HEAD
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0397383Z HEAD is now at b843e33 Build runner venvs in place: a moved venv breaks bin/dvc (#18)
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0399340Z ##[endgroup]
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0400225Z ##[group]Disabling automatic garbage collection
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0403245Z [command]/usr/bin/git config --local gc.auto 0
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0425369Z ##[endgroup]
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0426072Z ##[group]Setting up auth
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0426544Z Removing SSH command configuration
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0429680Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0451114Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0619586Z Removing HTTP extra header
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0623182Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0649649Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0825156Z Removing includeIf entries pointing to credentials config files
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0830130Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.0855484Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.1042860Z [command]/usr/bin/git config --file /home/ghrunner/actions-runner/_work/_temp/git-credentials-04414b7d-32ab-4eb0-87bc-ca4e38bae89c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.1074628Z [command]/usr/bin/git config --local includeIf.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git.path /home/ghrunner/actions-runner/_work/_temp/git-credentials-04414b7d-32ab-4eb0-87bc-ca4e38bae89c.config
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.1096881Z [command]/usr/bin/git config --local includeIf.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git/worktrees/*.path /home/ghrunner/actions-runner/_work/_temp/git-credentials-04414b7d-32ab-4eb0-87bc-ca4e38bae89c.config
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.1118789Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-04414b7d-32ab-4eb0-87bc-ca4e38bae89c.config
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.1142089Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-04414b7d-32ab-4eb0-87bc-ca4e38bae89c.config
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.1160518Z ##[endgroup]
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.1160963Z ##[group]Fetching the repository
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.1164903Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b843e338898635e788ef29a3402bbefda1a2342f:refs/remotes/origin/master
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.6327770Z [command]/usr/bin/git branch --list --remote origin/master
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.6352567Z   origin/master
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.6361583Z [command]/usr/bin/git rev-parse refs/remotes/origin/master
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.6379874Z b843e338898635e788ef29a3402bbefda1a2342f
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.6383363Z ##[endgroup]
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.6383872Z ##[group]Determining the checkout info
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.6384624Z ##[endgroup]
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.6387311Z [command]/usr/bin/git sparse-checkout disable
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.6419198Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.6440017Z ##[group]Checking out the ref
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.6442215Z [command]/usr/bin/git checkout --progress --force -B master refs/remotes/origin/master
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.6482630Z Switched to a new branch 'master'
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.6483179Z branch 'master' set up to track 'origin/master'.
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.6486731Z ##[endgroup]
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.6517688Z [command]/usr/bin/git log -1 --format=%H
+Promote @candidate (needs approval), roll out, smoke	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:29.6544261Z b843e338898635e788ef29a3402bbefda1a2342f
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	﻿2026-12-09T15:13:29.6744756Z Prepare all required actions
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:29.6780125Z ##[group]Run ./.github/actions/runner-env
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:29.6780564Z env:
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:29.6780973Z   EXTRA_SETS: s4_sdd_train
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:29.6781334Z   REASON: LowLiveAccuracy
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:29.6781669Z   VERSION: 5
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:29.6781946Z ##[endgroup]
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:29.6820213Z ##[start-action display=kubeconfig + cluster;id=__self.__run]
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:29.6852493Z ##[group]Run if ! kind get clusters 2>/dev/null | grep -qx captionguard; then
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:29.6853176Z ^[[36;1mif ! kind get clusters 2>/dev/null | grep -qx captionguard; then^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:29.6853803Z ^[[36;1m  echo "::error::kind cluster 'captionguard' is not running on prod (run 'make up' there)"^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:29.6854329Z ^[[36;1m  exit 1^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:29.6854620Z ^[[36;1mfi^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:29.6854928Z ^[[36;1mkc="$RUNNER_TEMP/kubeconfig"^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:29.6855348Z ^[[36;1mkind get kubeconfig --name captionguard > "$kc"^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:29.6855815Z ^[[36;1mecho "KUBECONFIG=$kc" >> "$GITHUB_ENV"^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:29.6856252Z ^[[36;1mKUBECONFIG="$kc" kubectl -n captionguard get deploy^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:29.6874660Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:29.6875128Z env:
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:29.6875417Z   EXTRA_SETS: s4_sdd_train
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:29.6875758Z   REASON: LowLiveAccuracy
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:29.6876067Z   VERSION: 5
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:29.6876344Z ##[endgroup]
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:30.0087015Z NAME               READY   UP-TO-DATE   AVAILABLE   AGE
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:30.0088035Z captionguard-api   2/2     2            2           3d1h
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:30.0088970Z mlflow             1/1     1            1           3d2h
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:30.0089749Z postgres           1/1     1            1           3d2h
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/runner-env	2026-12-09T15:13:30.0106270Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=328]
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	﻿2026-12-09T15:13:30.0181083Z Prepare all required actions
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0251492Z ##[group]Run ./.github/actions/registry-env
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0252539Z env:
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0253203Z   EXTRA_SETS: s4_sdd_train
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0254007Z   REASON: LowLiveAccuracy
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0254786Z   VERSION: 5
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0255709Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0256839Z ##[endgroup]
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0265123Z ##[start-action display=Python venv for the registry;id=__self_2.__run]
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0291950Z ##[group]Run pins=$(grep -hE '^(mlflow-skinny|pyyaml)==' requirements-api.txt requirements-train.txt | sort -u)
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0293836Z ^[[36;1mpins=$(grep -hE '^(mlflow-skinny|pyyaml)==' requirements-api.txt requirements-train.txt | sort -u)^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0295362Z ^[[36;1mvenv="$HOME/.cache/captionguard/venv-registry-$(echo "$pins" | sha256sum | cut -c1-12)"^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0296849Z ^[[36;1mif [ ! -x "$venv/bin/python" ]; then^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0299297Z ^[[36;1m  # Build in a temp dir and move it in place, so a failed pip install never leaves a half-made venv.^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0300425Z ^[[36;1m  rm -rf "$venv.tmp"^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0301051Z ^[[36;1m  python3 -m venv "$venv.tmp"^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0301767Z ^[[36;1m  "$venv.tmp/bin/pip" install -q $pins^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0302470Z ^[[36;1m  mv "$venv.tmp" "$venv"^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0303278Z ^[[36;1mfi^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0303880Z ^[[36;1mecho "PYTHON=$venv/bin/python" >> "$GITHUB_ENV"^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0304806Z ^[[36;1mecho "PYTHONPATH=$GITHUB_WORKSPACE/src" >> "$GITHUB_ENV"^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0305756Z ^[[36;1mecho "MLFLOW_DISABLE_AGENT_HINT=1" >> "$GITHUB_ENV"^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0321296Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0322109Z env:
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0322591Z   EXTRA_SETS: s4_sdd_train
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0323163Z   REASON: LowLiveAccuracy
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0323718Z   VERSION: 5
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0324408Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0325236Z ##[endgroup]
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0409203Z ##[end-action id=__self_2.__run;outcome=success;conclusion=success;duration_ms=14]
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0413674Z ##[start-action display=MLflow login (mlops-ci);id=__self_2.__run_2]
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0440358Z ##[group]Run eval "$(bash scripts/mlflow-env.sh)"
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0441207Z ^[[36;1meval "$(bash scripts/mlflow-env.sh)"^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0441995Z ^[[36;1mecho "::add-mask::$MLFLOW_TRACKING_PASSWORD"^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0442720Z ^[[36;1m{^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0443414Z ^[[36;1m  echo "MLFLOW_TRACKING_URI=$MLFLOW_TRACKING_URI"^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0444409Z ^[[36;1m  echo "MLFLOW_TRACKING_USERNAME=$MLFLOW_TRACKING_USERNAME"^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0445409Z ^[[36;1m  echo "MLFLOW_TRACKING_PASSWORD=$MLFLOW_TRACKING_PASSWORD"^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0446248Z ^[[36;1m} >> "$GITHUB_ENV"^[[0m
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0462711Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0463575Z env:
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0464083Z   EXTRA_SETS: s4_sdd_train
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0464857Z   REASON: LowLiveAccuracy
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0465459Z   VERSION: 5
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0466172Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0467363Z   PYTHON: /home/ghrunner/.cache/captionguard/venv-registry-72b28c590654/bin/python
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0468651Z   PYTHONPATH: /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0469658Z   MLFLOW_DISABLE_AGENT_HINT: 1
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.0470250Z ##[endgroup]
+Promote @candidate (needs approval), roll out, smoke	Run ./.github/actions/registry-env	2026-12-09T15:13:30.2659504Z ##[end-action id=__self_2.__run_2;outcome=success;conclusion=success;duration_ms=224]
+Promote @candidate (needs approval), roll out, smoke	Promote v5	﻿2026-12-09T15:13:30.2720695Z ##[group]Run $PYTHON - >> "$GITHUB_OUTPUT" <<'PY'
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2721764Z ^[[36;1m$PYTHON - >> "$GITHUB_OUTPUT" <<'PY'^[[0m
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2722476Z ^[[36;1mimport os, sys^[[0m
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2723092Z ^[[36;1mfrom mlflow import MlflowClient^[[0m
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2724541Z ^[[36;1mfrom captionguard.register import MODEL_NAME, CANDIDATE, CHAMPION, get_alias_version, promote_candidate^[[0m
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2725831Z ^[[36;1mc, v = MlflowClient(), os.environ["VERSION"]^[[0m
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2726724Z ^[[36;1mcand = get_alias_version(c, MODEL_NAME, CANDIDATE)^[[0m
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2727509Z ^[[36;1mif cand != v:^[[0m
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2728569Z ^[[36;1m    sys.exit(f"::error::@{CANDIDATE} is v{cand}, not v{v} from this run; start a new retrain")^[[0m
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2729877Z ^[[36;1mprint(f"before={get_alias_version(c, MODEL_NAME, CHAMPION) or ''}")^[[0m
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2730957Z ^[[36;1mprint(promote_candidate(c, MODEL_NAME), file=sys.stderr)^[[0m
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2731767Z ^[[36;1mPY^[[0m
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2746794Z shell: /usr/bin/bash -e {0}
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2747411Z env:
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2747903Z   EXTRA_SETS: s4_sdd_train
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2748489Z   REASON: LowLiveAccuracy
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2749158Z   VERSION: 5
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2749899Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2751045Z   PYTHON: /home/ghrunner/.cache/captionguard/venv-registry-72b28c590654/bin/python
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2752667Z   PYTHONPATH: /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2753677Z   MLFLOW_DISABLE_AGENT_HINT: 1
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2754400Z   MLFLOW_TRACKING_URI: http://localhost:5000
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2755326Z   MLFLOW_TRACKING_USERNAME: mlops-ci
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2756408Z   MLFLOW_TRACKING_PASSWORD: ***
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:30.2757000Z ##[endgroup]
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2211995Z Traceback (most recent call last):
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2212396Z   File "<stdin>", line 9, in <module>
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2212823Z   File "/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src/captionguard/register.py", line 62, in promote_candidate
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2213357Z     return {"promoted": candidate, **promote(client, name, candidate)}
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2213669Z                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2214062Z   File "/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src/captionguard/register.py", line 54, in promote
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2214486Z     client.delete_registered_model_alias(name, CANDIDATE)
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2216330Z   File "/home/ghrunner/.cache/captionguard/venv-registry-72b28c590654/lib/python3.12/site-packages/mlflow/tracking/client.py", line 5780, in delete_registered_model_alias
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2224624Z     self._get_registry_client().delete_registered_model_alias(name, alias)
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2225314Z   File "/home/ghrunner/.cache/captionguard/venv-registry-72b28c590654/lib/python3.12/site-packages/mlflow/tracking/_model_registry/client.py", line 462, in delete_registered_model_alias
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2230538Z     self.store.delete_registered_model_alias(name, alias)
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2231175Z   File "/home/ghrunner/.cache/captionguard/venv-registry-72b28c590654/lib/python3.12/site-packages/mlflow/store/model_registry/rest_store.py", line 502, in delete_registered_model_alias
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2235259Z     self._call_endpoint(DeleteRegisteredModelAlias, req_body)
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2235989Z   File "/home/ghrunner/.cache/captionguard/venv-registry-72b28c590654/lib/python3.12/site-packages/mlflow/store/model_registry/rest_store.py", line 68, in _call_endpoint
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2236746Z     return super()._call_endpoint(
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2237086Z            ^^^^^^^^^^^^^^^^^^^^^^^
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2237689Z   File "/home/ghrunner/.cache/captionguard/venv-registry-72b28c590654/lib/python3.12/site-packages/mlflow/store/model_registry/base_rest_store.py", line 42, in _call_endpoint
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2238269Z     return call_endpoint(
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2238849Z            ^^^^^^^^^^^^^^
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2239348Z   File "/home/ghrunner/.cache/captionguard/venv-registry-72b28c590654/lib/python3.12/site-packages/mlflow/utils/rest_utils.py", line 758, in call_endpoint
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2242734Z     response = verify_rest_response(
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2243016Z                ^^^^^^^^^^^^^^^^^^^^^
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2243607Z   File "/home/ghrunner/.cache/captionguard/venv-registry-72b28c590654/lib/python3.12/site-packages/mlflow/utils/rest_utils.py", line 469, in verify_rest_response
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2244165Z     raise MlflowException(
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.2245007Z mlflow.exceptions.MlflowException: API request to endpoint /api/2.0/mlflow/registered-models/alias failed with error code 403 != 200. Response body: 'Permission denied'
+Promote @candidate (needs approval), roll out, smoke	Promote v5	2026-12-09T15:13:33.3370502Z ##[error]Process completed with exit code 1.
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-09T15:13:33.3529295Z Post job cleanup.
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4085944Z [command]/usr/bin/git version
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4117182Z git version 2.43.0
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4144097Z Temporarily overriding HOME='/home/ghrunner/actions-runner/_work/_temp/87f92fd2-9a38-48d1-8604-b9742f48d341' before making global git config changes
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4144840Z Adding repository directory to the temporary git global config as a safe directory
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4149760Z [command]/usr/bin/git config --global --add safe.directory /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4172328Z Removing SSH command configuration
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4175534Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4199659Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4387058Z Removing HTTP extra header
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4391526Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4413461Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4603624Z Removing includeIf entries pointing to credentials config files
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4609599Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4629353Z includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git.path
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4629834Z includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git/worktrees/*.path
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4630181Z includeif.gitdir:/github/workspace/.git.path
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4630408Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4635455Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git.path
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4651789Z /home/ghrunner/actions-runner/_work/_temp/git-credentials-04414b7d-32ab-4eb0-87bc-ca4e38bae89c.config
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4659230Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git.path \/home\/ghrunner\/actions\-runner\/_work\/_temp\/git\-credentials\-04414b7d\-32ab\-4eb0\-87bc\-ca4e38bae89c\.config
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4684005Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git/worktrees/*.path
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4699399Z /home/ghrunner/actions-runner/_work/_temp/git-credentials-04414b7d-32ab-4eb0-87bc-ca4e38bae89c.config
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4705702Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git/worktrees/*.path \/home\/ghrunner\/actions\-runner\/_work\/_temp\/git\-credentials\-04414b7d\-32ab\-4eb0\-87bc\-ca4e38bae89c\.config
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4728691Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4744287Z /github/runner_temp/git-credentials-04414b7d-32ab-4eb0-87bc-ca4e38bae89c.config
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4754073Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-04414b7d\-32ab\-4eb0\-87bc\-ca4e38bae89c\.config
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4777926Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4794735Z /github/runner_temp/git-credentials-04414b7d-32ab-4eb0-87bc-ca4e38bae89c.config
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4799086Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-04414b7d\-32ab\-4eb0\-87bc\-ca4e38bae89c\.config
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.4820797Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Promote @candidate (needs approval), roll out, smoke	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:13:33.5001911Z Removing credentials config '/home/ghrunner/actions-runner/_work/_temp/git-credentials-04414b7d-32ab-4eb0-87bc-ca4e38bae89c.config'
+Promote @candidate (needs approval), roll out, smoke	Complete job	﻿2026-12-09T15:13:33.5124839Z Cleaning up orphan processes

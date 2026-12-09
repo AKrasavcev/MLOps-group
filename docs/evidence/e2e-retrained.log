@@ -1,0 +1,253 @@
+E2E on the prod cluster	Set up job	﻿2026-12-09T15:43:43.5267961Z Current runner version: '2.338.2'
+E2E on the prod cluster	Set up job	2026-12-09T15:43:43.5272961Z Runner name: 'DESKTOP-65JLETA-prod'
+E2E on the prod cluster	Set up job	2026-12-09T15:43:43.5273470Z Runner group name: 'Default'
+E2E on the prod cluster	Set up job	2026-12-09T15:43:43.5274146Z Machine name: 'DESKTOP-65JLETA'
+E2E on the prod cluster	Set up job	2026-12-09T15:43:43.5275950Z ##[group]GITHUB_TOKEN Permissions
+E2E on the prod cluster	Set up job	2026-12-09T15:43:43.5277551Z Contents: read
+E2E on the prod cluster	Set up job	2026-12-09T15:43:43.5277997Z Metadata: read
+E2E on the prod cluster	Set up job	2026-12-09T15:43:43.5278333Z ##[endgroup]
+E2E on the prod cluster	Set up job	2026-12-09T15:43:43.5279613Z Secret source: Actions
+E2E on the prod cluster	Set up job	2026-12-09T15:43:43.5280233Z Cache mode: write
+E2E on the prod cluster	Set up job	2026-12-09T15:43:43.5280998Z Prepare workflow directory
+E2E on the prod cluster	Set up job	2026-12-09T15:43:43.5583190Z Prepare all required actions
+E2E on the prod cluster	Set up job	2026-12-09T15:43:43.5628647Z Getting action download info
+E2E on the prod cluster	Set up job	2026-12-09T15:43:44.2201174Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+E2E on the prod cluster	Set up job	2026-12-09T15:43:44.9014907Z Complete job name: E2E on the prod cluster
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-09T15:43:44.9819334Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:44.9820203Z with:
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:44.9820497Z   repository: AKrasavcev/MLOps-group
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:44.9823127Z   token: ***
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:44.9823677Z   ssh-strict: true
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:44.9824030Z   ssh-user: git
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:44.9824312Z   persist-credentials: true
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:44.9824605Z   clean: true
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:44.9824878Z   sparse-checkout-cone-mode: true
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:44.9825194Z   fetch-depth: 1
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:44.9825453Z   fetch-tags: false
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:44.9825729Z   show-progress: true
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:44.9826004Z   lfs: false
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:44.9826261Z   submodules: false
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:44.9826710Z   set-safe-directory: true
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:44.9827079Z   allow-unsafe-pr-checkout: false
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:44.9827683Z ##[endgroup]
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0516165Z Syncing repository: AKrasavcev/MLOps-group
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0517722Z ##[group]Getting Git version info
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0518353Z Working directory is '/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group'
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0519112Z [command]/usr/bin/git version
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0519425Z git version 2.43.0
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0530891Z ##[endgroup]
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0543369Z Temporarily overriding HOME='/home/ghrunner/actions-runner/_work/_temp/f40bd55f-8ed7-448b-8e17-ce06d602ca48' before making global git config changes
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0544300Z Adding repository directory to the temporary git global config as a safe directory
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0546565Z [command]/usr/bin/git config --global --add safe.directory /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0576587Z [command]/usr/bin/git config --local --get remote.origin.url
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0594333Z https://github.com/AKrasavcev/MLOps-group
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0604386Z ##[group]Removing previously created refs, to avoid conflicts
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0606537Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0622278Z HEAD
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0670450Z ##[endgroup]
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0672193Z [command]/usr/bin/git submodule status
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0856268Z ##[group]Cleaning the repository
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0857376Z [command]/usr/bin/git clean -ffdx
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0883969Z Removing src/captionguard/__pycache__/
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0889068Z [command]/usr/bin/git reset --hard HEAD
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0919136Z HEAD is now at 7755b51 fix: manage alias in MLflow (#19)
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0924310Z ##[endgroup]
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0925301Z ##[group]Disabling automatic garbage collection
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0927801Z [command]/usr/bin/git config --local gc.auto 0
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0952116Z ##[endgroup]
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0952719Z ##[group]Setting up auth
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0953116Z Removing SSH command configuration
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0956389Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.0983372Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.1163636Z Removing HTTP extra header
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.1167442Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.1188993Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.1370185Z Removing includeIf entries pointing to credentials config files
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.1373369Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.1397932Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.1582636Z [command]/usr/bin/git config --file /home/ghrunner/actions-runner/_work/_temp/git-credentials-5c95c044-4413-4b0b-b91b-a103703fc866.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.1612842Z [command]/usr/bin/git config --local includeIf.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git.path /home/ghrunner/actions-runner/_work/_temp/git-credentials-5c95c044-4413-4b0b-b91b-a103703fc866.config
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.1635313Z [command]/usr/bin/git config --local includeIf.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git/worktrees/*.path /home/ghrunner/actions-runner/_work/_temp/git-credentials-5c95c044-4413-4b0b-b91b-a103703fc866.config
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.1656437Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5c95c044-4413-4b0b-b91b-a103703fc866.config
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.1679531Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5c95c044-4413-4b0b-b91b-a103703fc866.config
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.1698991Z ##[endgroup]
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.1699581Z ##[group]Fetching the repository
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.1702726Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7755b51d08f21155ec9c3724c3b621443ff9afb0:refs/remotes/origin/master
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.6475832Z From https://github.com/AKrasavcev/MLOps-group
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.6477199Z  + b843e33...7755b51 7755b51d08f21155ec9c3724c3b621443ff9afb0 -> origin/master  (forced update)
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.6497396Z [command]/usr/bin/git branch --list --remote origin/master
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.6520539Z   origin/master
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.6526152Z [command]/usr/bin/git rev-parse refs/remotes/origin/master
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.6544119Z 7755b51d08f21155ec9c3724c3b621443ff9afb0
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.6547017Z ##[endgroup]
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.6547785Z ##[group]Determining the checkout info
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.6548633Z ##[endgroup]
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.6549725Z [command]/usr/bin/git sparse-checkout disable
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.6581147Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.6603491Z ##[group]Checking out the ref
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.6605523Z [command]/usr/bin/git checkout --progress --force -B master refs/remotes/origin/master
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.6641889Z Switched to a new branch 'master'
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.6643446Z branch 'master' set up to track 'origin/master'.
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.6647185Z ##[endgroup]
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.6676862Z [command]/usr/bin/git log -1 --format=%H
+E2E on the prod cluster	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:43:45.6700995Z 7755b51d08f21155ec9c3724c3b621443ff9afb0
+E2E on the prod cluster	Run ./.github/actions/runner-env	﻿2026-12-09T15:43:45.6916509Z Prepare all required actions
+E2E on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:43:45.6978604Z ##[group]Run ./.github/actions/runner-env
+E2E on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:43:45.6979492Z ##[endgroup]
+E2E on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:43:45.7020615Z ##[start-action display=kubeconfig + cluster;id=__self.__run]
+E2E on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:43:45.7065853Z ##[group]Run if ! kind get clusters 2>/dev/null | grep -qx captionguard; then
+E2E on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:43:45.7067112Z ^[[36;1mif ! kind get clusters 2>/dev/null | grep -qx captionguard; then^[[0m
+E2E on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:43:45.7068725Z ^[[36;1m  echo "::error::kind cluster 'captionguard' is not running on prod (run 'make up' there)"^[[0m
+E2E on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:43:45.7069776Z ^[[36;1m  exit 1^[[0m
+E2E on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:43:45.7070244Z ^[[36;1mfi^[[0m
+E2E on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:43:45.7070716Z ^[[36;1mkc="$RUNNER_TEMP/kubeconfig"^[[0m
+E2E on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:43:45.7071437Z ^[[36;1mkind get kubeconfig --name captionguard > "$kc"^[[0m
+E2E on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:43:45.7072222Z ^[[36;1mecho "KUBECONFIG=$kc" >> "$GITHUB_ENV"^[[0m
+E2E on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:43:45.7073176Z ^[[36;1mKUBECONFIG="$kc" kubectl -n captionguard get deploy^[[0m
+E2E on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:43:45.7091469Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+E2E on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:43:45.7092412Z ##[endgroup]
+E2E on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:43:46.0312163Z NAME               READY   UP-TO-DATE   AVAILABLE   AGE
+E2E on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:43:46.0313454Z captionguard-api   2/2     2            2           3d1h
+E2E on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:43:46.0316840Z mlflow             1/1     1            1           3d2h
+E2E on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:43:46.0317670Z postgres           1/1     1            1           3d2h
+E2E on the prod cluster	Run ./.github/actions/runner-env	2026-12-09T15:43:46.0339453Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=331]
+E2E on the prod cluster	Run ./.github/actions/train-env	﻿2026-12-09T15:43:46.0403671Z Prepare all required actions
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0537356Z ##[group]Run ./.github/actions/train-env
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0538059Z env:
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0538844Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0539721Z ##[endgroup]
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0545937Z ##[start-action display=Python venv for training;id=__self_2.__run]
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0572653Z ##[group]Run hash=$(cat requirements-dev.txt requirements-train.txt | sha256sum | cut -c1-12)
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0574267Z ^[[36;1mhash=$(cat requirements-dev.txt requirements-train.txt | sha256sum | cut -c1-12)^[[0m
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0575449Z ^[[36;1mvenv="$HOME/.cache/captionguard/venv-train-$hash"^[[0m
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0576833Z ^[[36;1m# Built where it stays: a venv cannot be moved, because its scripts (bin/dvc, bin/pytest) hard-code its path.^[[0m
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0578433Z ^[[36;1m# .complete is written last, so a failed pip install is rebuilt next time; flock: one job builds at a time.^[[0m
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0579748Z ^[[36;1mmkdir -p "$(dirname "$venv")"^[[0m
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0580395Z ^[[36;1m(^[[0m
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0580872Z ^[[36;1m  flock 9^[[0m
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0581442Z ^[[36;1m  if [ ! -f "$venv/.complete" ]; then^[[0m
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0582135Z ^[[36;1m    rm -rf "$venv" "$venv.tmp"^[[0m
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0582787Z ^[[36;1m    python3 -m venv "$venv"^[[0m
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0583545Z ^[[36;1m    "$venv/bin/pip" install -q -r requirements-dev.txt^[[0m
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0584334Z ^[[36;1m    touch "$venv/.complete"^[[0m
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0585100Z ^[[36;1m  fi^[[0m
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0585617Z ^[[36;1m) 9>"$venv.lock"^[[0m
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0586394Z ^[[36;1mecho "$venv/bin" >> "$GITHUB_PATH"^[[0m
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0587200Z ^[[36;1mecho "PYTHON=$venv/bin/python" >> "$GITHUB_ENV"^[[0m
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0588088Z ^[[36;1mecho "PYTHONPATH=$GITHUB_WORKSPACE/src" >> "$GITHUB_ENV"^[[0m
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0589004Z ^[[36;1mecho "MLFLOW_DISABLE_AGENT_HINT=1" >> "$GITHUB_ENV"^[[0m
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0604496Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0605285Z env:
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0605948Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0606952Z ##[endgroup]
+E2E on the prod cluster	Run ./.github/actions/train-env	2026-12-09T15:43:46.0707037Z ##[end-action id=__self_2.__run;outcome=success;conclusion=success;duration_ms=15]
+E2E on the prod cluster	dvc pull (drift data)	﻿2026-12-09T15:43:46.0750712Z ##[group]Run dvc pull prepare_drift
+E2E on the prod cluster	dvc pull (drift data)	2026-12-09T15:43:46.0751406Z ^[[36;1mdvc pull prepare_drift^[[0m
+E2E on the prod cluster	dvc pull (drift data)	2026-12-09T15:43:46.0769543Z shell: /usr/bin/bash -e {0}
+E2E on the prod cluster	dvc pull (drift data)	2026-12-09T15:43:46.0770123Z env:
+E2E on the prod cluster	dvc pull (drift data)	2026-12-09T15:43:46.0770775Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+E2E on the prod cluster	dvc pull (drift data)	2026-12-09T15:43:46.0771851Z   PYTHON: /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/bin/python
+E2E on the prod cluster	dvc pull (drift data)	2026-12-09T15:43:46.0772985Z   PYTHONPATH: /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src
+E2E on the prod cluster	dvc pull (drift data)	2026-12-09T15:43:46.0774286Z   MLFLOW_DISABLE_AGENT_HINT: 1
+E2E on the prod cluster	dvc pull (drift data)	2026-12-09T15:43:46.0774856Z ##[endgroup]
+E2E on the prod cluster	dvc pull (drift data)	2026-12-09T15:43:47.0371779Z A       data/drift/
+E2E on the prod cluster	dvc pull (drift data)	2026-12-09T15:43:47.0378849Z 6 files fetched and 5 files added
+E2E on the prod cluster	E2E tests	﻿2026-12-09T15:43:47.1823858Z ##[group]Run make e2e
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:47.1824073Z ^[[36;1mmake e2e^[[0m
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:47.1837205Z shell: /usr/bin/bash -e {0}
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:47.1837388Z env:
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:47.1837586Z   KUBECONFIG: /home/ghrunner/actions-runner/_work/_temp/kubeconfig
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:47.1837904Z   PYTHON: /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/bin/python
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:47.1838227Z   PYTHONPATH: /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/src
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:47.1838481Z   MLFLOW_DISABLE_AGENT_HINT: 1
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:47.1838646Z ##[endgroup]
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:47.1886609Z E2E=1 pytest tests/e2e -v -s
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:47.7312026Z ============================= test session starts ==============================
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:47.7312749Z platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ghrunner/.cache/captionguard/venv-train-b6962008f674/bin/python3
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:47.7313199Z cachedir: .pytest_cache
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:47.7313514Z rootdir: /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:47.7313859Z configfile: pyproject.toml
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:47.7314311Z plugins: hydra-core-1.3.8, anyio-4.16.0, platformdirs-4.14.10
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:47.7692369Z collecting ... collected 3 items
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:47.7692641Z 
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:47.9231648Z tests/e2e/test_cluster.py::test_deployed_api_serves_the_expected_model /health: {"status":"ok","model_loaded":true,"model_uri":"models:/captionguard@champion","model_version":"5","image":"ghcr.io/akrasavcev/captionguard-api:sha-7755b51d08f2","git_commit":"7755b51d08f21155ec9c3724c3b621443ff9afb0"}
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:47.9488279Z /predict: {"label":"human","p_ai":0.3699326237861882,"model_version":"5","request_id":"ac3f7fc9-0f2a-43ae-b3d1-2a53298348bc"}
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:47.9556032Z SMOKE OK: model_version=5 image=ghcr.io/akrasavcev/captionguard-api:sha-7755b51d08f2
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:47.9563199Z PASSED
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:58.0299878Z tests/e2e/test_cluster.py::test_killed_pod_is_replaced_within_30_seconds NFR-04: killed captionguard-api-64d44bd69b-hgdgr, back to 2 ready pods after 11 s, 0 failed requests
+E2E on the prod cluster	E2E tests	2026-12-09T15:43:58.0300895Z PASSED
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:01.4081124Z tests/e2e/test_cluster.py::test_s4_fires_the_alerts make[1]: Entering directory '/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group'
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:01.4081723Z kubectl --context kind-captionguard -n captionguard delete job drift-now --ignore-not-found
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:01.5153665Z kubectl --context kind-captionguard -n captionguard create job --from=cronjob/captionguard-drift drift-now
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:01.6331805Z job.batch/drift-now created
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:01.6335943Z kubectl --context kind-captionguard -n captionguard wait --for=condition=complete --timeout=180s job/drift-now
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:11.9421703Z job.batch/drift-now condition met
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:11.9439167Z kubectl --context kind-captionguard -n captionguard logs job/drift-now
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:12.0653574Z drift share 0.17 on 500 texts, p-values {'n_words': 0.0005427685371753565, 'word_length': 0.3725202652264404, 'sentence_length': 0.22490794989785487, 'comma_rate': 0.4579757604274794, 'unique_words': 0.07741161491529376, 'stopword_rate': 0.5855914827410528}
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:12.0655013Z 🏃 View run drift 17% at: http://mlflow.captionguard.svc:5000/#/experiments/2/runs/54984f362ac44511a63ae93b6b17f75d
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:12.0655830Z 🧪 View experiment at: http://mlflow.captionguard.svc:5000/#/experiments/2
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:12.0677599Z make[1]: Leaving directory '/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group'
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:13.9322569Z make[1]: Entering directory '/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group'
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:13.9323193Z kubectl --context kind-captionguard -n captionguard delete job drift-now --ignore-not-found
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:14.0386433Z job.batch "drift-now" deleted from captionguard namespace
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:14.0401109Z kubectl --context kind-captionguard -n captionguard create job --from=cronjob/captionguard-drift drift-now
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:14.1470364Z job.batch/drift-now created
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:14.1474111Z kubectl --context kind-captionguard -n captionguard wait --for=condition=complete --timeout=180s job/drift-now
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:22.5046455Z job.batch/drift-now condition met
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:22.5069052Z kubectl --context kind-captionguard -n captionguard logs job/drift-now
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:22.6152778Z drift share 0.67 on 500 texts, p-values {'n_words': 4.3719741050808287e-07, 'word_length': 0.26476707000656236, 'sentence_length': 1.3793425545077364e-11, 'comma_rate': 0.32151469942988375, 'unique_words': 3.496411659910786e-07, 'stopword_rate': 0.00011773134988127372}
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:22.6153977Z 🏃 View run drift 67% at: http://mlflow.captionguard.svc:5000/#/experiments/2/runs/30176da8d6194003bd61a1bd3056a51e
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:22.6154700Z 🧪 View experiment at: http://mlflow.captionguard.svc:5000/#/experiments/2
+E2E on the prod cluster	E2E tests	2026-12-09T15:44:22.6158648Z make[1]: Leaving directory '/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group'
+E2E on the prod cluster	E2E tests	2026-12-09T15:46:01.7109445Z make[1]: Entering directory '/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group'
+E2E on the prod cluster	E2E tests	2026-12-09T15:46:01.7111563Z kubectl --context kind-captionguard -n captionguard delete job drift-now --ignore-not-found
+E2E on the prod cluster	E2E tests	2026-12-09T15:46:01.8237558Z job.batch "drift-now" deleted from captionguard namespace
+E2E on the prod cluster	E2E tests	2026-12-09T15:46:01.8255993Z kubectl --context kind-captionguard -n captionguard create job --from=cronjob/captionguard-drift drift-now
+E2E on the prod cluster	E2E tests	2026-12-09T15:46:01.9434824Z job.batch/drift-now created
+E2E on the prod cluster	E2E tests	2026-12-09T15:46:01.9438634Z kubectl --context kind-captionguard -n captionguard wait --for=condition=complete --timeout=180s job/drift-now
+E2E on the prod cluster	E2E tests	2026-12-09T15:46:12.4658135Z job.batch/drift-now condition met
+E2E on the prod cluster	E2E tests	2026-12-09T15:46:12.4682919Z kubectl --context kind-captionguard -n captionguard logs job/drift-now
+E2E on the prod cluster	E2E tests	2026-12-09T15:46:12.5840984Z drift share 0.17 on 500 texts, p-values {'n_words': 0.0005427685371753565, 'word_length': 0.3725202652264404, 'sentence_length': 0.22490794989785487, 'comma_rate': 0.4579757604274794, 'unique_words': 0.07741161491529376, 'stopword_rate': 0.5855914827410528}
+E2E on the prod cluster	E2E tests	2026-12-09T15:46:12.5844871Z 🏃 View run drift 17% at: http://mlflow.captionguard.svc:5000/#/experiments/2/runs/2396216382b04cee85034453efb77ebe
+E2E on the prod cluster	E2E tests	2026-12-09T15:46:12.5845744Z 🧪 View experiment at: http://mlflow.captionguard.svc:5000/#/experiments/2
+E2E on the prod cluster	E2E tests	2026-12-09T15:46:12.5846438Z make[1]: Leaving directory '/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group'
+E2E on the prod cluster	E2E tests	2026-12-09T15:46:12.5851436Z s1: 500 requests, accuracy 0.986
+E2E on the prod cluster	E2E tests	2026-12-09T15:46:12.5851830Z s4: 262 requests, accuracy 0.954
+E2E on the prod cluster	E2E tests	2026-12-09T15:46:12.5852051Z NFR-06: ['DataDrift'] firing 100 s after the S4 drift check
+E2E on the prod cluster	E2E tests	2026-12-09T15:46:12.5852407Z s1: 500 requests, accuracy 0.986
+E2E on the prod cluster	E2E tests	2026-12-09T15:46:12.6336430Z PASSED
+E2E on the prod cluster	E2E tests	2026-12-09T15:46:12.6336583Z 
+E2E on the prod cluster	E2E tests	2026-12-09T15:46:12.6336742Z ======================== 3 passed in 152.15s (0:02:32) =========================
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-09T15:46:12.7493249Z Post job cleanup.
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8052893Z [command]/usr/bin/git version
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8087504Z git version 2.43.0
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8117317Z Temporarily overriding HOME='/home/ghrunner/actions-runner/_work/_temp/d9cbed49-779d-4a30-a014-45471a9b0357' before making global git config changes
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8117911Z Adding repository directory to the temporary git global config as a safe directory
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8120466Z [command]/usr/bin/git config --global --add safe.directory /home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8145682Z Removing SSH command configuration
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8149113Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8175038Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8375999Z Removing HTTP extra header
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8379664Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8405105Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8597122Z Removing includeIf entries pointing to credentials config files
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8600981Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8618403Z includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git.path
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8618909Z includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git/worktrees/*.path
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8619260Z includeif.gitdir:/github/workspace/.git.path
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8619539Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8623178Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git.path
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8638833Z /home/ghrunner/actions-runner/_work/_temp/git-credentials-5c95c044-4413-4b0b-b91b-a103703fc866.config
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8645104Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git.path \/home\/ghrunner\/actions\-runner\/_work\/_temp\/git\-credentials\-5c95c044\-4413\-4b0b\-b91b\-a103703fc866\.config
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8669048Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git/worktrees/*.path
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8687396Z /home/ghrunner/actions-runner/_work/_temp/git-credentials-5c95c044-4413-4b0b-b91b-a103703fc866.config
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8693658Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/ghrunner/actions-runner/_work/MLOps-group/MLOps-group/.git/worktrees/*.path \/home\/ghrunner\/actions\-runner\/_work\/_temp\/git\-credentials\-5c95c044\-4413\-4b0b\-b91b\-a103703fc866\.config
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8716258Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8732114Z /github/runner_temp/git-credentials-5c95c044-4413-4b0b-b91b-a103703fc866.config
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8736500Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-5c95c044\-4413\-4b0b\-b91b\-a103703fc866\.config
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8798965Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8814560Z /github/runner_temp/git-credentials-5c95c044-4413-4b0b-b91b-a103703fc866.config
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8820092Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-5c95c044\-4413\-4b0b\-b91b\-a103703fc866\.config
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.8843261Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+E2E on the prod cluster	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T15:46:12.9030361Z Removing credentials config '/home/ghrunner/actions-runner/_work/_temp/git-credentials-5c95c044-4413-4b0b-b91b-a103703fc866.config'
+E2E on the prod cluster	Complete job	﻿2026-12-09T15:46:12.9144678Z Cleaning up orphan processes
