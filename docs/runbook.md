@@ -10,8 +10,9 @@ Dashboard: Grafana → **CaptionGuard**. Commands run on the prod host; the kube
 1. Dashboard: did requests per second go up? Did the API pods scale out?
 2. `kubectl -n captionguard get hpa,pods` and `kubectl -n captionguard top pods`
 3. Pods already at the maximum (5)? Then the load is higher than the cluster can serve.
-4. Normal load but slow? Check Postgres: every prediction is written to it. If it is down, each request waits up
-   to 0.5 s and `captionguard_store_errors_total` goes up.
+4. Normal load but slow? Postgres is not the cause: predictions are saved by a background thread, so `/predict`
+   never waits for it. If Postgres is down or too slow, predictions are dropped instead and
+   `captionguard_store_errors_total` goes up (and `/feedback` answers 503).
 
 **Action**
 - Load too high: raise `maxReplicas` in `k8s/api/hpa.yaml` (check the ResourceQuota) or slow the client down.

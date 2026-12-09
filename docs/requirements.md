@@ -8,6 +8,7 @@ measurement, and the evidence is stored in the repo, in CI logs or in MLflow (se
 | 1.0 | 2026-11 | Problem, stakeholders, scope, NFR-01…NFR-10 with KPIs (project spec, before implementation) |
 | 1.1 | 2026-12 | Day-1 check: v1 meets the 0.90 / 0.05 gates, so the KPIs stay as they are |
 | 1.2 | 2026-12-08 | Functional requirements FR-01…FR-10; traceability matrix with evidence and status; NFR-02 per-slice gap recorded; NFR-03 re-measured with the prediction store |
+| 1.3 | 2026-12-09 | Matrix filled from the prod runs (`docs/evidence/runs.txt`): NFR-03, -04, -06, -10 and FR-08, FR-09 met on prod; NFR-02 short-text slice accepted as a known limitation |
 
 ## 1. Problem
 
@@ -72,15 +73,15 @@ Status: **met** = test passes and evidence is stored; **partly** = met with a re
 | ID | Test / measurement | Evidence | Measured | Status |
 |---|---|---|---|---|
 | NFR-01 | `tests/model/test_gates.py` (gate logic + committed metrics pass); `python -m captionguard.gate` in CD and `retrain.yml` | `metrics/metrics.json`; MLflow run `4a0f5344…`; CI run log | F1(ai) **0.991**; baseline F1 0.659 (+0.33) | met |
-| NFR-02 | `tests/model/test_gates.py` (overall FPR); `tests/model/test_metrics.py` (FPR counts humans only, length buckets); slices logged by `evaluate.py` | `metrics.json` keys `fpr_by_len.*`, `fpr_by_source.*`; MLflow | overall **0.017**; 30–49 words 0.019; 50+ 0.002; **15–29 words 0.112** (n = 187) | partly: the gate checks overall FPR only; v1 misses the short-text slice (the S4 retrain reaches 0.027) |
-| NFR-03 | `make loadtest` (Locust, 50 RPS × 120 s) | `loadtest/results/20261208T174016Z/`, `loadtest/results/20261208T210554Z/` | p95 **110 ms** before the prediction store; **190 ms** after it (every `/predict` writes to Postgres), errors 0 % | open: fails since #11 |
-| NFR-04 | `make e2e`: `test_killed_pod_is_replaced_within_30_seconds` (force-deletes a pod under traffic) | `docs/evidence/e2e.txt` | back to 2 ready pods after **13 s**, 0 failed requests (dev cluster) | met |
-| NFR-05 | `make loadtest` (150 RPS phase) | `loadtest/results/*/summary.md`, `hpa-events.txt` | 2 → **5** pods in both runs | met |
-| NFR-06 | `make e2e`: `test_s4_fires_the_alerts`; `tests/test_drift_monitoring.py` (replay keeps labels balanced, reference matches the features) | `docs/evidence/e2e.txt`; MLflow experiment `captionguard-drift` (HTML report) | DataDrift + LowLiveAccuracy fire after one **262-request** S4 replay, 73 s after the drift check (dev cluster) | met |
-| NFR-07 | `make reproduce` (`captionguard.reproduce`, ± 0.01); `tests/model/test_reproduce.py` | MLflow runs `b2e6f1a2…` (PR #3) and `4a0f5344…` (PR #15, new run from the same DVC data and code) | identical metrics (F1 0.990797, FPR 0.016819) | met (manual run; CI has no DVC remote access) |
+| NFR-02 | `tests/model/test_gates.py` (overall FPR); `tests/model/test_metrics.py` (FPR counts humans only, length buckets); slices logged by `evaluate.py` | `metrics.json` keys `fpr_by_len.*`, `fpr_by_source.*`; MLflow | overall **0.017**; 30–49 words 0.019; 50+ 0.002; **15–29 words 0.112** (n = 187) | partly: the gate checks overall FPR only; v1 misses the short-text slice (the S4 retrain reaches 0.027). Accepted for `team-final` as a known limitation (model card §7) |
+| NFR-03 | `make loadtest` / Actions → **Load test** (Locust, 50 RPS × 120 s) | `loadtest/results/20261209T154918Z/`; run [48341059401](https://github.com/AKrasavcev/MLOps-group/actions/runs/48341059401); earlier runs `20261208T174016Z`, `20261208T210554Z` | p95 **130 ms**, p50 68 ms, errors 0 % (6,522 requests, prod). Was 110 ms without the prediction store and 190 ms with synchronous inserts; fixed by the background writer (#16) | met |
+| NFR-04 | `tests/e2e/test_cluster.py::test_killed_pod_is_replaced_within_30_seconds` (force-deletes a pod under traffic), Actions → **E2E** | `docs/evidence/e2e-v1.log`, `e2e-retrained.log`; runs [48327689630](https://github.com/AKrasavcev/MLOps-group/actions/runs/48327689630), [48339956403](https://github.com/AKrasavcev/MLOps-group/actions/runs/48339956403) | back to 2 ready pods after **9 s** and 11 s, 0 failed requests (prod) | met |
+| NFR-05 | `make loadtest` / Actions → **Load test** (150 RPS phase) | `loadtest/results/*/summary.md`, `hpa-events.txt`; `docs/evidence/screenshots/grafana-load.png` | 2 → **5** pods in all three runs, 0 errors | met |
+| NFR-06 | `tests/e2e/test_cluster.py::test_s4_fires_the_alerts` (S1, then S4 replay + drift check), Actions → **E2E**; `tests/test_drift_monitoring.py` | `docs/evidence/e2e-v1.log`; `screenshots/grafana-alerts-s4.png`; `drift_report_s4.html` (Evidently); MLflow experiment `captionguard-drift` | S4 detected after **262** requests: DataDrift (share 0.67) + LowLiveAccuracy (0.649) fire 96 s after the drift check. After the S4 retrain: accuracy 0.954, only DataDrift | met (DataDrift also fires on ~26 % of random 500-text windows of normal test traffic, see section 5) |
+| NFR-07 | `make reproduce` (`captionguard.reproduce`, ± 0.01); `tests/model/test_reproduce.py` | MLflow runs `b2e6f1a2…` (PR #3) and `4a0f5344…` (registered v4); S4 retrains `d30baf73…` (v3) and `1e351cf7…` (v5, prod retrain) | identical metrics in both pairs (v1: F1 0.990797, FPR 0.016819; v1 + S4: F1 0.9886, FPR 0.0053) | met (manual run; CI has no DVC remote access) |
 | NFR-08 | CI: Trivy image (fail on fixable HIGH/CRITICAL), Trivy config, gitleaks, manifest render; non-root user in `docker/Dockerfile.api`, `securityContext` in `k8s/api/*.yaml` | CI run logs (green on `master`); NetworkPolicies in `k8s/api/networkpolicy.yaml`, `k8s/platform/templates/networkpolicy.yaml` | 0 fixable HIGH/CRITICAL; UID 10001; read-only root FS; default-deny ingress | met |
 | NFR-09 | `tests/data/test_contracts.py::test_manifest_has_license_for_every_dataset` (+ negative test) | `data/MANIFEST.yaml` | 4 datasets, each with license and source; 2 marked `license_verified: false` (MSD assumed MIT, drift replay only; Song Describer license from upstream) | met |
-| NFR-10 | Rollback rehearsal (`rollback.yml`, both methods), timed | CD run [48126515554](https://github.com/AKrasavcev/MLOps-group/actions/runs/48126515554): smoke test failed → automatic rollback, whole job 1 min 12 s | < 2 min for the automatic rollback | partly: planned rehearsal of both methods not run yet |
+| NFR-10 | Actions → **Rollback** (`undo` twice, then `alias`); CD auto-rollback | `docs/evidence/rollback-*.log`; runs [48331158769](https://github.com/AKrasavcev/MLOps-group/actions/runs/48331158769), [48331287873](https://github.com/AKrasavcev/MLOps-group/actions/runs/48331287873), [48340824309](https://github.com/AKrasavcev/MLOps-group/actions/runs/48340824309); CD run [48126515554](https://github.com/AKrasavcev/MLOps-group/actions/runs/48126515554) | whole job **28 s** (undo), 48 s (alias, back to v4), 72 s (CD auto-rollback after a failed smoke test) | met |
 
 | ID | Test | Evidence |
 |---|---|---|
@@ -90,16 +91,20 @@ Status: **met** = test passes and evidence is stored; **partly** = met with a re
 | FR-05 | `tests/api/test_app.py::test_health_shows_version`, `test_no_model_means_503` | CI; smoke test checks the version |
 | FR-06 | `tests/api/test_feedback.py::test_metrics_count_requests_and_labels`; `tests/test_monitoring.py` (every alert has a runbook section, dashboard is valid) | Grafana dashboard **CaptionGuard** |
 | FR-07 | `tests/model/test_register.py` (aliases, `--if-new`) | CD summary; MLflow registry `captionguard` |
-| FR-08 | `tests/model/test_register.py::test_promote_candidate_moves_old_champion_to_previous`; `tests/test_params_edit.py` | `retrain.yml` (not run on prod yet) |
-| FR-09 | `tests/model/test_register.py::test_rollback_and_undo` | CD run 48126515554 (automatic rollback) |
+| FR-08 | `tests/model/test_register.py::test_promote_candidate_moves_old_champion_to_previous`; `tests/test_params_edit.py` | Retrain run [48332503798](https://github.com/AKrasavcev/MLOps-group/actions/runs/48332503798) on prod: gate passed, v5 `@candidate`, approved, promoted, smoke OK (`docs/evidence/retrain.log`, `screenshots/retrain-candidate.png`, `mlflow-aliases.png`). Attempt 1 stopped with 403 (`retrain-attempt1.log`), fixed by #19 |
+| FR-09 | `tests/model/test_register.py::test_rollback_and_undo` | CD run 48126515554 (automatic rollback); Rollback runs `undo` and `alias` on prod (`docs/evidence/rollback-*.log`) |
 | FR-10 | `tests/test_drift_monitoring.py` | MLflow experiment `captionguard-drift` |
 
 Data contract tests (`tests/data/test_contracts.py`, `tests/data/test_drift.py`) check the schema, minimum length,
 no clip overlap between train and test, the excluded column, class balance, a deterministic `prepare`, that Song
 Describer is split by track, and that only `s4_sdd_train` may be trained on (`tests/model/test_train.py`).
 
-## 5. Open items before `team-final`
+## 5. Known limitations at `team-final`
 
-- NFR-03: bring p95 back under 150 ms with the prediction store (write after the response or batch the inserts), then re-run `make loadtest`.
-- NFR-10: timed rehearsal of `rollback.yml`, alias and undo.
-- NFR-02: add a per-slice FPR gate, or document why the short-text slice is accepted.
+- NFR-02: the 15–29-word slice has FPR 0.112 for v1. The gate checks the overall FPR only. Next step: a per-slice gate.
+- DataDrift is too sensitive for real traffic: on 500 random texts of the normal LP-MC test split it fires about 26 %
+  of the time (0.3 % on training texts), because the test split already differs slightly in length. The replays use
+  fixed samples, so the E2E test and the demo are repeatable. Next step: a reference from held-out data, or a stricter
+  threshold.
+- After an S4 retrain, DataDrift keeps firing: the reference is the LP-MC training text (runbook, DataDrift).
+- Lineage: MLflow v4 was registered from a working copy with uncommitted changes (`git_commit` ends in `-dirty`).
